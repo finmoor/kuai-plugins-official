@@ -1,7 +1,7 @@
 // 和托管平台的接口说话，回答一律是 JSON。github、gitlab 两个插件里各一份，一模一样。
 "use strict";
 
-const { codes, fail } = require("./kuai.js");
+const { codes, fail, fetch } = require("./kuai.js");
 
 /** 等对方回答多久，毫秒。 */
 const WAIT = 25_000;

@@ -5,7 +5,7 @@
 const fs = require("node:fs/promises");
 const path = require("node:path");
 
-const { codes, fail, load, save, serve, settings } = require("./kuai.js");
+const { codes, fail, fetch, load, save, serve, settings } = require("./kuai.js");
 
 const DAY = 24 * 60 * 60 * 1000;
 const LOCAL = ["127.0.0.1", "localhost", "[::1]"];

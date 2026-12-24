@@ -1,7 +1,7 @@
 // 通知渠道：发到 ntfy。用它的 JSON 写法（https://docs.ntfy.sh/publish/#publish-as-json）。
 "use strict";
 
-const { codes, fail, serve } = require("./kuai.js");
+const { codes, fail, fetch, serve } = require("./kuai.js");
 
 /** 要人处理的响得重一些：5 是最高，3 是平常 */
 const PRIORITY = { ask: 4, task_failed: 4 };

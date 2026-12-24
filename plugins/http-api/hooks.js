@@ -1,7 +1,7 @@
 // 状态变了请求用户填的网址：灯、Home Assistant 这样的不用写代码。只送最新的状态，没送成的隔一阵再试。
 "use strict";
 
-const { codes, fail, log } = require("./kuai.js");
+const { codes, fail, fetch, log } = require("./kuai.js");
 
 /** 一次等多久 */
 const WAIT = 10_000;

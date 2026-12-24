@@ -3,7 +3,7 @@
 #   kuai task add --name 首页 --job "http-check/http url=https://example.com has=Example" --schedule hourly --enabled yes
 protocol = 4
 name = "http-check"
-version = "1.0.0"
+version = "1.0.1"
 about = "定时检查网址能否访问、返回的内容是否正确"
 about_en = "Checks on a schedule that a URL responds with the right content"
 run = ["node", "main.js"]
