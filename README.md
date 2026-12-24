@@ -23,6 +23,7 @@
 | [git-publish](plugins/git-publish) | 定时任务运行后，提交改动、推送并创建合并请求 |
 | [github](plugins/github) | 查看和创建 GitHub 拉取请求，查看提交的检查 |
 | [gitlab](plugins/gitlab) | 查看和创建 GitLab 合并请求，查看提交的检查 |
+| [http-api](plugins/http-api) | 将会话状态和常用操作提供给灯、按键、屏幕和脚本 |
 | [http-check](plugins/http-check) | 定时检查网址能否访问、返回的内容是否正确 |
 | [http-trigger](plugins/http-trigger) | 收到 HTTP 请求时运行定时任务 |
 | [issue-links](plugins/issue-links) | 识别终端、对话和提交说明中的工单号、#12 和提交号 |

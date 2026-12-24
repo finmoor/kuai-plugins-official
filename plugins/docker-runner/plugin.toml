@@ -3,7 +3,7 @@
 #   kuai session new --chat claude --runner docker-runner/docker --with image=node:22-bookworm
 protocol = 4
 name = "docker-runner"
-version = "1.0.0"
+version = "1.0.1"
 about = "在 Docker 容器中运行 AI 程序和命令"
 about_en = "Run AI programs and commands in a Docker container"
 run = ["node", "main.js"]
@@ -20,6 +20,7 @@ label_en = "docker command"
 example = "podman"
 hint = "名称或路径，留空则使用 docker。"
 hint_en = "Name or path. Leave blank to use docker."
+local = true
 
 [[runner]]
 id = "docker"

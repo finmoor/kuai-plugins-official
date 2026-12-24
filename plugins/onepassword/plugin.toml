@@ -1,7 +1,7 @@
 # 从 1Password 取密码。功能点：密钥来源（plugins/docs/secret.md）。
 protocol = 4
 name = "onepassword"
-version = "1.0.0"
+version = "1.0.1"
 about = "从 1Password 获取密码"
 about_en = "Gets passwords from 1Password"
 run = ["node", "main.js"]
@@ -39,3 +39,4 @@ label_en = "op command"
 hint = "名称或路径，留空则自动查找。"
 hint_en = "Name or path. Leave blank to find it automatically."
 advanced = true
+local = true
