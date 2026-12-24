@@ -2,7 +2,7 @@
 # 设置（plugins/docs/settings.md）。
 protocol = 4
 name = "disk-watch"
-version = "1.0.0"
+version = "1.0.1"
 about = "磁盘将满时通知"
 about_en = "Notifies you when a disk is almost full"
 run = ["node", "main.js"]
@@ -48,3 +48,4 @@ label_en = "Locations to check"
 example = "/data; /var"
 hint = "填目录，多个用分号隔开，~ 是主目录。留空时检查系统和主目录所在的磁盘。"
 hint_en = "Directories, separated by semicolons. ~ is your home directory. Leave empty to check the system disk and the disk of your home directory."
+local = true

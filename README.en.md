@@ -23,6 +23,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 | [git-publish](plugins/git-publish) | After a task runs, commits its changes, pushes them and opens a pull request |
 | [github](plugins/github) | Lists and creates GitHub pull requests, and shows the checks of commits |
 | [gitlab](plugins/gitlab) | Lists and creates GitLab merge requests, and shows the checks of commits |
+| [http-api](plugins/http-api) | Exposes session status and common actions to lights, buttons, displays, and scripts |
 | [http-check](plugins/http-check) | Checks on a schedule that a URL responds with the right content |
 | [http-trigger](plugins/http-trigger) | Runs tasks when an HTTP request arrives |
 | [issue-links](plugins/issue-links) | Recognizes ticket keys, #12 and commit hashes in terminals, chats and commit messages |

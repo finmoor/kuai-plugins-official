@@ -1,0 +1,106 @@
+# HTTP 接口：给灯、按键、屏幕和脚本用。功能点：订阅会话的状态、常驻（plugins/docs/events.md）、设置
+# （plugins/docs/settings.md）。
+#
+#   kuai plugin config http-api token               # 随后输入口令
+#   curl -H "Authorization: Bearer <口令>" http://127.0.0.1:8796/state
+protocol = 4
+name = "http-api"
+version = "1.0.0"
+about = "将会话状态和常用操作提供给灯、按键、屏幕和脚本"
+about_en = "Exposes session status and common actions to lights, buttons, displays, and scripts"
+run = ["node", "main.js"]
+needs = "Node.js 18 以上"
+needs_en = "Node.js 18 or later"
+# 设备随时会来问
+resident = true
+
+[uses]
+# 状态变化时请求的网址是用户填的
+net = ["*"]
+
+[events]
+subscribe = ["session"]
+
+[[setting]]
+id = "token"
+label = "口令"
+label_en = "Token"
+kind = "secret"
+required = true
+hint = "请求须带请求头 Authorization: Bearer <口令>"
+hint_en = "Requests must send the header Authorization: Bearer <token>"
+
+[[setting]]
+id = "port"
+label = "端口"
+label_en = "Port"
+kind = "number"
+default = 8796
+min = 1
+max = 65535
+
+[[setting]]
+id = "lan"
+label = "允许局域网中的设备访问"
+label_en = "Allow devices on the local network"
+kind = "bool"
+hint = "关闭时仅接受此主机上的请求。传输不加密，仅在可信的网络中开启。"
+hint_en = "When off, only requests from this host are accepted. Traffic is not encrypted, so turn this on only in networks you trust."
+local = true
+
+[[setting]]
+id = "control"
+label = "允许控制"
+label_en = "Allow control"
+kind = "bool"
+hint = "停止对话、发送消息、运行定时任务。关闭时仅能查看。"
+hint_en = "Stop chats, send messages, and run scheduled tasks. When off, requests can only read."
+local = true
+
+[[setting]]
+id = "on_waiting"
+label = "有会话等待确认时请求"
+label_en = "Request when a session is waiting"
+example = "http://wled.local/win&PL=1"
+multiline = true
+hint = "网址，每行一个。"
+hint_en = "URLs, one per line."
+local = true
+
+[[setting]]
+id = "on_running"
+label = "有会话在工作时请求"
+label_en = "Request when a session is working"
+example = "http://wled.local/win&PL=2"
+multiline = true
+local = true
+
+[[setting]]
+id = "on_idle"
+label = "全部空闲时请求"
+label_en = "Request when all sessions are idle"
+example = "http://wled.local/win&PL=3"
+multiline = true
+local = true
+
+[[setting]]
+id = "hosts"
+label = "其他主机"
+label_en = "Other hosts"
+example = "devops; nas"
+hint = "一并提供这些主机上的会话。填写主机列表中的名称，多个用分号隔开。"
+hint_en = "Also covers the sessions on these hosts. Enter names from the host list, separated by semicolons."
+advanced = true
+local = true
+
+[[setting]]
+id = "method"
+label = "请求方式"
+label_en = "Request method"
+kind = "choice"
+options = ["POST", "GET"]
+default = "POST"
+hint = "用于上面填写的网址。POST 附带 JSON 格式的状态。"
+hint_en = "Used for the URLs above. POST sends the status as JSON."
+advanced = true
+local = true

@@ -5,7 +5,7 @@
 #   kuai plugin check <这个目录>    握手，拿 samples/ 里的画面核对认得对不对
 protocol = 4
 name = "codebuddy-agent"
-version = "1.0.0"
+version = "1.0.1"
 about = "在对话中使用 CodeBuddy Code"
 about_en = "Use CodeBuddy Code in chats"
 run = ["node", "main.js"]
@@ -47,8 +47,8 @@ features = [
   { id = "act.send", by = "default", clear = "ctrl+k backspace ctrl+u backspace delete" },
   { id = "act.interrupt", by = "default", keys = ["esc"] },
   { id = "act.answer", by = "default" },
-  # 权限模式：Shift+Tab 轮着换，看状态行
-  { id = "option:mode", by = "default", cycle = "shift+tab" },
+  # 权限模式：Shift+Tab 轮着换，看状态行。后两样要能用才轮得到
+  { id = "option:mode", by = "default", cycle = "shift+tab", order = ["supervised", "full", "edits", "auto", "plan"] },
   # 换模型：/model 的面板先按 Tab 切到「本会话」那一页，挪到那一项、回车
   { id = "option:model", by = "default", open = "/model", via = ["model-scope"] },
   # 思考深度：同一个面板的「本会话」页里左右键调指着的模型的，回车（/effort 会改全局设置，不用）

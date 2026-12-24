@@ -1,7 +1,7 @@
 # 从 KeePassXC 的数据库取密码。功能点：密钥来源（plugins/docs/secret.md）。
 protocol = 4
 name = "keepassxc"
-version = "1.0.0"
+version = "1.0.1"
 about = "从 KeePassXC 数据库获取密码"
 about_en = "Gets passwords from a KeePassXC database"
 run = ["node", "main.js"]
@@ -24,12 +24,14 @@ label = "数据库"
 label_en = "Database"
 example = "~/Passwords.kdbx"
 required = true
+local = true
 
 [[setting]]
 id = "key"
 label = "密钥文件"
 label_en = "Key file"
 example = "~/Passwords.keyx"
+local = true
 
 [[setting]]
 id = "password"
@@ -46,3 +48,4 @@ label_en = "keepassxc-cli command"
 hint = "名称或路径，留空则自动查找。"
 hint_en = "Name or path. Leave blank to find it automatically."
 advanced = true
+local = true
