@@ -125,9 +125,9 @@ async function test(to, signal) {
   try {
     const talk = new Talk(line);
     const said = (await talk.read(12)).toString("latin1");
-    const minor = Number(said.slice(8, 11));
-    // 3.889 这类是 macOS 自己的写法，照 3.8 说
-    const version = minor >= 8 ? 8 : minor === 7 ? 7 : 3;
+    const [major, minor] = [said.slice(4, 7), said.slice(8, 11)].map(Number);
+    // 3.889 这类是 macOS 自己的写法，4.1、5.0 是 RealVNC 的：照 3.8 说
+    const version = major > 3 || minor >= 8 ? 8 : minor === 7 ? 7 : 3;
     socket.write(`RFB 003.00${version}\n`);
     let types;
     if (version === 3) types = [await talk.word()];
