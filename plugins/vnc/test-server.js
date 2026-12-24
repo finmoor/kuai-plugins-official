@@ -8,11 +8,11 @@ const net = require("node:net");
 const { answer } = require("./vnc.js");
 
 /**
- * `how`：`password` 不写是不用登录；`version` 3、7、8；`name` 桌面的名字；`types` 报另外的登录方式；
+ * `how`：`password` 不写是不用登录；`version` 3、7、8，`says` 报的另一种写法；`name` 桌面的名字；`types` 报另外的登录方式；
  * `tell(what)` 收到了什么：`{key, down}`、`{cut}`、`{size}`。
  */
 async function serve(how = {}) {
-  const { password, version = 8, name = "测试桌面", tell = () => {} } = how;
+  const { password, version = 8, says = `003.00${version}`, name = "测试桌面", tell = () => {} } = how;
   const [width, height] = [320, 200];
   const sockets = new Set();
 
@@ -29,7 +29,7 @@ async function serve(how = {}) {
     const word = (n) => Buffer.from([n >>> 24, (n >> 16) & 255, (n >> 8) & 255, n & 255]);
     const text = (what) => Buffer.concat([word(Buffer.byteLength(what)), Buffer.from(what)]);
 
-    socket.write(`RFB 003.00${version}\n`);
+    socket.write(`RFB ${says}\n`);
     await read(12);
     const types = how.types ?? [password ? 2 : 1];
     if (version === 3) socket.write(word(types[0]));

@@ -27,6 +27,13 @@ test("登录看看：三个版本，密码对不对、要不要，这里不会�
     await assert.rejects(vnc.test(to), { needs: true });
     server.close();
   }
+  // RealVNC 报自己的版本号，照 3.8 说
+  for (const says of ["003.889", "004.001", "005.000"]) {
+    const server = await serve({ says, password: "secret" });
+    const got = await vnc.test({ host: "127.0.0.1", port: server.port, password: "secret" });
+    assert.deepEqual([got.version, got.checked], ["3.8", true], says);
+    server.close();
+  }
   const open = await serve({ version: 8, types: [30, 1] });
   assert.equal((await vnc.test({ host: "127.0.0.1", port: open.port })).name, "测试桌面");
   open.close();
