@@ -1,6 +1,8 @@
 // 访问环境变量 HTTP_CHECK 里写的网址，照要求核对。对的退出码 0，不对的 1；最后一行是结果。
 "use strict";
 
+const { fetch } = require("./kuai.js");
+
 /** 最多读这么多 */
 const MOST = 10 << 20;
 
