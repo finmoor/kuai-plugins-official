@@ -1,0 +1,178 @@
+{
+  "about": "批准：命令只画前三行",
+  "screen": {
+    "rev": 14,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "● Bash(echo line-0echo line-1echo line-2ech…cho line-17echo line-18echo line-19)",
+        "style": "38;2;138;180;248",
+        "at": 14
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 14
+      },
+      {
+        "text": " Bash command",
+        "style": "1;38;2;40;184;148",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "   echo line-0",
+        "at": 14
+      },
+      {
+        "text": "   echo line-1",
+        "at": 14
+      },
+      {
+        "text": "   echo line-2",
+        "at": 14
+      },
+      {
+        "text": "   Print twenty lines",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 12
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": " Do you want to proceed?",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 10
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 14
+      },
+      {
+        "text": "   2. Yes, and don't ask again for session (shift + tab)",
+        "at": 14
+      },
+      {
+        "text": "   3. No, and tell CodeBuddy what to do differently (escape)",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 8
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        6
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "75a577bc617bfb70",
+      "kind": "approve",
+      "title": "Bash command",
+      "detail": "Print twenty lines",
+      "complete": true,
+      "body": [
+        "echo line-0",
+        "echo line-1",
+        "echo line-2",
+        "…"
+      ],
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again for session",
+          "key": "2",
+          "scope": "Yes, and don't ask again for session"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

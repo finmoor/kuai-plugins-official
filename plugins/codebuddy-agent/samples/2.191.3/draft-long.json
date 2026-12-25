@@ -1,0 +1,98 @@
+{
+  "about": "话长过输入框：只画末尾那一截",
+  "screen": {
+    "rev": 20,
+    "cols": 40,
+    "rows": 12,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 8,
+      "col": 7,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": "────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 20
+      },
+      {
+        "text": "> 038, part 039, part 040, part 041,",
+        "style": "38;2;184;191;197",
+        "at": 20
+      },
+      {
+        "text": "  part 042, part 043, part 044, part",
+        "at": 20
+      },
+      {
+        "text": "  045, part 046, part 047, part 048,",
+        "at": 20
+      },
+      {
+        "text": "  part 049, part 050, part 051, part",
+        "at": 20
+      },
+      {
+        "text": "  052, part 053, part 054, part 055,",
+        "at": 20
+      },
+      {
+        "text": "  part 056, part 057, part 058, part",
+        "at": 20
+      },
+      {
+        "text": "  059,",
+        "at": 20
+      },
+      {
+        "text": "────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 19
+      },
+      {
+        "text": "hy4-preview high · ← for agents",
+        "style": "38;2;255;193;7",
+        "at": 19
+      },
+      {
+        "text": "",
+        "at": 18
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        0
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "partial",
+      "text": "038, part 039, part 040, part 041,\npart 042, part 043, part 044, part\n045, part 046, part 047, part 048,\npart 049, part 050, part 051, part\n052, part 053, part 054, part 055,\npart 056, part 057, part 058, part\n059,"
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "model": "hy4-preview",
+      "effort": "high",
+      "mode": "supervised"
+    }
+  }
+}

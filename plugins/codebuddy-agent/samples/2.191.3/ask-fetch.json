@@ -1,0 +1,185 @@
+{
+  "about": "批准：访问网址，框里不写是哪个",
+  "screen": {
+    "rev": 45,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 45
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "● Edit(notes.txt)",
+        "style": "38;2;242;139;130",
+        "at": 45
+      },
+      {
+        "text": "  └ No (tell CodeBuddy what to do differently)",
+        "at": 45
+      },
+      {
+        "text": "    1 -  two",
+        "style": "38;2;184;191;197",
+        "at": 45
+      },
+      {
+        "text": "    1 +  second",
+        "style": "38;2;184;191;197",
+        "at": 45
+      },
+      {
+        "text": "    2 +  third",
+        "style": "38;2;184;191;197",
+        "at": 45
+      },
+      {
+        "text": "",
+        "at": 45
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 45
+      },
+      {
+        "text": "",
+        "at": 45
+      },
+      {
+        "text": "● Fetch(https://example.com/a)",
+        "style": "38;2;138;180;248",
+        "at": 45
+      },
+      {
+        "text": "╭──────────────────────────────────────────────────────────────────────────────╮",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│ Fetch                                                                        │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│   Summarize it                                                               │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│ Do you want to allow CodeBuddy to fetch this content?                        │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│ > 1. Yes                                                                     │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│   2. Yes, and don't ask again for  (shift + tab)                             │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│   3. No, and tell CodeBuddy what to do differently (escape)                  │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "╰──────────────────────────────────────────────────────────────────────────────╯",
+        "style": "38;2;40;184;148",
+        "at": 45
+      },
+      {
+        "text": "",
+        "at": 39
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        10
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "c67fdf1844665a29",
+      "kind": "approve",
+      "title": "Fetch",
+      "detail": "Summarize it",
+      "complete": true,
+      "body": [
+        "Summarize it"
+      ],
+      "about": "web",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again for",
+          "key": "2",
+          "scope": "Yes, and don't ask again for"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

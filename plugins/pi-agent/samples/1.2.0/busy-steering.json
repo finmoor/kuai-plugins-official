@@ -1,0 +1,175 @@
+{
+  "about": "干活时又发了一句：排在输入框上面",
+  "screen": {
+    "rev": 94,
+    "cols": 100,
+    "rows": 30,
+    "alt": true,
+    "title": "π - demo",
+    "cursor": {
+      "row": 26,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": " 试一次重试",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 74
+      },
+      {
+        "text": " Error: fake API error (529): {\"message\":\"broken\",\"type\":\"server_error\"}",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": " Error: fake API error (529): {\"message\":\"broken\",\"type\":\"server_error\"}",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 90
+      },
+      {
+        "text": " Error: fake API error (529): {\"message\":\"broken\",\"type\":\"server_error\"}",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 90
+      },
+      {
+        "text": " 好了",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 43
+      },
+      {
+        "text": " 运行一条要八秒的",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 43
+      },
+      {
+        "text": "",
+        "at": 90
+      },
+      {
+        "text": " $ sleep 8; echo ok",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 43
+      },
+      {
+        "text": " Elapsed 3.0s",
+        "faint": 13,
+        "at": 92
+      },
+      {
+        "text": "",
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": " Steering: 中途插一句",
+        "faint": 16,
+        "at": 90
+      },
+      {
+        "text": " ↳ Alt+Q to edit all queued messages",
+        "faint": 36,
+        "at": 90
+      },
+      {
+        "text": "",
+        "at": 16
+      },
+      {
+        "text": "── ⠋ Working ───────────────────────────────────────────────────────────────────────────────────────",
+        "at": 94
+      },
+      {
+        "text": "",
+        "at": 90
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 16
+      },
+      {
+        "text": "~\\work\\demo",
+        "faint": 61,
+        "at": 16
+      },
+      {
+        "text": "↑30 ↓15 0.0%/200k (auto)                                                                 m1 • medium",
+        "faint": 100,
+        "at": 76
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        25
+      ],
+      [
+        28,
+        29
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "effort": "medium"
+    }
+  }
+}

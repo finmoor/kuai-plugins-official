@@ -1,0 +1,176 @@
+{
+  "about": "批准：PowerShell 的命令，问话里带着提醒",
+  "screen": {
+    "rev": 15,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> 只回答：好",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 15
+      },
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 15
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 15
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 15
+      },
+      {
+        "text": "● PowerShell(New-Item -Name notes.txt -ItemType File; Remove-Item notes.txt)",
+        "style": "38;2;138;180;248",
+        "at": 15
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 15
+      },
+      {
+        "text": " PowerShell command",
+        "style": "1;38;2;40;184;148",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 15
+      },
+      {
+        "text": "   New-Item -Name notes.txt -ItemType File; Remove-Item notes.txt",
+        "at": 15
+      },
+      {
+        "text": "   Make a file, then remove it",
+        "style": "38;2;184;191;197",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 13
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 13
+      },
+      {
+        "text": " Do you want to proceed(Unknown command - please verify before proceeding)?",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 15
+      },
+      {
+        "text": "   2. Yes, and don't ask again for session (shift + tab)",
+        "at": 15
+      },
+      {
+        "text": "   3. No, and tell CodeBuddy what to do differently (escape)",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 8
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        8
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "da0ed5e85489d0f5",
+      "kind": "approve",
+      "title": "PowerShell command",
+      "detail": "Make a file, then remove it · Unknown command - please verify before proceeding",
+      "complete": true,
+      "body": [
+        "New-Item -Name notes.txt -ItemType File; Remove-Item notes.txt"
+      ],
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again for session",
+          "key": "2",
+          "scope": "Yes, and don't ask again for session"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

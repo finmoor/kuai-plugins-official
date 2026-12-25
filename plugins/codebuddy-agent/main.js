@@ -9,7 +9,7 @@ const path = require("node:path");
 
 const { Books, search, unwatch } = require("./jsonl.js");
 const { codes, fail, run, serve } = require("./kuai.js");
-const { reader, title } = require("./records.js");
+const { planFile, reader, title } = require("./records.js");
 const sessions = require("./sessions.js");
 const { view } = require("./view.js");
 
@@ -115,8 +115,8 @@ async function caps({ ctx }, { signal }) {
     models: ids.map((id) => ({ id, name: id, efforts: EFFORTS, default: id === settings.model })),
     modes: Object.keys(MODES).map((id) => ({ id, ...(id === "supervised" ? { default: true } : {}) })),
     commands: [],
-    // 干活时发的话排着，这一轮做完才交给模型
-    steer: false,
+    // 干活时发的话插进这一轮：下一次调用工具以后就交给模型
+    steer: true,
   };
 }
 
@@ -217,6 +217,14 @@ const requests = {
         now.marked = Boolean(seen.rebind);
       }
       now.viewed = true;
+      // 屏幕上的计划去掉了记号，长的只写一行：全文在文件里
+      if (seen.ask?.kind === "plan") {
+        if (now.planned?.mark !== seen.ask.mark) {
+          now.file ||= sessions.locate(now)?.file ?? "";
+          now.planned = { mark: seen.ask.mark, file: planFile(now.file, path.join(sessions.configDir(now.env), "plans")) };
+        }
+        seen.ask.file = now.planned.file;
+      }
     }
     return seen;
   },

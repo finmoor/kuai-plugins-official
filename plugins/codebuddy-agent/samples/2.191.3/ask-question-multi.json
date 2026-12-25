@@ -1,0 +1,204 @@
+{
+  "about": "提问：多选，勾了第一项，指着第二项（只有颜色分得出）",
+  "screen": {
+    "rev": 28,
+    "cols": 80,
+    "rows": 26,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 25,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 26
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 25
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 24
+      },
+      {
+        "text": "",
+        "at": 26
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 26
+      },
+      {
+        "text": "←  ☒ 检查  ✔ Submit  →",
+        "style": "38;2;184;191;197",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 24
+      },
+      {
+        "text": "跑哪些检查？",
+        "style": "1",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 22
+      },
+      {
+        "text": "☒ 1. 格式",
+        "at": 28
+      },
+      {
+        "text": "     只看写法",
+        "style": "38;2;184;191;197",
+        "at": 26
+      },
+      {
+        "text": "☐ 2. 类型",
+        "style": "38;2;40;184;148",
+        "at": 28
+      },
+      {
+        "text": "     慢",
+        "style": "38;2;184;191;197",
+        "at": 26
+      },
+      {
+        "text": "☐ 3. 测试",
+        "at": 26
+      },
+      {
+        "text": "     全部跑一遍",
+        "style": "38;2;184;191;197",
+        "at": 26
+      },
+      {
+        "text": "☐ 4. Type something",
+        "at": 26
+      },
+      {
+        "text": "  Submit",
+        "style": "1",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 26
+      },
+      {
+        "text": "  Chat about this",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 26
+      },
+      {
+        "text": "Enter to select · ↑/↓ to navigate · Esc to cancel",
+        "style": "1;38;2;245;245;245",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 20
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        6
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "99fe0c801bb45d25",
+      "kind": "question",
+      "title": "跑哪些检查？",
+      "detail": "检查",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "格式",
+          "hint": "只看写法",
+          "checked": true
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "类型",
+          "hint": "慢",
+          "selected": true
+        },
+        {
+          "id": "o3",
+          "kind": "other",
+          "label": "测试",
+          "hint": "全部跑一遍"
+        },
+        {
+          "id": "text",
+          "kind": "text",
+          "label": ""
+        },
+        {
+          "id": "submit",
+          "kind": "submit",
+          "label": ""
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter",
+        "toggle": "enter"
+      }
+    }
+  }
+}

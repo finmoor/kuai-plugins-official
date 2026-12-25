@@ -2,7 +2,7 @@
 
 [English](README.en.md)
 
-[Kuai](https://github.com/finmoor/kuai) 的官方插件源。Kuai 2.25.0 起内置了这个地址，不用添加：
+[Kuai](https://github.com/finmoor/kuai) 的官方插件源。Kuai 3.0.0 起内置了这个地址，不用添加：
 
 - 电脑版、网页：「管理此主机 › 插件 › 插件库」
 - 手机：主机页的「插件 › 插件库」
@@ -12,6 +12,7 @@
 
 | 插件 | 做什么 |
 |---|---|
+| [antigravity-agent](plugins/antigravity-agent) | 在对话中使用 Antigravity CLI |
 | [archive](plugins/archive) | 将压缩包作为目录浏览 |
 | [codebuddy-agent](plugins/codebuddy-agent) | 在对话中使用 CodeBuddy Code |
 | [disk-watch](plugins/disk-watch) | 磁盘将满时通知 |

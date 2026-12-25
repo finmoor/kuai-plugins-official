@@ -1,0 +1,179 @@
+{
+  "about": "服务繁忙，正在重试",
+  "screen": {
+    "rev": 27,
+    "cols": 100,
+    "rows": 30,
+    "alt": true,
+    "title": "π - demo",
+    "cursor": {
+      "row": 26,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "[Skills]",
+        "at": 27
+      },
+      {
+        "text": "  api-design, bug-report, changelog, code-review, data-cleanup, deep-research, deploy-check, docs,",
+        "faint": 93,
+        "at": 27
+      },
+      {
+        "text": "docx, email-draft, frontend-design, git-history, incident-notes, interview-prep, json-tools,",
+        "faint": 91,
+        "at": 27
+      },
+      {
+        "text": "load-testing, meeting-notes, migration-guide, morning, naming, onboarding, pdf, postmortem, pptx,",
+        "faint": 90,
+        "at": 27
+      },
+      {
+        "text": "query-tuning, readme, refactor, release-notes, screenshots, skill-creator, sql-review, summary,",
+        "faint": 90,
+        "at": 27
+      },
+      {
+        "text": "test-writing, translate, triage, unit-tests, video-notes, webapp-testing, weekly-report, wiki,",
+        "faint": 99,
+        "at": 27
+      },
+      {
+        "text": "xlsx",
+        "faint": 4,
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": " Warning: fd not found. Offline mode enabled, skipping download.",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": " 只回答：好",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": " 好",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": " 试一次重试",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": " Error: fake API error (529): {\"message\":\"broken\",\"type\":\"server_error\"}",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": " Error: fake API error (529): {\"message\":\"broken\",\"type\":\"server_error\"}",
+        "at": 18
+      },
+      {
+        "text": "",
+        "at": 16
+      },
+      {
+        "text": "── ⠙ Retrying (2/3) in 4s... (escape to cancel) ────────────────────────────────────────────────────",
+        "at": 27
+      },
+      {
+        "text": "",
+        "at": 18
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 16
+      },
+      {
+        "text": "~\\work\\demo",
+        "faint": 61,
+        "at": 16
+      },
+      {
+        "text": "↑10 ↓5 3.5%/200k (auto)                                                                  m1 • medium",
+        "faint": 100,
+        "at": 18
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        25
+      ],
+      [
+        28,
+        29
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work",
+      "what": "Retrying (2/3)…"
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "effort": "medium"
+    }
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "about": "话长过输入框：上边线写着上面还有几行",
+  "screen": {
+    "rev": 11,
+    "cols": 50,
+    "rows": 20,
+    "alt": true,
+    "title": "π - demo",
+    "cursor": {
+      "row": 16,
+      "col": 15,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": " Warning: fd not found. Offline mode enabled,",
+        "at": 11
+      },
+      {
+        "text": " skipping download.",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 10
+      },
+      {
+        "text": " 只回答：好",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": " 好",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 10
+      },
+      {
+        "text": "──────────────────── ↑ 8 more ────────────────────",
+        "at": 11
+      },
+      {
+        "text": "part 036, part 037, part 038, part 039, part",
+        "at": 11
+      },
+      {
+        "text": "040, part 041, part 042, part 043, part 044,",
+        "at": 11
+      },
+      {
+        "text": "part 045, part 046, part 047, part 048, part",
+        "at": 11
+      },
+      {
+        "text": "049, part 050, part 051, part 052, part 053,",
+        "at": 11
+      },
+      {
+        "text": "part 054, part 055, part 056, part 057, part",
+        "at": 11
+      },
+      {
+        "text": "058, part 059,",
+        "at": 11
+      },
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 10
+      },
+      {
+        "text": "~\\work\\demo",
+        "faint": 50,
+        "at": 10
+      },
+      {
+        "text": "↑10 ↓5 0.0%/200k (auto)                m1 • medium",
+        "faint": 50,
+        "at": 10
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        10
+      ],
+      [
+        18,
+        19
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "partial",
+      "text": "part 036, part 037, part 038, part 039, part\n040, part 041, part 042, part 043, part 044,\npart 045, part 046, part 047, part 048, part\n049, part 050, part 051, part 052, part 053,\npart 054, part 055, part 056, part 057, part\n058, part 059,"
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "effort": "medium"
+    }
+  }
+}

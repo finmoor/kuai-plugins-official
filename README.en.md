@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its address is built into Kuai since 2.25.0, so there is nothing to add:
+The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its address is built into Kuai since 3.0.0, so there is nothing to add:
 
 - Desktop and web: “Manage this host › Plugins › Library”
 - Phone: “Plugins › Library” on the page of a host
@@ -12,6 +12,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 
 | Plugin | What it does |
 |---|---|
+| [antigravity-agent](plugins/antigravity-agent) | Use Antigravity CLI in chats |
 | [archive](plugins/archive) | Browse archives as folders |
 | [codebuddy-agent](plugins/codebuddy-agent) | Use CodeBuddy Code in chats |
 | [disk-watch](plugins/disk-watch) | Notifies you when a disk is almost full |

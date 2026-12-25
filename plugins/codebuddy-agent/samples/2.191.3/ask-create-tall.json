@@ -1,0 +1,192 @@
+{
+  "about": "批准：新文件比屏幕高，框的上半截滚出去了",
+  "screen": {
+    "rev": 21,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": " │ line 27                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 28                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 29                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 30                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 31                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 32                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 33                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 34                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 35                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 36                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 37                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 38                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │ line 39                                                                  │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " │                                                                          │",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " ╰──────────────────────────────────────────────────────────────────────────╯",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": " Do you want to create notes.txt?",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": "   2. Yes, and don't ask again this session (shift + tab)",
+        "at": 21
+      },
+      {
+        "text": "   3. No, and tell CodeBuddy what to do differently (escape)",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 8
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "2a7474ccf715322e",
+      "kind": "approve",
+      "title": "Create file",
+      "detail": "notes.txt",
+      "complete": true,
+      "body": [
+        "…",
+        "line 27",
+        "line 28",
+        "line 29",
+        "line 30",
+        "line 31",
+        "line 32",
+        "line 33",
+        "line 34",
+        "line 35",
+        "line 36",
+        "line 37",
+        "line 38",
+        "line 39"
+      ],
+      "about": "edit",
+      "guess": true,
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again this session",
+          "key": "2",
+          "scope": "Yes, and don't ask again this session"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

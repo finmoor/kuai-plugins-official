@@ -1,0 +1,183 @@
+{
+  "about": "提问：单选，指着第二项",
+  "screen": {
+    "rev": 15,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 12
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 14
+      },
+      {
+        "text": "←  ☐ Database  ✔ Submit  →",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "Which database should the app use?",
+        "style": "1",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "  1. SQLite",
+        "at": 15
+      },
+      {
+        "text": "     A single file",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": "❯ 2. Postgres",
+        "style": "38;2;40;184;148",
+        "at": 15
+      },
+      {
+        "text": "     A separate server",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": "  3. Type something",
+        "at": 14
+      },
+      {
+        "text": "  Submit",
+        "style": "1",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 10
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "  Chat about this",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "Enter to select · ↑/↓ to navigate · Esc to cancel",
+        "style": "1;38;2;245;245;245",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 8
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        6
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "c7e0c72bc31323a7",
+      "kind": "question",
+      "title": "Which database should the app use?",
+      "detail": "Database",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "SQLite",
+          "hint": "A single file"
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "Postgres",
+          "hint": "A separate server",
+          "selected": true
+        },
+        {
+          "id": "text",
+          "kind": "text",
+          "label": ""
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter",
+        "toggle": "enter"
+      }
+    }
+  }
+}

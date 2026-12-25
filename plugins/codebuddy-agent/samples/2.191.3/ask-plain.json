@@ -162,15 +162,15 @@
     },
     "ask": {
       "state": "present",
-      "mark": "e6af1d09517375e2",
+      "mark": "8df6c127fdda42c3",
       "kind": "approve",
       "title": "Bash command",
-      "detail": "echo chat-test\nEcho test string",
+      "detail": "",
+      "complete": true,
       "body": [
         "echo chat-test",
         "Echo test string"
       ],
-      "complete": true,
       "about": "command",
       "choices": [
         {
