@@ -1,7 +1,7 @@
 # 托管平台：gitlab.com 和自己搭的 GitLab 的合并请求和检查。功能点：托管平台（plugins/docs/forge.md）。
 protocol = 4
 name = "gitlab"
-version = "1.0.1"
+version = "1.0.2"
 about = "查看和创建 GitLab 合并请求，查看提交的检查"
 about_en = "Lists and creates GitLab merge requests, and shows the checks of commits"
 run = ["node", "main.js"]

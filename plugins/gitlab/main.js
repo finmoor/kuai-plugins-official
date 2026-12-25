@@ -4,7 +4,7 @@
 "use strict";
 
 const { codes, fail, run, serve } = require("./kuai.js");
-const { address, authorization, call } = require("./http.js");
+const { address, authorization, call, isObject, phrase } = require("./http.js");
 
 /** 从 GitLab CLI 取来的登录留多久，毫秒。 */
 const KEPT = 5 * 60_000;
@@ -46,31 +46,36 @@ async function signedIn(host, signal) {
   return token;
 }
 
-/** 填的 `values` → 怎么问：`ask` 问 GraphQL，回 `data`；`rest` 问 REST，回 `{status, body}`；`path` 换成项目的路径。 */
+/**
+ * 填的 `values` → 怎么问：`ask` 问 GraphQL，回 `data`；`rest` 问 REST，回 `{status, body}`；`path` 换成项目的路径；
+ * `odd` 是回答的样子不对时报的。
+ */
 async function client(values, web, signal) {
   const { host } = new URL(web);
   const { rest, graphql, base } = apis(values.api, web);
   const token = values.token?.trim() || (await signedIn(host, signal));
   const headers = authorization(token);
+  const at = new URL(rest).host;
+  const odd = (status) => fail(`${at} 的回答不是 GitLab 接口的格式（HTTP ${status}），请检查接口地址`, { en: `${at} did not answer like the GitLab API (HTTP ${status}). Check the API address` });
   const checked = async (url, how) => {
     const got = await call(url, { headers, signal, ...how });
     if (got.status === 401) {
       logins.delete(host);
       throw token ? expired() : unset();
     }
-    if (got.body === undefined || typeof got.body !== "object") {
-      const at = new URL(url).host;
-      throw fail(`${at} 的回答不是 GitLab 接口的格式（HTTP ${got.status}），请检查接口地址`, { en: `${at} did not answer like the GitLab API (HTTP ${got.status}). Check the API address` });
-    }
+    if (!got.body) throw odd(got.status);
     return got;
   };
   return {
+    odd,
     token,
     path: (path) => (base && path.startsWith(`${base}/`) ? path.slice(base.length + 1) : path),
     async ask(query, variables) {
       const { status, body } = await checked(graphql, { method: "POST", body: { query, variables } });
-      if (body.data && !body.errors?.length) return body.data;
-      const why = body.errors?.map((one) => one.message).join("; ") || body.message || `HTTP ${status}`;
+      const errors = Array.isArray(body.errors) ? body.errors : [];
+      if (isObject(body.data) && !errors.length) return body.data;
+      const each = errors.map((one) => phrase(one?.message)).filter((one) => one !== undefined);
+      const why = each.join("; ") || phrase(body.message) || `HTTP ${status}`;
       if (status === 403) throw refused(why);
       throw fail(`请求失败：${why}`, { en: `The request failed: ${why}` });
     },
@@ -151,10 +156,11 @@ async function requests({ values, repo, branch, state, limit, page }, { signal }
     branches: branch ? [branch] : null,
   });
   if (!project) throw unseen(gitlab, path);
-  const { nodes, pageInfo } = project.mergeRequests;
+  const { nodes: found, pageInfo } = project.mergeRequests ?? {};
+  const nodes = (found ?? []).filter(Boolean);
   if (heads.size > HEADS) heads.clear();
   for (const one of nodes) if (one.diffHeadSha) heads.set(`${path} ${one.diffHeadSha}`, one.iid);
-  return { requests: nodes.map((one) => request(one, path)), next: pageInfo.hasNextPage ? pageInfo.endCursor : "" };
+  return { requests: nodes.map((one) => request(one, path)), next: pageInfo?.hasNextPage ? pageInfo.endCursor : "" };
 }
 
 async function checks({ values, repo, commits }, { signal }) {
@@ -170,7 +176,7 @@ async function checks({ values, repo, commits }, { signal }) {
     if (!project) throw unseen(gitlab, path);
     return part.map((id, at) => {
       const pipeline = project[`m${at}`]?.headPipeline ?? project[`c${at}`]?.nodes?.[0];
-      const items = (pipeline?.jobs?.nodes ?? []).map((job) => ({
+      const items = (pipeline?.jobs?.nodes ?? []).filter(Boolean).map((job) => ({
         name: job.name,
         state: stateOf(job.status),
         url: job.webPath ? new URL(job.webPath, repo.web).href : "",
@@ -189,16 +195,18 @@ async function test({ values, web }, { signal }) {
   if (!gitlab.token) throw unset();
   const { status, body } = await gitlab.rest("/user");
   if (body.username) return { message: body.username };
-  throw refused(body.error_description ?? body.message ?? `HTTP ${status}`);
+  throw refused(why(body, status));
 }
 
 /** REST 报错的样子有好几种：一句、几句、按字段分的。 */
 function why({ message, error_description, error }, status) {
   const said = message ?? error_description ?? error ?? `HTTP ${status}`;
-  if (typeof said === "string") return said;
-  if (Array.isArray(said)) return said.join("; ");
+  // 再里面的一层不展开
+  const word = (one) => (typeof one === "number" ? String(one) : (phrase(one) ?? ""));
+  if (Array.isArray(said)) return said.map(word).join("; ");
+  if (!isObject(said)) return word(said);
   return Object.entries(said)
-    .map(([field, says]) => `${field} ${[says].flat().join(", ")}`)
+    .map(([field, says]) => `${field} ${[says].flat().map(word).join(", ")}`)
     .join("; ");
 }
 
@@ -211,6 +219,7 @@ async function create({ values, repo, source, target, title, body = "", draft = 
     body: { source_branch: source, target_branch: target, title: draft && !/^draft:/i.test(title) ? `Draft: ${title}` : title, description: body },
   });
   if (status === 201) {
+    if (!made.iid) throw gitlab.odd(status);
     return {
       id: `!${made.iid}`,
       title: made.title,
