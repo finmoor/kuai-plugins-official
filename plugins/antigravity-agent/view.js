@@ -539,13 +539,16 @@ function view(screen, read = () => null) {
     let spinning = null;
     for (let row = top - 1; row >= Math.max(0, top - 6) && !spinning; row--) spinning = SPINNER.exec(rows[row]);
     // 框里有字时左边是空的，只看得到转圈
-    const busy = Boolean(spinning) || helping || (foot?.left === "esc to cancel" && !menu);
+    const own = Boolean(spinning) || (foot?.left === "esc to cancel" && !menu);
+    const busy = own || helping;
     const compact = /^Compacting conversation/.test(spinning?.[1] ?? "");
     const secs = compact ? secondsOf(/\(([^)]*)/.exec(spinning[1])?.[1] ?? "") : undefined;
     return {
       noise: [...above(top), ...(!menu && last > bottom ? [[bottom + 1, last]] : [])],
       screen: "input",
       busy: busy ? "yes" : "no",
+      // 这时按 Esc 停不了它们，按两下还会打开回退面板
+      ...(busy && !own ? { only_subtasks: true } : {}),
       // 干活时也收：排着，这一步做完交给模型
       can_send: true,
       draft: draftOf(lines, rows, top, bottom),

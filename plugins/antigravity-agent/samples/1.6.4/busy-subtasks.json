@@ -1,0 +1,182 @@
+{
+  "about": "干活中：主代理停着，只有子代理在跑",
+  "screen": {
+    "rev": 76,
+    "cols": 120,
+    "rows": 32,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 20,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "~\\work>agy.cmd --model gemini-4-neon-low",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.4",
+        "at": 76
+      },
+      {
+        "text": "     ▀▀▀▀▀▀       me@example.com (Google AI)",
+        "at": 76
+      },
+      {
+        "text": "    ▀▀▀▀▀▀▀▀      Gemini Neon (Low)",
+        "at": 76
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄     ~/work",
+        "at": 76
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 76
+      },
+      {
+        "text": "> 派一个子代理运行 ping -n 40 127.0.0.1，等它完了只回好",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "○ Thought for 7.1s (Execution requires delegating the network diagnostic task to a secondary agent instance configu...)",
+        "at": 76
+      },
+      {
+        "text": "● Spawned 1 subagent (ctrl+o to expand)",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 70
+      },
+      {
+        "text": "▸ Thought for 7s, 177 tokens",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 70
+      },
+      {
+        "text": "  已派发子代理，等待完成。",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 71
+      },
+      {
+        "text": "> Auto mode: edits & safe commands auto-approved (shift+tab to cycle)",
+        "faint": 68,
+        "at": 76
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 76
+      },
+      {
+        "text": "  ● Agent(self: Ping Runner) · Gemini Neon  Waiting for 1 background task · 47s",
+        "at": 76
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 76
+      },
+      {
+        "text": "? for shortcuts                                                          auto · Gemini Neon · low · 1 subagent · /agents",
+        "faint": 43,
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 75
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 76
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        18
+      ],
+      [
+        22,
+        23
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "only_subtasks": true,
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}
