@@ -106,8 +106,11 @@ test("页面里加，输入框里打名称插入；要填的先问", async () =>
   // 对得上几个的、从菜单里点的，问用哪个
   const menu = run("insert", { kind: "session", session: "t1" });
   const choice = await answer({ id: kept()[1].id });
-  assert.deepEqual(choice.fields[0].option_names, ["审查", "审查安全"]);
+  assert.deepEqual(choice.fields[0].option_names, ["审查", "审查安全", "管理提示词…"]);
   assert.deepEqual((await menu).result, { insert: { text: "b" } });
+  const manage = run("insert", { kind: "session", session: "t1" });
+  await answer({ id: "manage" });
+  assert.deepEqual((await manage).result, { open: { page: "prompts/prompts" } });
   await end();
 });
 

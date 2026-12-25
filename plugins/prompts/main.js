@@ -133,6 +133,10 @@ const board = pages({
 });
 
 /** 用哪个：后面写了名称、只对得上一个的不用问。 */
+/** 插入时挑哪个，最后一项去页面；提示词的编号没有叫这个的 */
+const MANAGE = "manage";
+
+/** 用哪个；选了「管理提示词…」的是 null。 */
 async function pick(target, by) {
   const en = english(by);
   const found = target.kind === "input" && target.text ? prompts.match(target.text) : [];
@@ -141,17 +145,18 @@ async function pick(target, by) {
   const { id } = await askUser(by, {
     title: en ? "Insert prompt" : "插入提示词",
     text: target.text && !found.length ? (en ? `No prompt matches “${target.text}”.` : `没有名称含「${target.text}」的提示词。`) : "",
-    fields: [{ id: "id", label: en ? "Prompt" : "提示词", kind: "choice", options: all.map((one) => one.id), option_names: all.map((one) => one.name), required: true }],
+    fields: [{ id: "id", label: en ? "Prompt" : "提示词", kind: "choice", options: [...all.map((one) => one.id), MANAGE], option_names: [...all.map((one) => one.name), en ? "Manage prompts…" : "管理提示词…"], required: true }],
     values: { id: all[0].id },
     confirm: en ? "Insert" : "插入",
   });
-  return known(id);
+  return id === MANAGE ? null : known(id);
 }
 
 async function insert({ target, by }) {
   const en = english(by);
   if (!prompts.items.length) return { open: { page: PAGE }, message: en ? "Add a prompt first" : "请先添加提示词" };
   const one = await pick(target, by);
+  if (!one) return { open: { page: PAGE } };
   const asked = blanks(one.text);
   const filled = asked.length
     ? await askUser(by, {
