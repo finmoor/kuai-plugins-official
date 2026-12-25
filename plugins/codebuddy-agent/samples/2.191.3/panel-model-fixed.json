@@ -1,0 +1,282 @@
+{
+  "about": "选模型：本会话那一页，指着的模型不能调思考深度",
+  "screen": {
+    "rev": 15,
+    "cols": 110,
+    "rows": 34,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 33,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": " Select Model  Global   Session   (Tab to switch)",
+        "style": "38;2;40;184;148",
+        "at": 15
+      },
+      {
+        "text": " Switch model for this session only (won't persist).",
+        "style": "38;2;184;191;197",
+        "at": 15
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "   Model                    Cost       Reasoning",
+        "style": "1;38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": " ❯ hy4-preview         ✔    0.29x      High",
+        "style": "38;2;40;184;148",
+        "at": 14
+      },
+      {
+        "text": "   hy3                      0.00x      High",
+        "at": 14
+      },
+      {
+        "text": "   hy3-x                    0.05x      High",
+        "at": 14
+      },
+      {
+        "text": "   deepseek-v4.1-flash      0.03x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   glm-5.3                  0.79x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   glm-5.3-flash            0.06x      High",
+        "at": 14
+      },
+      {
+        "text": "   glm-5.3-flashx           0.14x      High",
+        "at": 14
+      },
+      {
+        "text": "   glm-5.2                  0.79x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   glm-5.1                  0.79x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   glm-5v-turbo             0.71x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   minimax-m3-pay           0.25x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   minimax-m2.7             0.26x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   kimi-k3-2                1.62x      Medium",
+        "at": 14
+      },
+      {
+        "text": "   kimi-k2.8-preview        0.77x      High",
+        "at": 14
+      },
+      {
+        "text": "   kimi-k2.7                0.57x      Medium",
+        "at": 14
+      },
+      {
+        "text": " ↓ kimi-k2.6                0.52x      Medium",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": " ╭──────────────────────────────────────────────────────────────────────────────────────────────────────────╮",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": " │ Hy4 preview                                                                                              │",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": " │ Hunyuan's thinking model with enhanced reasoning capabilities                                            │",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": " ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────╯",
+        "style": "38;2;184;191;197",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": " Enter to apply model · ←/→ reasoning effort · Tab to switch scope · Esc to exit",
+        "style": "1;38;2;245;245;245",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 11
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "c0c250dc1335a208",
+      "kind": "dialog",
+      "title": "Select Model",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "panel": {
+      "id": "model",
+      "options": [
+        {
+          "id": "hy4-preview",
+          "label": "hy4-preview",
+          "pointed": true,
+          "current": true
+        },
+        {
+          "id": "hy3",
+          "label": "hy3"
+        },
+        {
+          "id": "hy3-x",
+          "label": "hy3-x"
+        },
+        {
+          "id": "deepseek-v4.1-flash",
+          "label": "deepseek-v4.1-flash"
+        },
+        {
+          "id": "glm-5.3",
+          "label": "glm-5.3"
+        },
+        {
+          "id": "glm-5.3-flash",
+          "label": "glm-5.3-flash"
+        },
+        {
+          "id": "glm-5.3-flashx",
+          "label": "glm-5.3-flashx"
+        },
+        {
+          "id": "glm-5.2",
+          "label": "glm-5.2"
+        },
+        {
+          "id": "glm-5.1",
+          "label": "glm-5.1"
+        },
+        {
+          "id": "glm-5v-turbo",
+          "label": "glm-5v-turbo"
+        },
+        {
+          "id": "minimax-m3-pay",
+          "label": "minimax-m3-pay"
+        },
+        {
+          "id": "minimax-m2.7",
+          "label": "minimax-m2.7"
+        },
+        {
+          "id": "kimi-k3-2",
+          "label": "kimi-k3-2"
+        },
+        {
+          "id": "kimi-k2.8-preview",
+          "label": "kimi-k2.8-preview"
+        },
+        {
+          "id": "kimi-k2.7",
+          "label": "kimi-k2.7"
+        },
+        {
+          "id": "kimi-k2.6",
+          "label": "kimi-k2.6"
+        }
+      ],
+      "prev": "up",
+      "next": "down",
+      "apply": "enter"
+    },
+    "panels": [
+      {
+        "id": "effort",
+        "options": [
+          {
+            "id": "high",
+            "label": "high",
+            "pointed": true
+          }
+        ],
+        "prev": "left",
+        "next": "right",
+        "apply": "enter"
+      }
+    ],
+    "hint": "Enter to apply model · ←/→ reasoning effort · Tab to switch scope · Esc to exit"
+  }
+}

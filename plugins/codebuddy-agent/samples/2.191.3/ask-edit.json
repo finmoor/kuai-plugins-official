@@ -1,0 +1,194 @@
+{
+  "about": "批准：改文件",
+  "screen": {
+    "rev": 34,
+    "cols": 80,
+    "rows": 26,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 25,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 34
+      },
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 34
+      },
+      {
+        "text": "",
+        "at": 34
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 34
+      },
+      {
+        "text": "",
+        "at": 34
+      },
+      {
+        "text": "● Edit(notes.txt)",
+        "style": "38;2;138;180;248",
+        "at": 34
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " Edit file",
+        "style": "1;38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " ╭──────────────────────────────────────────────────────────────────────────╮",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │ notes.txt                                                                │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │                                                                          │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │ notes.txt with 2 additions and 1 removal                                 │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │                                                                          │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │ 1 -  two                                                                 │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │ 1 +  second                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " │ 2 +  third                                                               │",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": " ╰──────────────────────────────────────────────────────────────────────────╯",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 34
+      },
+      {
+        "text": "",
+        "at": 32
+      },
+      {
+        "text": " Do you want to make this edit to notes.txt?",
+        "at": 34
+      },
+      {
+        "text": "",
+        "at": 30
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 34
+      },
+      {
+        "text": "   2. Yes, and don't ask again this session (shift + tab)",
+        "at": 34
+      },
+      {
+        "text": "   3. No, and tell CodeBuddy what to do differently (escape)",
+        "at": 34
+      },
+      {
+        "text": "",
+        "at": 34
+      },
+      {
+        "text": "",
+        "at": 29
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        5
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "0af32e10d7263cd6",
+      "kind": "approve",
+      "title": "Edit file",
+      "detail": "notes.txt",
+      "complete": true,
+      "body": [
+        "notes.txt with 2 additions and 1 removal",
+        "",
+        "1 -  two",
+        "1 +  second",
+        "2 +  third"
+      ],
+      "about": "edit",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again this session",
+          "key": "2",
+          "scope": "Yes, and don't ask again this session"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

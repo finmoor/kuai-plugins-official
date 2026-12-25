@@ -10,13 +10,15 @@ const { Books, search, unwatch } = require("./jsonl.js");
 const { codes, fail, run, serve } = require("./kuai.js");
 const { image, reader, said, title } = require("./records.js");
 const sessions = require("./sessions.js");
-const { marker, view } = require("./view.js");
+const { marker, roomOf, view } = require("./view.js");
 
 const EFFORTS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 // 在程序里换了对话时，照屏幕认是哪个：只在最近改过的这么多个里找
 const CANDIDATES = 40;
 /** 问到的版本用这么久（毫秒）：几个终端一起恢复时只问一次，程序更新了也看得到 */
 const FRESH = 60_000;
+/** 停在输入框上这么久（毫秒）才算停了：转圈换一种写法时中间会空一下 */
+const RESTED = 1500;
 
 /** 各个终端里的这一次运行：`at.session` → {run, cwd, argv, env, started, conversation, …} */
 const runs = new Map();
@@ -59,6 +61,15 @@ function fileOf(reference) {
   const { cwd = "", config_dir: config } = reference?.origin ?? {};
   const dir = reference?.records?.dir || sessions.sessionDir(cwd, [], { PI_CODING_AGENT_DIR: config });
   return sessions.byId(dir, reference?.conversation ?? "")?.file ?? "";
+}
+
+/** 上下文一共多大只在屏幕上有，补进对话的情况里；变了的再给一次。 */
+function roomed(now, answer) {
+  if (answer.info) now.info = answer.info;
+  const { info, room } = now;
+  if (answer.state !== "ok" || !room || !info?.context || (!answer.info && room === now.told)) return answer;
+  now.told = room;
+  return { ...answer, info: { ...info, context: { ...info.context, max: room } } };
 }
 
 /** 启动、恢复的参数表。出的是参数表，不是一行命令：怎么加引号是 kuaid 的事。 */
@@ -191,11 +202,15 @@ const requests = {
     };
   },
 
-  "records.read"(ask) {
-    // 运行中的：locate 认出的那个文件，指定了会话号、还没说第一句话的还没有；没在跑的：照引用找
-    const now = ask.at ? running(ask.at) : null;
-    if (now) now.file ||= sessions.locate(now)?.file ?? "";
-    return books.read(now ? now.file : fileOf(ask.ref), ask);
+  async "records.read"(ask) {
+    // 没在跑的照引用找
+    if (!ask.at) return books.read(fileOf(ask.ref), ask);
+    // 运行中的：locate 认出的那个文件，指定了会话号、还没说第一句话的还没有
+    const now = running(ask.at);
+    now.file ||= sessions.locate(now)?.file ?? "";
+    // 等着再试时按了 Esc 这类，记录里不再写什么，只有屏幕上看得到
+    const stopped = now.idle > 0 && Date.now() - now.idle >= RESTED;
+    return roomed(now, await books.read(now.file, ask, stopped));
   },
 
   // 对话里的一张图
@@ -250,6 +265,8 @@ const requests = {
       if (seen.ask?.kind === "dialog" && /^Resume Session/i.test(seen.ask.title ?? "")) now.picking = true;
       // 只看输入框那一屏：开着面板时记号还在屏幕上，关了不算新出现的
       if (seen.screen === "input") {
+        now.idle = seen.busy === "no" ? now.idle || Date.now() : 0;
+        now.room = roomOf(ask.screen) || now.room;
         const mark = seen.rebind ? marker(ask.screen) : null;
         // 屏幕上新出现「新开了对话」「换到了别的对话」、换了一种、或刚从恢复会话的面板出来：从这时起原来
         // 那个不算数了

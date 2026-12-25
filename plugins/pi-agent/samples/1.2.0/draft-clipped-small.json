@@ -1,0 +1,98 @@
+{
+  "about": "窗口很小，话长过输入框",
+  "screen": {
+    "rev": 14,
+    "cols": 40,
+    "rows": 12,
+    "alt": true,
+    "title": "π - demo",
+    "cursor": {
+      "row": 8,
+      "col": 5,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 13
+      },
+      {
+        "text": " 好",
+        "at": 14
+      },
+      {
+        "text": "",
+        "at": 14
+      },
+      {
+        "text": "────────────── ↑ 13 more ───────────────",
+        "at": 14
+      },
+      {
+        "text": "045, part 046, part 047, part 048,",
+        "at": 14
+      },
+      {
+        "text": "part 049, part 050, part 051, part",
+        "at": 14
+      },
+      {
+        "text": "052, part 053, part 054, part 055,",
+        "at": 14
+      },
+      {
+        "text": "part 056, part 057, part 058, part",
+        "at": 14
+      },
+      {
+        "text": "059,",
+        "at": 14
+      },
+      {
+        "text": "────────────────────────────────────────",
+        "at": 13
+      },
+      {
+        "text": "~\\work\\demo",
+        "faint": 40,
+        "at": 13
+      },
+      {
+        "text": "↑10 ↓5 0.0%/200k (auto)      m1 • medium",
+        "faint": 40,
+        "at": 13
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        3
+      ],
+      [
+        10,
+        11
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "partial",
+      "text": "045, part 046, part 047, part 048,\npart 049, part 050, part 051, part\n052, part 053, part 054, part 055,\npart 056, part 057, part 058, part\n059,"
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "effort": "medium"
+    }
+  }
+}

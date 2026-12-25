@@ -1,0 +1,228 @@
+{
+  "about": "提问：窗口窄，问的话、选项、说明都折了行",
+  "screen": {
+    "rev": 48,
+    "cols": 44,
+    "rows": 34,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 33,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 46
+      },
+      {
+        "text": "────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 47
+      },
+      {
+        "text": "←  ☐ Cache  ✔ Submit  →",
+        "style": "38;2;184;191;197",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "The build needs a cache folder that every",
+        "style": "1",
+        "at": 47
+      },
+      {
+        "text": "job can reach. Where should it live?",
+        "style": "1",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 46
+      },
+      {
+        "text": "  1. Next to the sources, inside the",
+        "at": 48
+      },
+      {
+        "text": "repository folder",
+        "at": 48
+      },
+      {
+        "text": "     Simple, but every worktree gets a copy",
+        "style": "38;2;184;191;197",
+        "at": 47
+      },
+      {
+        "text": "     of its own and they grow quickly",
+        "style": "38;2;184;191;197",
+        "at": 47
+      },
+      {
+        "text": "❯ 2. 放在主目录里，几个工作树共用同一份缓存",
+        "style": "38;2;40;184;148",
+        "at": 48
+      },
+      {
+        "text": "     省地方，不过同时编译时要互相等，慢的时",
+        "style": "38;2;184;191;197",
+        "at": 47
+      },
+      {
+        "text": "     候会多等几分钟",
+        "style": "38;2;184;191;197",
+        "at": 47
+      },
+      {
+        "text": "  3. Type something",
+        "at": 47
+      },
+      {
+        "text": "  Submit",
+        "style": "1",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 46
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "  Chat about this",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 47
+      },
+      {
+        "text": "Enter to select · ↑/↓ to navigate · Esc to",
+        "style": "1;38;2;245;245;245",
+        "at": 47
+      },
+      {
+        "text": "cancel",
+        "at": 47
+      },
+      {
+        "text": "",
+        "at": 42
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        11
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "6d5f27c44ed3f6ff",
+      "kind": "question",
+      "title": "The build needs a cache folder that every job can reach. Where should it live?",
+      "detail": "Cache",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "Next to the sources, inside the repository folder",
+          "hint": "Simple, but every worktree gets a copy of its own and they grow quickly"
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "放在主目录里，几个工作树共用同一份缓存",
+          "hint": "省地方，不过同时编译时要互相等，慢的时候会多等几分钟",
+          "selected": true
+        },
+        {
+          "id": "text",
+          "kind": "text",
+          "label": ""
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter",
+        "toggle": "enter"
+      }
+    }
+  }
+}

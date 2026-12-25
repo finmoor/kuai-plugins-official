@@ -10,7 +10,7 @@ const test = require("node:test");
 const { Books } = require("./jsonl.js");
 const { codes } = require("./kuai.js");
 const { notifications, plan, requests } = require("./main.js");
-const { reader, single, title } = require("./records.js");
+const { reader, single, title, planFile } = require("./records.js");
 const sessions = require("./sessions.js");
 const { view } = require("./view.js");
 
@@ -105,6 +105,182 @@ test("记录：直接调的工具、REPL 里调的、往后追只给变了的", 
   assert.deepEqual([more.items[2].name, more.items[2].target, more.items[2].output], ["REPL", "count", "12"]);
   assert.deepEqual([more.items[4].stop, more.items[4].ms, more.open_turn], ["done", 8000, false]);
   assert.equal(title(file), "跑一下");
+});
+
+test("记录：话里写着 `@文件` 的，夹着的文件内容不算人说的", async () => {
+  const hint = (text) => ({ type: "input_text", text: `\n<system-reminder data-role="tool-hint">${text}</system-reminder>` });
+  const entry = user("u1", "", 1);
+  entry.content = [hint("Called the Read tool"), hint('Result: "x\n"'), { type: "input_text", text: "看看 @a.txt " }];
+  const made = await read(write(path.join(scratch(), "s1.jsonl"), [entry, assistant("a1", "好", 2)]));
+  assert.deepEqual(made.items.map((item) => [item.kind, item.text]), [["user", "看看 @a.txt"], ["assistant", "好"]]);
+});
+
+test("记录：改了哪几行，末尾的换行不另算一行", async () => {
+  const made = await read(write(path.join(scratch(), "s1.jsonl"), [
+    user("u1", "写", 1),
+    call("c1", "k1", "Write", { file_path: "a.txt", content: "一\n二\n" }, 2),
+    call("c2", "k2", "Edit", { file_path: "a.txt", old_string: "二\n", new_string: "" }, 3),
+    call("c3", "k3", "WebFetch", { url: "https://example.com/a", prompt: "Summarize it" }, 4),
+  ]));
+  const [, wrote, cut, fetched] = made.items;
+  assert.deepEqual([wrote.files[0].hunks[0].lines, wrote.files[0].added], [["+一", "+二"], 2]);
+  assert.deepEqual([cut.files[0].hunks[0].lines, cut.files[0].added, cut.files[0].removed], [["-二"], 0, 1]);
+  // 批准框里不写网址，靠说明对上是哪一条
+  assert.deepEqual([fetched.target, fetched.detail], ["https://example.com/a", "Summarize it"]);
+});
+
+test("计划写在哪个文件：记录里最近一次写进计划目录的", () => {
+  const dir = path.join(scratch(), "plans");
+  const [old, now] = [path.join(dir, "old.md"), path.join(dir, "now.md")];
+  const file = write(path.join(scratch(), "s1.jsonl"), [
+    call("c1", "k1", "Write", { file_path: old, content: "# 旧的" }, 1),
+    call("c2", "k2", "REPL", { code: `return await Write(${JSON.stringify({ file_path: now, content: "# 新的" })});` }, 2),
+    call("c3", "k3", "Write", { file_path: path.join(dir, "..", "plans.md"), content: "别处的 plans" }, 3),
+  ]);
+  assert.equal(planFile(file, dir), now);
+  assert.equal(planFile(path.join(dir, "missing.jsonl"), dir), "");
+});
+
+/** 结果里各工具自己的那一份：`providerData.toolResult`。 */
+const outcome = (id, callId, name, text, toolResult, seconds, status = "completed") => ({ ...result(id, callId, name, status, text, seconds), providerData: { toolResult } });
+const broken = (id, error, seconds) => ({ id, timestamp: at(seconds), type: "message", role: "assistant", status: "incomplete", content: [{ type: "output_text", text: error.message }], providerData: { skipRun: true, error: { code: 0, isNetworkError: false, networkErrorAutoRetry: false, isStreamTimeout: false, ...error } } });
+
+test("记录：按了停止、出了错的，这一轮就停下，不当成程序说的话", async () => {
+  const stopped = await read(write(path.join(scratch(), "s1.jsonl"), [user("u1", "说长一点", 1), { ...assistant("a1", "说到一半", 2), status: "incomplete" }, broken("x1", { message: "Interrupted by user" }, 3)]));
+  assert.deepEqual([stopped.items.map((item) => item.kind), stopped.items[2].stop, stopped.open_turn], [["user", "assistant", "turn"], "interrupted", false]);
+  const faults = [
+    [{ status: 401, message: "401 bad key" }, "auth", "auth"],
+    [{ status: 429, message: "429 too many" }, "rate_limited", "error"],
+    [{ status: 429, code: 14018, message: "429 usage exhausted" }, "limit", "limit"],
+    [{ status: 400, code: 11115, message: "400 no" }, "context_full", "error"],
+    [{ status: 529, message: "529 overloaded" }, "overloaded", "error"],
+    [{ status: 500, message: "500 oops" }, "server", "error"],
+    [{ message: "socket hang up", isNetworkError: true }, "network", "error"],
+    [{ status: 400, message: "400 no" }, undefined, "error"],
+  ];
+  for (const [error, fail, stop] of faults) {
+    const made = await read(write(path.join(scratch(), "s1.jsonl"), [user("u1", "试", 1), broken("x1", error, 2)]));
+    assert.deepEqual([made.items[1].kind, made.items[1].text, made.items[1].fail, made.items[2].stop, made.open_turn], ["error", error.message, fail, stop, false]);
+  }
+  // 程序自己会再试的，还在这一轮里
+  const again = await read(write(path.join(scratch(), "s1.jsonl"), [user("u1", "试", 1), broken("x1", { message: "socket hang up", isNetworkError: true, networkErrorAutoRetry: true }, 2)]));
+  assert.deepEqual([again.items.length, again.open_turn], [1, true]);
+});
+
+test("记录：干活时插进来的一句还算这一轮", async () => {
+  const made = await read(write(path.join(scratch(), "s1.jsonl"), [
+    user("u1", "做两步", 1),
+    call("c1", "k1", "Bash", { command: "npm test" }, 2),
+    outcome("r1", "k1", "Bash", "Stdout: ok", { renderer: { type: "text", value: "ok" }, rawResponse: { exitCode: 0 } }, 3),
+    { ...user("u2", "插一句", 4), providerData: { startsNewUserRequest: false } },
+    assistant("a1", "做完了", 5),
+    { id: "m1", timestamp: at(6), type: "turn-metrics", durationMs: 5000 },
+  ]));
+  assert.deepEqual(made.items.map((item) => [item.kind, item.turn]), [["user", 1], ["command", 1], ["user", 1], ["assistant", 1], ["turn", 1]]);
+});
+
+test("记录：人用 ! 运行的命令自成一轮，干活时运行的算这一轮", async () => {
+  const typed = (id, command, seconds) => user(id, `<bash-input>${command}</bash-input>`, seconds);
+  const printed = (id, out, err, seconds) => user(id, `<bash-stdout>${out}</bash-stdout><bash-stderr>${err}</bash-stderr>`, seconds);
+  const file = write(path.join(scratch(), "typed.jsonl"), [
+    user("m0", '<system-reminder data-role="command-caveat">Caveat: …</system-reminder>', 1),
+    typed("m1", "echo '<a>'", 1),
+    printed("m2", "<a>\n", "warn\n", 3),
+    user("m3", "看看", 4),
+    call("c1", "k1", "Bash", { command: "npm test" }, 5),
+    typed("m4", "ls", 6),
+    printed("m5", "", "", 7),
+    result("r1", "k1", "Bash", "completed", "ok", 8),
+    typed("m6", "sleep 9", 9),
+  ]);
+  const { items, open_turn } = await read(file);
+  const shown = items.map(({ turn, kind, status, text, command, output }) => [turn, kind, status, text ?? command, output]);
+  assert.deepEqual(shown, [
+    [1, "user", "done", "!echo '<a>'", undefined],
+    [1, "command", "done", "echo '<a>'", "<a>\nwarn"],
+    [1, "turn", "done", undefined, undefined],
+    [2, "user", "done", "看看", undefined],
+    [2, "command", "done", "npm test", "ok"],
+    [2, "user", "done", "!ls", undefined],
+    [2, "command", "done", "ls", ""],
+    [2, "user", "done", "!sleep 9", undefined],
+    [2, "command", "running", "sleep 9", ""],
+  ]);
+  assert.equal(open_turn, true);
+  assert.equal(title(file), "!echo '<a>'");
+});
+
+test("记录：压缩了对话，程序补的两段不当成人说的", async () => {
+  const inside = (id, text, more, seconds) => ({ ...user(id, text, seconds), providerData: { isCompactInternal: true, ...more } });
+  const made = await read(write(path.join(scratch(), "s1.jsonl"), [
+    user("u1", "接着改", 1),
+    inside("p1", "<conversation_history_summary>\n…\n</conversation_history_summary>", { isSummary: true }, 2),
+    inside("p2", "Please continue with the conversation", { isCompactContinue: true }, 3),
+    assistant("a1", "好", 4),
+  ]));
+  assert.deepEqual(made.items.map((item) => [item.kind, item.text]), [["user", "接着改"], ["notice", "对话已压缩"], ["assistant", "好"]]);
+});
+
+test("记录：待办清单几次改动并成一条，中间干了别的就另起一条", async () => {
+  const todos = (...states) => ({ rawResponse: { todos: states.map((status, index) => ({ id: String(index + 1), content: `第 ${index + 1} 步`, status })) } });
+  const made = await read(write(path.join(scratch(), "s1.jsonl"), [
+    user("u1", "做", 1),
+    call("c1", "k1", "TaskCreate", { subject: "第 1 步" }, 2),
+    outcome("r1", "k1", "TaskCreate", "Task #1 created", todos("pending"), 3),
+    call("c2", "k2", "TaskUpdate", { taskId: "1", status: "in_progress" }, 4),
+    outcome("r2", "k2", "TaskUpdate", "Updated", todos("in_progress"), 5),
+    call("c3", "k3", "Bash", { command: "npm test" }, 6),
+    outcome("r3", "k3", "Bash", "Stdout: ok", { rawResponse: { exitCode: 3, is_error: true }, renderer: { type: "text", value: "(No content)" } }, 7),
+    call("c4", "k4", "TaskUpdate", { taskId: "1", status: "completed" }, 8),
+    outcome("r4", "k4", "TaskUpdate", "Updated", todos("completed", "pending"), 9),
+    call("c5", "k5", "TaskUpdate", { taskId: "9" }, 10),
+    outcome("r5", "k5", "TaskUpdate", "<tool_use_error>No such task</tool_use_error>", {}, 11, "incomplete"),
+  ]));
+  assert.deepEqual(made.items.map((item) => item.kind), ["user", "todo", "command", "todo", "tool"]);
+  assert.deepEqual(made.items[1].todos, [{ text: "第 1 步", state: "active" }]);
+  assert.deepEqual([made.items[2].exit, made.items[2].status, made.items[2].output], [3, "failed", ""]);
+  assert.deepEqual(made.items[3].todos.map((one) => one.state), ["done", "pending"]);
+  assert.deepEqual([made.items[4].name, made.items[4].status, made.items[4].output], ["TaskUpdate", "failed", "No such task"]);
+});
+
+test("记录：各种工具的结果只留给人看的", async () => {
+  const shown = async (name, args, text, toolResult) => (await read(write(path.join(scratch(), "s1.jsonl"), [user("u1", "做", 1), call("c1", "k1", name, args, 2), outcome("r1", "k1", name, text, toolResult, 3)]))).items[1];
+  const files = await shown("Glob", { pattern: "*.txt" }, '["a.txt","b.txt"]', { renderer: { type: "list" }, content: ["a.txt", "b.txt"] });
+  assert.deepEqual([files.class, files.target, files.output], ["list", "*.txt", "a.txt\nb.txt"]);
+  assert.equal((await shown("Read", { file_path: "a.txt" }, '   1→x\n<system-reminder data-role="tool-hint">Read lines 1-1.</system-reminder>', { renderer: { type: "code" } })).output, "   1→x");
+  const moved = await shown("PowerShell", { command: "npm run dev" }, "Status: Running in background with task_id: a1", { backgroundTask: { taskId: "a1" }, renderer: { type: "text", value: "Command moved to background." } });
+  assert.deepEqual([moved.kind, moved.background, moved.output], ["command", true, ""]);
+  const mcp = await shown("DeferExecuteTool", { toolName: "mcp__db__drop_rows", params: { table: "users" } }, "ok", { content: "ok" });
+  assert.deepEqual([mcp.class, mcp.name, mcp.target, JSON.parse(mcp.input)], ["mcp", "mcp__db__drop_rows", "db · drop_rows", { table: "users" }]);
+  const asked = await shown("AskUserQuestion", { questions: [{ question: "用哪个数据库？" }] }, " · 用哪个数据库？ → SQLite", { renderer: { type: "text" } });
+  assert.deepEqual([asked.target, asked.input], ["用哪个数据库？", undefined]);
+});
+
+test("记录：计划是写进文件的那份，拒绝了的也在", async () => {
+  const file = "/home/me/.codebuddy/plans/quiet-river.md";
+  const made = await read(write(path.join(scratch(), "s1.jsonl"), [
+    user("u1", "先规划", 1),
+    call("c1", "k1", "Write", { file_path: file, content: "# 计划\n1. 先改接口\n" }, 2),
+    call("c2", "k2", "Edit", { file_path: file, old_string: "先改接口", new_string: "先补测试" }, 3),
+    call("c3", "k3", "ExitPlanMode", {}, 4),
+    outcome("r3", "k3", "ExitPlanMode", "The user doesn't want to proceed with this plan yet.", {}, 5, "incomplete"),
+  ]));
+  const plan = made.items.find((item) => item.kind === "plan");
+  assert.deepEqual([plan.text, plan.status, made.open_turn], ["# 计划\n1. 先补测试\n", "declined", false]);
+});
+
+test("记录：子代理做的几步从它自己的记录里取", async () => {
+  const dir = scratch();
+  const own = (id, callId, name, args, seconds) => call(id, callId, name, args, seconds);
+  write(path.join(dir, "s1", "subagents", "agent-1.jsonl"), [user("v1", "看目录", 2), own("d1", "j1", "Glob", { pattern: "*.txt" }, 3), result("e1", "j1", "Glob", "completed", "[]", 4), own("d2", "j2", "Bash", { command: "npm test\nnpm run lint" }, 5)]);
+  const made = await read(write(path.join(dir, "s1.jsonl"), [
+    user("u1", "派一个去看", 1),
+    call("c1", "k1", "Agent", { description: "看目录", subagent_type: "general-purpose" }, 2),
+    outcome("r1", "k1", "Agent", "看完了\n\n[Agent ID: agent-1]", { subAgent: { sessionId: "agent-1" }, renderer: { type: "text" } }, 6),
+  ]));
+  const { sub, output, target } = made.items[1];
+  assert.deepEqual([target, output, sub.total], ["看目录", "看完了", 2]);
+  assert.deepEqual(sub.steps.map((step) => [step.kind, step.status, step.command ?? step.target]), [["tool", "done", "*.txt"], ["command", "running", "npm test"]]);
 });
 
 test("记录：人拒绝了一次调用，这一轮就停下", async () => {

@@ -1,0 +1,179 @@
+{
+  "about": "批准：窗口窄，命令、选项折了行",
+  "screen": {
+    "rev": 55,
+    "cols": 44,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "    differently)",
+        "style": "38;2;128;134;139",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 55
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 55
+      },
+      {
+        "text": "● Bash(npm run build && n…porter=dot --bail)",
+        "style": "38;2;138;180;248",
+        "at": 55
+      },
+      {
+        "text": "────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 55
+      },
+      {
+        "text": " Bash command",
+        "style": "1;38;2;40;184;148",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 53
+      },
+      {
+        "text": "   npm run build && npm test --",
+        "at": 55
+      },
+      {
+        "text": "   --reporter=dot --bail",
+        "at": 55
+      },
+      {
+        "text": "   Build the project… every test once",
+        "style": "38;2;184;191;197",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 49
+      },
+      {
+        "text": "────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 49
+      },
+      {
+        "text": " Do you want to proceed?",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 53
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 55
+      },
+      {
+        "text": "   2. Yes, and don't ask again for session (",
+        "wraps": true,
+        "at": 55
+      },
+      {
+        "text": "shift + tab)",
+        "style": "38;2;184;191;197",
+        "at": 55
+      },
+      {
+        "text": "   3. No, and tell CodeBuddy what to do  (es",
+        "wraps": true,
+        "at": 55
+      },
+      {
+        "text": "cape)",
+        "style": "38;2;184;191;197",
+        "at": 55
+      },
+      {
+        "text": " differently",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 55
+      },
+      {
+        "text": "",
+        "at": 39
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        4
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "dfbd2b7bc86b02ac",
+      "kind": "approve",
+      "title": "Bash command",
+      "detail": "Build the project… every test once",
+      "complete": true,
+      "body": [
+        "npm run build && npm test --",
+        "--reporter=dot --bail"
+      ],
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again for session",
+          "key": "2",
+          "scope": "Yes, and don't ask again for session"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

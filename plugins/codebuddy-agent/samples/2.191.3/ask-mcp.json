@@ -1,0 +1,198 @@
+{
+  "about": "批准：MCP 的工具",
+  "screen": {
+    "rev": 31,
+    "cols": 80,
+    "rows": 26,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 25,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  └ No (tell CodeBuddy what to do differently)",
+        "at": 31
+      },
+      {
+        "text": "",
+        "at": 31
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 31
+      },
+      {
+        "text": "",
+        "at": 31
+      },
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 31
+      },
+      {
+        "text": "",
+        "at": 31
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 31
+      },
+      {
+        "text": "",
+        "at": 31
+      },
+      {
+        "text": "● fake - Delete rows (MCP)(table: \"users\", where: \"id… text: \"line oneline two\")",
+        "style": "38;2;138;180;248",
+        "at": 31
+      },
+      {
+        "text": "╭──────────────────────────────────────────────────────────────────────────────╮",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│ Tool use                                                                     │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│   fake - Delete rows(\"table\": \"users\", \"where\": \"id > 3\", \"nested\": {\"a\":    │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│   [1, {\"b\": \"x y\"}], \"c\": null}, \"text\": \"line one\\nline two\") (MCP)         │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│   Delete rows of a table                                                     │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│ Do you want to proceed?                                                      │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│ > 1. Yes                                                                     │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│   2. Yes, and don't ask again for fake - Delete rows commands in          (shi",
+        "wraps": true,
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "ft + tab)",
+        "style": "38;2;184;191;197",
+        "at": 31
+      },
+      {
+        "text": "│ c:\\work\\demo\\packages\\orders-service\\src\\database\\migrations\\2026\\archive    │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│   3. No, and tell CodeBuddy what to do differently (escape)                  │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "│                                                                              │",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "╰──────────────────────────────────────────────────────────────────────────────╯",
+        "style": "38;2;40;184;148",
+        "at": 31
+      },
+      {
+        "text": "",
+        "at": 25
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        8
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "cf91f5d5a10852b2",
+      "kind": "approve",
+      "title": "mcp__fake__Delete rows",
+      "detail": "Delete rows of a table",
+      "complete": true,
+      "body": [
+        "table: users",
+        "where: id > 3",
+        "nested: {\"a\":[1,{\"b\":\"x y\"}],\"c\":null}",
+        "text: line one\nline two"
+      ],
+      "about": "tool",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again for fake - Delete rows commands in c:\\work\\demo\\packages\\orders-service\\src\\database\\migrations\\2026\\archive",
+          "key": "2",
+          "scope": "Yes, and don't ask again for fake - Delete rows commands in c:\\work\\demo\\packages\\orders-service\\src\\database\\migrations\\2026\\archive"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

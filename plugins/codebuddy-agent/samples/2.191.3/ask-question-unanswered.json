@@ -1,0 +1,167 @@
+{
+  "about": "提问：两题都没答就翻到最后一页",
+  "screen": {
+    "rev": 40,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 18,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 36
+      },
+      {
+        "text": "> 问我",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 36
+      },
+      {
+        "text": "",
+        "at": 39
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 39
+      },
+      {
+        "text": "←  ☐ Database  ☐ 检查  ✔ Submit  →",
+        "style": "38;2;184;191;197",
+        "at": 39
+      },
+      {
+        "text": "",
+        "at": 39
+      },
+      {
+        "text": "Review your answers",
+        "style": "1",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 34
+      },
+      {
+        "text": "⚠ You have not answered all questions",
+        "style": "38;2;255;193;7",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 40
+      },
+      {
+        "text": "Ready to submit your answers?",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 40
+      },
+      {
+        "text": "❯ 1. Submit answers",
+        "style": "38;2;40;184;148",
+        "at": 40
+      },
+      {
+        "text": "  2. Cancel",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 40
+      },
+      {
+        "text": "Enter to select · Tab/←/→ to navigate · Esc to cancel",
+        "style": "1;38;2;245;245;245",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 33
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        4
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "1795d06cfa43ea73",
+      "kind": "menu",
+      "title": "Submit answers?",
+      "detail": "⚠ You have not answered all questions",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "Submit answers",
+          "selected": true
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "Cancel"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter",
+        "toggle": "enter"
+      }
+    }
+  }
+}

@@ -154,14 +154,14 @@
     },
     "ask": {
       "state": "present",
-      "mark": "1fb386a13950a843",
+      "mark": "dcfb8f11a3ab9e10",
       "kind": "approve",
       "title": "REPL",
       "detail": "code: \"return await Bash({ command: \"echo second-test\" });\", description: \"Run echo second-test\"",
+      "complete": true,
       "body": [
         "code: \"return await Bash({ command: \"echo second-test\" });\", description: \"Run echo second-test\""
       ],
-      "complete": true,
       "choices": [
         {
           "id": "allow",

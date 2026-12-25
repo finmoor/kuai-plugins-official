@@ -1,0 +1,171 @@
+{
+  "about": "确认计划：长的只写一行，全文在上面",
+  "screen": {
+    "rev": 54,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": " 36. Move part 36 and check the totals",
+        "at": 54
+      },
+      {
+        "text": " 37. Move part 37 and check the totals",
+        "at": 54
+      },
+      {
+        "text": " 38. Move part 38 and check the totals",
+        "at": 54
+      },
+      {
+        "text": " 39. Move part 39 and check the totals",
+        "at": 54
+      },
+      {
+        "text": " 40. Move part 40 and check the totals",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 54
+      },
+      {
+        "text": " Note: back up users first.",
+        "style": "1",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 53
+      },
+      {
+        "text": "● Plan ready",
+        "style": "38;2;138;180;248",
+        "at": 54
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 54
+      },
+      {
+        "text": " Ready to code?",
+        "style": "1;38;2;40;184;148",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 53
+      },
+      {
+        "text": "  Move the table · 共 45 行，完整内容见上方（可滚动回看）",
+        "style": "38;2;184;191;197",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 54
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 54
+      },
+      {
+        "text": " Would you like to proceed?",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 54
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 54
+      },
+      {
+        "text": "   2. No, keep planning (escape)",
+        "at": 54
+      },
+      {
+        "text": "   3. Exit plan mode",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 54
+      },
+      {
+        "text": "",
+        "at": 40
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        9
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "547f1b400ba70ab4",
+      "kind": "plan",
+      "title": "Ready to code?",
+      "detail": "",
+      "complete": false,
+      "body": [
+        "Move the table"
+      ],
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, keep planning",
+          "key": "2"
+        },
+        {
+          "id": "other",
+          "kind": "other",
+          "label": "Exit plan mode",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}

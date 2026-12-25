@@ -1,0 +1,181 @@
+{
+  "about": "敲了 !git status：回车会当命令运行",
+  "screen": {
+    "rev": 6,
+    "cols": 100,
+    "rows": 30,
+    "alt": true,
+    "title": "π - demo",
+    "cursor": {
+      "row": 26,
+      "col": 11,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": " ▀▀█  v1.2.0",
+        "faint": 8,
+        "at": 5
+      },
+      {
+        "text": " █▀ █ escape interrupt · ctrl+c/ctrl+d clear/exit · / commands · ! bash · ctrl+o more",
+        "faint": 80,
+        "at": 5
+      },
+      {
+        "text": " Press ctrl+o to show full startup help and loaded resources.",
+        "faint": 61,
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": " Pi can explain its own features and look up its docs. Ask it how to use or extend Pi.",
+        "faint": 86,
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "[Skills]",
+        "at": 5
+      },
+      {
+        "text": "  api-design, bug-report, changelog, code-review, data-cleanup, deep-research, deploy-check, docs,",
+        "faint": 93,
+        "at": 5
+      },
+      {
+        "text": "docx, email-draft, frontend-design, git-history, incident-notes, interview-prep, json-tools,",
+        "faint": 91,
+        "at": 5
+      },
+      {
+        "text": "load-testing, meeting-notes, migration-guide, morning, naming, onboarding, pdf, postmortem, pptx,",
+        "faint": 90,
+        "at": 5
+      },
+      {
+        "text": "query-tuning, readme, refactor, release-notes, screenshots, skill-creator, sql-review, summary,",
+        "faint": 90,
+        "at": 5
+      },
+      {
+        "text": "test-writing, translate, triage, unit-tests, video-notes, webapp-testing, weekly-report, wiki,",
+        "faint": 99,
+        "at": 5
+      },
+      {
+        "text": "xlsx",
+        "faint": 4,
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": " Warning: fd not found. Offline mode enabled, skipping download.",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": " 只回答：好",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": " 好",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 5
+      },
+      {
+        "text": "!git status",
+        "at": 6
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 5
+      },
+      {
+        "text": "~\\work\\demo",
+        "faint": 61,
+        "at": 5
+      },
+      {
+        "text": "↑10 ↓5 0.0%/200k (auto)                                                                  m1 • medium",
+        "faint": 100,
+        "at": 5
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        25
+      ],
+      [
+        28,
+        29
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "text",
+      "text": "!git status",
+      "lines": 1
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "effort": "medium"
+    }
+  }
+}

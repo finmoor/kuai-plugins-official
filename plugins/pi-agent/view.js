@@ -2,25 +2,33 @@
 //
 // pi 的界面从下往上：状态行（花费、上下文、模型 • 思考深度）、目录行、横线、输入框、横线。干活时
 // 输入框上面那条横线里带着转圈和「Working」。选模型这类面板把输入框换掉，下面那条横线还在。
+// 输入框最高占屏幕的三成（至少五行），放不下的滚出去，横线中间写着「↑ 3 more」「↓ 1 more」。
 "use strict";
 
 const crypto = require("node:crypto");
 
-const RULE = /^─{10,}$/;
-// 干活时的上横线：`── ⠋ Working ─────`
-const BUSY_RULE = /^── (\S) (.+?) ─{3,}$/;
+const RULE = /^─+(?: [↑↓] \d+ more ─+)?$/;
+// 干活时的上横线：`── ⠋ Working ─────`，滚出去几行的后面写着；窗口窄得写不下的只剩转圈
+const BUSY_RULE = /^(?:── (\S) (.+?) ─{3,}(?: ↑ \d+ more ─+)?|─{0,3}[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏]─+)$/;
+// 输入框有几行滚出去了
+const MORE = / [↑↓] \d+ more ─/;
 // 状态行的右边：`gpt-6.1-sol • low`
 const STATUS = /(\S+) • (off|minimal|low|medium|high|xhigh|max)$/;
 // 程序把贴进去的长文字折成的记号：`[paste #1 +12 lines]`、`[paste #2 1234 chars]`
-const FOLDED = /\[paste #\d+ (?:\+(\d+) lines|\d+ chars)\]/;
+const FOLDED = /\[paste #\d+ (?:\+(\d+) lines|(\d+) chars)\]/;
 // 在程序里新开了对话（/new）：清屏以后只有这一行
 const FRESH = /^ ✓ New session started$/;
 // 在程序里换到了别的对话（/resume）：重画那个对话，最后是这一行
 const RESUMED = /^ Resumed session$/;
 // 面板里的按键提示
 const KEYS = /cancel|close|esc|ctrl\+|enter to/i;
-// 输入框最多看这么多行
-const DRAFT_ROWS = 20;
+// 重试时写的，后面跟着倒数：`Retrying (1/3) in 2s... (escape to cancel)`
+const RETRY = /^Retrying \(\d+\/\d+\)/;
+
+/** 输入框、面板的边：满宽的横线（话里也会有一行横线，没有这么宽）。 */
+function edge(text, cols) {
+  return (text.length >= cols && RULE.test(text)) || BUSY_RULE.test(text);
+}
 
 function mark(parts) {
   return crypto.createHash("sha256").update(parts.join("\n")).digest("hex").slice(0, 12);
@@ -35,7 +43,7 @@ function menu(screen, rows, bottom) {
   const hint = screen.lines[hintRow];
   if ((hint.faint ?? 0) < hint.text.trim().length || !/navigate\s+enter select/i.test(hint.text)) return null;
   let top = hintRow;
-  while (top > 0 && !RULE.test(rows[top - 1]) && !BUSY_RULE.test(rows[top - 1])) top--;
+  while (top > 0 && !edge(rows[top - 1], screen.cols)) top--;
   // 上面那条横线滚出去了：没读全
   if (top === 0) return null;
   let end = hintRow;
@@ -117,7 +125,7 @@ function view(screen) {
   // 最后一条横线：它下面是目录行、状态行
   let bottom = -1;
   for (let row = rows.length - 1; row >= 0; row--) {
-    if (RULE.test(rows[row])) {
+    if (rows[row].length >= screen.cols && RULE.test(rows[row])) {
       bottom = row;
       break;
     }
@@ -137,13 +145,8 @@ function view(screen) {
   const status = found ? { effort: found[2] } : {};
 
   // 输入框上面那条横线
-  let top = -1;
-  for (let row = bottom - 1; row >= Math.max(0, bottom - DRAFT_ROWS - 1); row--) {
-    if (RULE.test(rows[row]) || BUSY_RULE.test(rows[row])) {
-      top = row;
-      break;
-    }
-  }
+  let top = bottom - 1;
+  while (top >= 0 && !edge(rows[top], screen.cols)) top--;
   // 面板（选模型、恢复会话、设置）把输入框换掉：里面有整行淡色的按键提示（人敲的字不是淡色的）。提示
   // 在最底下（选模型）或在标题下面（恢复会话）；上面那条横线滚出去了的只看最底下一行
   let last = bottom - 1;
@@ -158,11 +161,13 @@ function view(screen) {
   }
   const hint = hintRow < 0 ? null : screen.lines[hintRow];
   const panel = hint !== null;
-  if (top < 0 && !panel) return { ...unknown, status };
+  // 比输入框最高的还高：不是输入框
+  const tall = bottom - top - 1 > Math.max(5, Math.floor(screen.rows * 0.3));
+  if (!panel && (top < 0 || tall)) return { ...unknown, status };
   if (panel) {
     // 到终端里操作，给一个「关掉」
     let start = hintRow;
-    while (start > 0 && !RULE.test(rows[start - 1]) && !BUSY_RULE.test(rows[start - 1])) start--;
+    while (start > 0 && !edge(rows[start - 1], screen.cols)) start--;
     // 标题那一行右边可能还有别的（恢复会话的筛选条件）
     const picker = modelPanel(rows, start, hintRow, hint.text);
     // 选模型的面板没有标题（第一行是一句提醒）
@@ -192,9 +197,12 @@ function view(screen) {
   const text = typed.join("\n").trim();
   const folded = FOLDED.exec(text);
   let draft;
-  if (text === "") draft = { state: "empty" };
-  else if (folded) draft = { state: "folded", ...(folded[1] ? { lines: Number(folded[1]) + 1 } : {}) };
+  if (MORE.test(rows[top]) || MORE.test(rows[bottom])) draft = { state: "partial", text };
+  else if (text === "") draft = { state: "empty" };
+  else if (folded) draft = { state: "folded", ...(folded[1] ? { lines: Number(folded[1]) } : { chars: Number(folded[2]) }) };
   else draft = { state: "text", text, lines: typed.length };
+  const doing = working?.[2] ?? "";
+  const retry = RETRY.exec(doing);
   return {
     // 输入框以上的不依据（回答在往上滚、转圈在变）；状态行里的用量也在变
     noise: [
@@ -206,11 +214,18 @@ function view(screen) {
     // 干活时也收：排着，这一步做完交给模型
     can_send: true,
     draft,
-    ...(working ? { progress: { why: /compact/i.test(working[2]) ? "compact" : /retry/i.test(working[2]) ? "retry" : "work" } } : {}),
+    ...(working ? { progress: { why: /compact/i.test(doing) ? "compact" : "work", ...(retry ? { what: `${retry[0]}…` } : {}) } } : {}),
     ask: { state: "none", complete: false },
     status,
     ...(rows.slice(0, top).some((text) => FRESH.test(text) || RESUMED.test(text)) ? { rebind: true } : {}),
   };
 }
 
-module.exports = { marker, view };
+/** 上下文一共多大：状态行上写着 `2.7%/272k`、`?/1.0M`。没写的是 0。 */
+function roomOf(screen) {
+  const line = screen.lines.findLast((one) => one.text.trim() !== "")?.text ?? "";
+  const [, size, unit] = /(?:\?|\d%)\/([\d.]+)([kM]?)/.exec(line) ?? [];
+  return size ? Math.round(Number(size) * { k: 1e3, M: 1e6, "": 1 }[unit]) : 0;
+}
+
+module.exports = { marker, roomOf, view };

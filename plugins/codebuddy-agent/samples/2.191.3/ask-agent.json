@@ -1,0 +1,175 @@
+{
+  "about": "批准：子代理要运行的命令",
+  "screen": {
+    "rev": 21,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": false,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 19
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 19
+      },
+      {
+        "text": "● PowerShell(New-Item -Name notes.txt -ItemType File; Remove-Item notes.txt)",
+        "style": "38;2;242;139;130",
+        "at": 21
+      },
+      {
+        "text": "  └ No (tell CodeBuddy what to do differently)",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": "> 做",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": "● general-purpose · Bash(echo from-agent)",
+        "style": "38;2;138;180;248",
+        "at": 21
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": " Bash command · @general-purpose",
+        "style": "1;38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 19
+      },
+      {
+        "text": "   echo from-agent",
+        "at": 21
+      },
+      {
+        "text": "   In the sub agent",
+        "style": "38;2;184;191;197",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;95;99;104",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": " Do you want to proceed?",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": " > 1. Yes",
+        "style": "38;2;40;184;148",
+        "at": 21
+      },
+      {
+        "text": "   2. Yes, and don't ask again for session (shift + tab)",
+        "at": 21
+      },
+      {
+        "text": "   3. No, and tell CodeBuddy what to do differently (escape)",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 21
+      },
+      {
+        "text": "",
+        "at": 8
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        8
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "31fdde552c7c10a2",
+      "kind": "approve",
+      "title": "Bash command",
+      "detail": "In the sub agent · @general-purpose",
+      "complete": true,
+      "body": [
+        "echo from-agent"
+      ],
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and don't ask again for session",
+          "key": "2",
+          "scope": "Yes, and don't ask again for session"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, and tell CodeBuddy what to do differently",
+          "key": "3"
+        }
+      ]
+    }
+  }
+}
