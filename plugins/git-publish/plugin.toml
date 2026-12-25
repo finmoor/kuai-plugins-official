@@ -3,7 +3,7 @@
 #   kuai task set 更新依赖 --after "git-publish/publish draft=true"
 protocol = 4
 name = "git-publish"
-version = "1.0.0"
+version = "1.0.1"
 about = "定时任务运行后，提交改动、推送并创建合并请求"
 about_en = "After a task runs, commits its changes, pushes them and opens a pull request"
 run = ["node", "main.js"]

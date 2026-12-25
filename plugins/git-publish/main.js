@@ -40,13 +40,14 @@ async function remoteOf({ ask, git }, branch) {
 
 /** 远程的默认分支：本地没记着的问远程，问不到的看有没有 `main`、`master`；都没有是空的。 */
 async function defaultOf({ ask }, remote, signal) {
-  const head = (await ask(["symbolic-ref", "--short", "-q", `refs/remotes/${remote}/HEAD`])).stdout.trim();
-  if (head) return head.slice(remote.length + 1);
+  const near = `refs/remotes/${remote}/`;
+  const head = (await ask(["symbolic-ref", "-q", `${near}HEAD`])).stdout.trim();
+  if (head.startsWith(near)) return head.slice(near.length);
   const said = await ask(["ls-remote", "--symref", remote, "HEAD"]).catch(() => signal.throwIfAborted());
   const found = /^ref: refs\/heads\/(\S+)\s+HEAD$/m.exec(said?.stdout ?? "")?.[1];
   if (found) return found;
   for (const name of ["main", "master"]) {
-    if ((await ask(["show-ref", "--verify", "--quiet", `refs/remotes/${remote}/${name}`])).code === 0) return name;
+    if ((await ask(["show-ref", "--verify", "--quiet", `${near}${name}`])).code === 0) return name;
   }
   return "";
 }
@@ -74,13 +75,13 @@ async function request({ run: at, values, lang, signal, key }, { branch, remote,
   const where = ["--repo", at.cwd, "--remote", remote];
   const made = await kuai(["forge", "create", ...where, "--source", branch, ...(values.target ? ["--target", target] : []), `--title=${titled(values.title, at.task.name)}`, "--body", "-", ...(values.draft ? ["--draft"] : [])], { signal, lang, input: at.reply });
   const name = made.answer?.place?.request || say("合并请求", "pull request");
-  if (made.ok) {
-    const { id, url } = made.answer.request;
+  const open = made.answer?.request;
+  if (open && made.ok) {
+    const { id, url } = open;
     output(key, `${id}  ${url}\n`);
     return { message: say(`已创建${name} ${id}`, `Created ${name} ${id}`), url };
   }
   // 已经有了：上次做到一半，或者 AI 自己创建的
-  const open = made.answer?.request;
   if (open) return { message: say(`已推送到${name} ${open.id}`, `Pushed to ${name} ${open.id}`), url: open.url };
   const why = made.answer?.trouble?.why;
   if (["nowhere", "unset", "plain"].includes(why)) {
@@ -98,7 +99,8 @@ serve({
     if ((await ask(["rev-parse", "--is-inside-work-tree"])).stdout.trim() !== "true") {
       throw fail(`不是 git 仓库：${at.cwd}`, { en: `Not a git repository: ${at.cwd}` });
     }
-    const branch = (await ask(["symbolic-ref", "--short", "-q", "HEAD"])).stdout.trim();
+    // 不用 `--short`：有同名标签的会写成 `heads/<名字>`
+    const branch = /^refs\/heads\/(.+)$/.exec((await ask(["symbolic-ref", "-q", "HEAD"])).stdout.trim())?.[1];
     if (!branch) throw fail("当前未检出分支，无法推送", { en: "No branch is checked out, nothing to push" });
     const remote = await remoteOf(all, branch);
     const home = await defaultOf(all, remote, signal);
@@ -114,7 +116,7 @@ serve({
 
     if (await git(["status", "--porcelain"])) {
       await show(["add", "--all"]);
-      const message = fill(settings.message, { task: at.task.name, reply: at.reply });
+      const message = fill(settings.message ?? "", { task: at.task.name, reply: at.reply });
       await show(["commit", "--file", "-"], { input: message, timeout: 300_000 });
     } else if (!(await ahead(all, at, remote, target))) {
       return { skip: true, message: lang === "en" ? "No changes" : "没有改动" };
