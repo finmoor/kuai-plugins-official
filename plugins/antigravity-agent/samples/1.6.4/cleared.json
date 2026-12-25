@@ -1,0 +1,165 @@
+{
+  "about": "/clear 之后",
+  "screen": {
+    "rev": 490,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI",
+    "cursor": {
+      "row": 8,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.4",
+        "at": 490
+      },
+      {
+        "text": "     ▀▀▀▀▀▀       me@example.com (Google AI)",
+        "at": 490
+      },
+      {
+        "text": "    ▀▀▀▀▀▀▀▀      Gemini Neon (Low)",
+        "at": 490
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄     ~/work",
+        "at": 490
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 490
+      },
+      {
+        "text": ">",
+        "at": 490
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 490
+      },
+      {
+        "text": "? for shortcuts                                                                                        Gemini Neon · low",
+        "faint": 105,
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 487
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 487
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 487
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 487
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 489
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 489
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        6
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

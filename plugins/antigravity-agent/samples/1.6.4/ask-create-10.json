@@ -1,0 +1,82 @@
+{
+  "about": "要人确认：建文件，只有 10 行高，上边滚出去了",
+  "screen": {
+    "rev": 375,
+    "cols": 80,
+    "rows": 10,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 9,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  1  +  A=1",
+        "at": 375
+      },
+      {
+        "text": "  2  +  B=2",
+        "at": 375
+      },
+      {
+        "text": "  3  +  C=3",
+        "at": 375
+      },
+      {
+        "text": "",
+        "at": 374
+      },
+      {
+        "text": "Allow creation of this file?",
+        "at": 375
+      },
+      {
+        "text": "> 1. Yes, allow creation",
+        "at": 375
+      },
+      {
+        "text": "  2. No, deny creation",
+        "at": 375
+      },
+      {
+        "text": "",
+        "at": 374
+      },
+      {
+        "text": "  ↑/↓ Navigate · f full diff",
+        "at": 375
+      },
+      {
+        "text": "esc to cancel\t  \t       \t       Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 375
+      }
+    ]
+  },
+  "view": {
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "noise": [],
+    "ask": {
+      "state": "unknown",
+      "complete": false
+    },
+    "above": 200
+  }
+}

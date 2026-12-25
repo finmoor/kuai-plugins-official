@@ -1,0 +1,182 @@
+{
+  "about": "设置的面板",
+  "screen": {
+    "rev": 243,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 29,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> /model",
+        "at": 243
+      },
+      {
+        "text": "  ⎿  Exited /model command",
+        "at": 243
+      },
+      {
+        "text": "",
+        "at": 243
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 243
+      },
+      {
+        "text": ">",
+        "at": 243
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 243
+      },
+      {
+        "text": "Settings",
+        "at": 243
+      },
+      {
+        "text": "",
+        "at": 243
+      },
+      {
+        "text": "  Search:",
+        "at": 243
+      },
+      {
+        "text": "          ────────────────────",
+        "at": 243
+      },
+      {
+        "text": "",
+        "at": 242
+      },
+      {
+        "text": "> Agent Mode                   auto",
+        "at": 243
+      },
+      {
+        "text": "  Agent View on Start          off",
+        "at": 243
+      },
+      {
+        "text": "  Animation Speed              medium",
+        "at": 243
+      },
+      {
+        "text": "  Artifact Review              asks for review",
+        "at": 243
+      },
+      {
+        "text": "  Billing Plan                 Google AI ›",
+        "faint": 2,
+        "at": 243
+      },
+      {
+        "text": "  Color Scheme                 terminal",
+        "at": 243
+      },
+      {
+        "text": "  Conversation Picker Grouping none",
+        "at": 243
+      },
+      {
+        "text": "  Copy on Select               on",
+        "at": 243
+      },
+      {
+        "text": "  Editor                       auto ($EDITOR)",
+        "at": 243
+      },
+      {
+        "text": "  Editor Mode                  default",
+        "at": 243
+      },
+      {
+        "text": "",
+        "at": 243
+      },
+      {
+        "text": "  'request review': standard behavior. 'accept-edits': auto-approve file edits, prompt for commands. 'auto': auto-",
+        "faint": 114,
+        "at": 243
+      },
+      {
+        "text": "  approve edits and safe commands (enforces terminal sandboxing), prompt on irreversible actions. 'plan': research and",
+        "faint": 118,
+        "at": 243
+      },
+      {
+        "text": "  plan without making changes",
+        "faint": 29,
+        "at": 243
+      },
+      {
+        "text": "  [1-10 of 28 items]",
+        "at": 243
+      },
+      {
+        "text": "",
+        "at": 243
+      },
+      {
+        "text": "Keyboard: ↑/↓ Navigate  ←/→ Change  enter Select  esc Clear Search/Exit",
+        "at": 243
+      },
+      {
+        "text": "",
+        "at": 243
+      },
+      {
+        "text": "                                                                       \t\t       \t       \t       auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 243
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        2
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "9ad3af52839c059e",
+      "kind": "dialog",
+      "title": "Settings",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    },
+    "hint": "Keyboard: ↑/↓ Navigate  ←/→ Change  enter Select  esc Clear Search/Exit"
+  }
+}

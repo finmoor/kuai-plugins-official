@@ -1,0 +1,168 @@
+{
+  "about": "干活中：在跑命令",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI",
+    "cursor": {
+      "row": 27,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "● Ran (ping -n 3 127.0.0.1)",
+        "at": 1
+      },
+      {
+        "text": "● Edited 1 file (walkthrough.md) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  已完成执行，结果已记录在",
+        "at": 1
+      },
+      {
+        "text": "  ~/home/.gemini/antigravity-cli/brain/525e4a88-9287-48d7-",
+        "at": 1
+      },
+      {
+        "text": "  a13a-698e3e6079b2/walkthrough.md 中（ping -n 3 127.0.0.1 退出码 0，3 个数据包全部成功返回，0% 丢失）。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> 依次做，不要多说：用写文件工具建 a.txt，内容两行 hello 和 world；把 hello 改成 hi；读 a.txt；列目录；搜 world",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "○ Thought for 6.4s (Target file creation requires writing the initial two-line content, followed by an immediate re...)",
+        "at": 1
+      },
+      {
+        "text": "● Edited 1 file (a.txt)",
+        "at": 1
+      },
+      {
+        "text": "● Explored 1 file (a.txt)",
+        "at": 1
+      },
+      {
+        "text": "● Ran (Get-ChildItem)",
+        "at": 1
+      },
+      {
+        "text": "● Ran (Select-String -Path * -Pattern \"world\") failed (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Command",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> 运行 ping -n 20 127.0.0.1",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "○ Running (ping -n 20 127.0.0.1) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "⣯ Running command... 4s",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "esc to cancel                                                                                          Gemini Neon · low",
+        "faint": 107,
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        25
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

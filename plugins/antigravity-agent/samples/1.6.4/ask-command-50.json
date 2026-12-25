@@ -1,0 +1,172 @@
+{
+  "about": "要人确认：运行命令，50 列",
+  "screen": {
+    "rev": 1322,
+    "cols": 50,
+    "rows": 24,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 1322
+      },
+      {
+        "text": "",
+        "at": 1321
+      },
+      {
+        "text": "Requesting permission for:",
+        "at": 1322
+      },
+      {
+        "text": "   echo one",
+        "at": 1322
+      },
+      {
+        "text": "abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcd",
+        "at": 1322
+      },
+      {
+        "text": "efghi-abcdefghi-abcdefghi-abcdefghi-abcdefgh",
+        "at": 1322
+      },
+      {
+        "text": "i-abcdefghi-abcdefghi-abcdefghi-abcdefghi-ab",
+        "at": 1322
+      },
+      {
+        "text": "cdefghi-",
+        "at": 1322
+      },
+      {
+        "text": "two && echo 三",
+        "at": 1322
+      },
+      {
+        "text": "",
+        "at": 1321
+      },
+      {
+        "text": "Run this command?",
+        "at": 1322
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 1322
+      },
+      {
+        "text": "  2. Yes, and always allow in this conversation",
+        "at": 1322
+      },
+      {
+        "text": "for commands that start with 'echo one",
+        "at": 1322
+      },
+      {
+        "text": "abcdefghi-abcdefghi-abcdefghi-abcdefghi-",
+        "at": 1322
+      },
+      {
+        "text": "abcdefghi-abcdefghi-abcdefghi-a...'",
+        "at": 1322
+      },
+      {
+        "text": "  3. Yes, and always allow for commands that start",
+        "at": 1322
+      },
+      {
+        "text": "with 'echo one abcdefghi-abcdefghi-abcdefghi-",
+        "at": 1322
+      },
+      {
+        "text": "abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'",
+        "at": 1322
+      },
+      {
+        "text": "(Persist to settings.json)",
+        "at": 1322
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 1322
+      },
+      {
+        "text": "",
+        "at": 1321
+      },
+      {
+        "text": "  ↑/↓ Navigate · tab Amend · ctrl+g edit/expand co",
+        "at": 1322
+      },
+      {
+        "text": "esc to cancel         ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 1322
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {},
+    "ask": {
+      "state": "present",
+      "mark": "81b22829bd9f4211",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-",
+        "two && echo 三"
+      ],
+      "complete": true,
+      "about": "command",
+      "guess": true,
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'",
+          "key": "2",
+          "scope": "commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    }
+  }
+}

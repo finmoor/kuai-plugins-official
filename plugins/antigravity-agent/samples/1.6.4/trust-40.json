@@ -1,0 +1,159 @@
+{
+  "about": "信任目录：40 列",
+  "screen": {
+    "rev": 6,
+    "cols": 40,
+    "rows": 24,
+    "alt": true,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 15,
+      "col": 39,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "Accessing workspace:",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "C:\\Users\\me\\work\\one\\two\\three\\",
+        "at": 6
+      },
+      {
+        "text": "s\\1\\tmp\\demo\\work2",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "Do you trust the contents of this",
+        "at": 6
+      },
+      {
+        "text": "project?",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "Antigravity CLI requires permission to",
+        "at": 6
+      },
+      {
+        "text": "read, edit, and execute files here.",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "> Yes, I trust this folder",
+        "at": 6
+      },
+      {
+        "text": "  No, exit",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "  ↑/↓ Navigate · enter Confirm",
+        "at": 6
+      },
+      {
+        "text": "                auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "c428fd24f88eb432",
+      "kind": "menu",
+      "title": "Do you trust the contents of this project?",
+      "detail": "Accessing workspace:\nC:\\Users\\me\\work\\one\\two\\three\\s\\1\\tmp\\demo\\work2\nAntigravity CLI requires permission to read, edit, and execute files here.",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "Yes, I trust this folder",
+          "selected": true
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "No, exit"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter"
+      }
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

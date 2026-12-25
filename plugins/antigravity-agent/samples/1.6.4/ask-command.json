@@ -1,0 +1,203 @@
+{
+  "about": "要人确认：运行命令（规划模式下）",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 29,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  已创建实施计划：~/home/.gemini/antigravity-cli/brain/525",
+        "at": 1
+      },
+      {
+        "text": "  e4a88-9287-48d7-a13a-698e3e6079b2/implementation_plan.md（你也可以使用 /artifact 查看）。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  有一个待确认的问题：请求中的 第三行 ghi 是误输入，还是需要对 ping 输出的第三行做特定处理？",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  请回复确认是否按计划执行 ping -n 3 127.0.0.1。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "> /artifact",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  Review submitted",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> [Approved] implementation_plan.md",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "● Ran (ping -n 3 127.0.0.1) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Command",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Requesting permission for:",
+        "at": 1
+      },
+      {
+        "text": "   ping -n 3 127.0.0.1",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Run this command?",
+        "at": 1
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 1
+      },
+      {
+        "text": "  2. Yes, and always allow in this conversation for commands that start with 'ping -n 3 127.0.0.1'",
+        "at": 1
+      },
+      {
+        "text": "  3. Yes, and always allow for commands that start with 'ping -n 3 127.0.0.1' (Persist to settings.json)",
+        "at": 1
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  ↑/↓ Navigate · tab Amend · ctrl+g edit/expand command · ctrl+r Review",
+        "at": 1
+      },
+      {
+        "text": "esc to cancel                                                    plan · Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        15
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "plan"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "75b5fdb608239be5",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "ping -n 3 127.0.0.1"
+      ],
+      "complete": true,
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'ping -n 3 127.0.0.1'",
+          "key": "2",
+          "scope": "commands that start with 'ping -n 3 127.0.0.1'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'ping -n 3 127.0.0.1' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'ping -n 3 127.0.0.1'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    }
+  }
+}

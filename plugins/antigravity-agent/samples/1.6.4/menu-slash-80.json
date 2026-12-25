@@ -1,0 +1,148 @@
+{
+  "about": "补全菜单：80 列 24 行",
+  "screen": {
+    "rev": 11,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 14,
+      "col": 5,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "    ▀▀▀▀▀▀▀▀",
+        "at": 11
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄",
+        "at": 11
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": "  Antigravity CLI 1.6.4",
+        "at": 11
+      },
+      {
+        "text": "  me@example.com (Google AI)",
+        "at": 11
+      },
+      {
+        "text": "  Gemini Neon (Low)",
+        "at": 11
+      },
+      {
+        "text": "  ~/work",
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 10
+      },
+      {
+        "text": "",
+        "at": 11
+      },
+      {
+        "text": " ┃ Introducing Gemini Helium",
+        "at": 11
+      },
+      {
+        "text": " ┃ The next evolution of Gemini models for efficient, fast tasks.",
+        "at": 11
+      },
+      {
+        "text": " ┃ esc to dismiss",
+        "at": 11
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "at": 11
+      },
+      {
+        "text": "> /mo",
+        "at": 11
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "at": 11
+      },
+      {
+        "text": "> /model               Set a model, or run a single prompt on another model",
+        "faint": 67,
+        "at": 11
+      },
+      {
+        "text": "  /remote-control      Turn on remote control for this session (off to disable)",
+        "faint": 62,
+        "at": 11
+      },
+      {
+        "text": "  /teamwork            Invoke a team of agents to autonomously tackle large p...",
+        "faint": 69,
+        "at": 11
+      },
+      {
+        "text": "  /permissions         Manage tool permissions",
+        "faint": 32,
+        "at": 11
+      },
+      {
+        "text": "  /agy-customizations  Comprehensive guide and reference for the Antigravity ...",
+        "faint": 59,
+        "at": 11
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "  ↑/↓ Navigate · enter Select · tab Complete",
+        "at": 10
+      },
+      {
+        "text": "esc to cancel                                                  Gemini Neon · low",
+        "faint": 67,
+        "at": 11
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        12
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "text",
+      "text": "/mo",
+      "lines": 1
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

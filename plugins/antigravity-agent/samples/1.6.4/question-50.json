@@ -1,0 +1,195 @@
+{
+  "about": "提问：单选，50 列",
+  "screen": {
+    "rev": 118,
+    "cols": 50,
+    "rows": 30,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 29,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "● Edited 1 file (.env) (ctrl+o to expand)",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 118
+      },
+      {
+        "text": "Pending edit",
+        "at": 118
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 118
+      },
+      {
+        "text": "───────────────────────────────────────────────",
+        "at": 118
+      },
+      {
+        "text": "> 把 .env 里的 A=1 改成 A=3",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 118
+      },
+      {
+        "text": "● Edited 1 file (.env) (ctrl+o to expand)",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 118
+      },
+      {
+        "text": "Pending edit",
+        "at": 118
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 118
+      },
+      {
+        "text": "───────────────────────────────────────────────",
+        "at": 118
+      },
+      {
+        "text": "> 用提问工具问我一题单选：要苹果还是梨。我答了你",
+        "at": 118
+      },
+      {
+        "text": "  只回好",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 116
+      },
+      {
+        "text": "? 要苹果还是梨？",
+        "at": 116
+      },
+      {
+        "text": "",
+        "at": 116
+      },
+      {
+        "text": "Question",
+        "at": 116
+      },
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 118
+      },
+      {
+        "text": "",
+        "at": 116
+      },
+      {
+        "text": "Question 1/1: 要苹果还是梨？",
+        "at": 116
+      },
+      {
+        "text": "",
+        "at": 115
+      },
+      {
+        "text": "> 1. (Recommended) 苹果",
+        "at": 116
+      },
+      {
+        "text": "  2. 梨",
+        "at": 116
+      },
+      {
+        "text": "  3. Write-in...",
+        "at": 116
+      },
+      {
+        "text": "",
+        "at": 116
+      },
+      {
+        "text": "  ↑/↓ Navigate · enter Select · esc Skip",
+        "at": 116
+      },
+      {
+        "text": "esc to cancel         ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 118
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        18
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {},
+    "ask": {
+      "state": "present",
+      "mark": "6dd53ffc6543d766",
+      "kind": "question",
+      "title": "要苹果还是梨？",
+      "detail": "1/1",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "(Recommended) 苹果",
+          "selected": true
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "梨"
+        },
+        {
+          "id": "o3",
+          "kind": "other",
+          "label": "Write-in..."
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter"
+      }
+    }
+  }
+}

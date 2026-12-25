@@ -1,0 +1,246 @@
+{
+  "about": "换模型的面板",
+  "screen": {
+    "rev": 235,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 29,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  • .env（12 B）",
+        "at": 235
+      },
+      {
+        "text": "  • a.txt（9 B）",
+        "at": 235
+      },
+      {
+        "text": "  • b.txt（6 B）",
+        "at": 235
+      },
+      {
+        "text": "  • red.png（80 B）",
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 235
+      },
+      {
+        "text": "  需要我查看其中某个文件的内容，或者做些什么？",
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 222
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 235
+      },
+      {
+        "text": ">",
+        "at": 235
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 235
+      },
+      {
+        "text": "Switch Model",
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 230
+      },
+      {
+        "text": "  Search:",
+        "at": 235
+      },
+      {
+        "text": "          ────────────────────",
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 235
+      },
+      {
+        "text": "> Gemini Neon       (current)",
+        "faint": 16,
+        "at": 235
+      },
+      {
+        "text": "  Gemini Carbon",
+        "at": 235
+      },
+      {
+        "text": "  Gemini Helium",
+        "at": 235
+      },
+      {
+        "text": "  Gemini Hydrogen",
+        "at": 235
+      },
+      {
+        "text": "  Orchestrator",
+        "at": 235
+      },
+      {
+        "text": "  Claude Opus 5.5",
+        "at": 235
+      },
+      {
+        "text": "  Claude Sonnet 5.5",
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 235
+      },
+      {
+        "text": "  Effort  ◂      ◉──────────○──────────○──────────○      ▸",
+        "at": 235
+      },
+      {
+        "text": "                low      medium      high       xhigh",
+        "faint": 34,
+        "at": 235
+      },
+      {
+        "text": "            Faster responses, lighter reasoning — great for simpler tasks",
+        "faint": 73,
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 235
+      },
+      {
+        "text": "Keyboard: ↑/↓ Navigate  ←/→ Effort  enter Select  esc Go Back",
+        "at": 235
+      },
+      {
+        "text": "",
+        "at": 230
+      },
+      {
+        "text": "                                                                                                auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 235
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        6
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "5ccdfffaa5ffba7d",
+      "kind": "dialog",
+      "title": "Switch Model",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "panel": {
+      "id": "model",
+      "options": [
+        {
+          "id": "gemini-4-neon",
+          "label": "Gemini Neon",
+          "pointed": true,
+          "current": true
+        },
+        {
+          "id": "gemini-4-carbon",
+          "label": "Gemini Carbon"
+        },
+        {
+          "id": "gemini-helium",
+          "label": "Gemini Helium"
+        },
+        {
+          "id": "gemini-4-hydrogen",
+          "label": "Gemini Hydrogen"
+        },
+        {
+          "id": "gemini-pro-orchestrator-neon",
+          "label": "Orchestrator"
+        },
+        {
+          "id": "claude-opus-5-5",
+          "label": "Claude Opus 5.5"
+        },
+        {
+          "id": "claude-sonnet-5-5",
+          "label": "Claude Sonnet 5.5"
+        }
+      ],
+      "prev": "up",
+      "next": "down",
+      "apply": "enter"
+    },
+    "panels": [
+      {
+        "id": "effort",
+        "options": [
+          {
+            "id": "low",
+            "label": "low",
+            "pointed": true
+          },
+          {
+            "id": "medium",
+            "label": "medium"
+          },
+          {
+            "id": "high",
+            "label": "high"
+          },
+          {
+            "id": "xhigh",
+            "label": "xhigh"
+          }
+        ],
+        "prev": "left",
+        "next": "right",
+        "apply": "enter"
+      }
+    ],
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    },
+    "hint": "Keyboard: ↑/↓ Navigate  ←/→ Effort  enter Select  esc Go Back"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "about": "面板：/artifact，有等人过目的计划",
+  "screen": {
+    "rev": 782,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 29,
+      "col": 97,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  松风拂面意悠然。",
+        "at": 782
+      },
+      {
+        "text": "  幽谷泉声清耳畔，",
+        "at": 782
+      },
+      {
+        "text": "  登高远望天地宽。",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 782
+      },
+      {
+        "text": "? 喜欢哪个？",
+        "at": 782
+      },
+      {
+        "text": "> 梨",
+        "at": 782
+      },
+      {
+        "text": "? 要哪些？",
+        "at": 782
+      },
+      {
+        "text": "> 葱, 蒜",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 782
+      },
+      {
+        "text": "  好",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 781
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 782
+      },
+      {
+        "text": "> /plan 建 c.txt，内容 1。计划写三行就够",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 782
+      },
+      {
+        "text": "○ Thought for 7.1s (Target requires generating a file containing specific text within a constrained structural scop...)",
+        "at": 782
+      },
+      {
+        "text": "● Edited 1 file (implementation_plan.md) (ctrl+o to expand)",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 782
+      },
+      {
+        "text": "  已创建实施计划",
+        "at": 782
+      },
+      {
+        "text": "  ~/home/.gemini/antigravity-cli/brain/76527a70-869e-43bd-",
+        "at": 782
+      },
+      {
+        "text": "  9090-e40fc583381f/implementation_plan.md，请使用 /artifact 查看并回复确认是否执行。",
+        "at": 782
+      },
+      {
+        "text": "                                                                                        1 artifact · /artifact to review",
+        "at": 782
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 782
+      },
+      {
+        "text": ">",
+        "at": 782
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 781
+      },
+      {
+        "text": "Action required (1 left)",
+        "at": 782
+      },
+      {
+        "text": "› □ new implementation_plan.md   open  approve reject",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 782
+      },
+      {
+        "text": "Keyboard: ↑/↓ Navigate  y/n Approve/reject  shift+a Approve all  p Preview  ctrl+g open in editor  esc Done",
+        "at": 782
+      },
+      {
+        "text": "",
+        "at": 782
+      },
+      {
+        "text": "                                                                                                plan · Gemini Neon · low",
+        "faint": 20,
+        "at": 782
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        20
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "e2d0b6cf23c51ca9",
+      "kind": "dialog",
+      "title": "Action required (1 left)",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "plan"
+    },
+    "hint": "Keyboard: ↑/↓ Navigate  y/n Approve/reject  shift+a Approve all  p Preview  ctrl+g open in editor  esc Done"
+  }
+}

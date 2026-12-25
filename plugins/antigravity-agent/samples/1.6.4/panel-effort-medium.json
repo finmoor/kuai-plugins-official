@@ -1,0 +1,206 @@
+{
+  "about": "思考深度的面板：指着第二档",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI",
+    "cursor": {
+      "row": 25,
+      "col": 55,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "─────────────────────────────────────────────── Conversation compacted ────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "\t       \t       \t       50 steps summarized · context 22.4k → ~19.3k (1.2k summary) · took 12s",
+        "faint": 94,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> 只答一",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  一",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "> /model",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  Exited /model command",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "> /model",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  Model set to Orchestrator: Gemini Neon (High) plans, Gemini Helium (High) executes",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "> /model",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  Model set to Gemini Neon (Low)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "Set Effort",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  ◂      ●━━━━━━━━━━◉──────────○──────────○      ▸",
+        "at": 1
+      },
+      {
+        "text": "        low      medium      high       xhigh",
+        "faint": 22,
+        "at": 1
+      },
+      {
+        "text": "    Balanced speed and reasoning quality for most tasks",
+        "faint": 55,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Keyboard: ←/→ Effort  enter Select  esc Go Back",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "                                                                                        accept-edits · Gemini Neon · low",
+        "faint": 20,
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        17
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "715287c3066529a0",
+      "kind": "dialog",
+      "title": "Set Effort",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "panel": {
+      "id": "effort",
+      "options": [
+        {
+          "id": "low",
+          "label": "low"
+        },
+        {
+          "id": "medium",
+          "label": "medium",
+          "pointed": true
+        },
+        {
+          "id": "high",
+          "label": "high"
+        },
+        {
+          "id": "xhigh",
+          "label": "xhigh"
+        }
+      ],
+      "prev": "left",
+      "next": "right",
+      "apply": "enter"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "edits"
+    },
+    "hint": "Keyboard: ←/→ Effort  enter Select  esc Go Back"
+  }
+}
