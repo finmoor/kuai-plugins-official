@@ -57,11 +57,10 @@ class Board {
     return { state: count.waiting ? "waiting" : count.running ? "running" : "idle", ...count };
   }
 
-  /** 编号对得上的，没有就看名字；一个都没有、几个同名的回空的。 */
+  /** 编号对得上的，没有就是叫这个名字的各个。 */
   find(which) {
-    if (this.all.has(which)) return this.all.get(which);
-    const same = [...this.all.values()].filter(({ name }) => name === which);
-    return same.length === 1 ? same[0] : null;
+    if (this.all.has(which)) return [this.all.get(which)];
+    return [...this.all.values()].filter(({ name }) => name === which);
   }
 }
 
