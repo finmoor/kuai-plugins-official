@@ -42,8 +42,9 @@ function pick(list, limit, rank) {
 }
 
 const list = {
+  // 不用 `--all`：贮藏、注释这些是 git 自己的提交。新分支还没提交过的没有 HEAD
   async commit(cwd, query, limit) {
-    const all = await recent(cwd, ["log", "--no-show-signature", "--exclude=refs/stash", "--all", `--max-count=${COMMITS}`, "--format=%H%x1f%h%x1f%s%x1f%an%x1f%as"]);
+    const all = await recent(cwd, ["log", "--no-show-signature", "--ignore-missing", "--branches", "--tags", "--remotes", `--max-count=${COMMITS}`, "--format=%H%x1f%h%x1f%s%x1f%an%x1f%as", "HEAD", "--"]);
     const found = pick(all, limit, ([commit, , subject, author]) =>
       commit.startsWith(query) ? 0 : subject.toLowerCase().includes(query) ? 1 : author.toLowerCase().includes(query) ? 2 : -1,
     );
