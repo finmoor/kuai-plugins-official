@@ -136,6 +136,32 @@ test("登录的是谁；没令牌、过期、权限不够、限流、不是 GitH
   assert.match((await fails("requests", { values: { token: "口令" } })).message, /^令牌无效/);
 });
 
+test("只在内容里说限流的；没说原因的写状态码；样子不对的说不是接口的格式", async (t) => {
+  let answer;
+  const { ask } = await start(t, () => answer);
+  const wanted = { source: "a", target: "b", title: "x" };
+  const all = [["test", {}], ["requests", {}], ["checks", { commits: [SHA] }], ["create", wanted]];
+  const each = async (reply, code, message) => {
+    answer = reply;
+    for (const [method, params] of all) {
+      const { error } = await ask(method, params);
+      assert.equal(error?.code, code, `${method} ${JSON.stringify(reply)}`);
+      assert.match(error.message, message, method);
+    }
+  };
+  // GitHub 有几种限流不写响应头
+  await each([403, { message: "You have exceeded a secondary rate limit" }], -32006, /限制了请求频率/);
+  await each([403, {}], -32013, /^令牌的权限不足：HTTP 403$/);
+  await each([403, { message: { base: "x" } }], -32013, /^令牌的权限不足：HTTP 403$/);
+  await each([400, { message: { base: "x" } }], -32000, /失败：HTTP 400$/);
+  await each([400, { message: "Bad", errors: { base: "x" } }], -32000, /失败：Bad$/);
+  await each([400, { message: "Bad", errors: [null, { message: { base: "x" } }] }], -32000, /失败：Bad$/);
+  for (const body of ["null", "[]"]) await each([200, body], -32000, /不是 GitHub 接口的格式（HTTP 200）/);
+  // 创建成了却没有编号
+  answer = [201, { title: "x" }];
+  assert.match((await ask("create", wanted)).error.message, /不是 GitHub 接口的格式（HTTP 201）/);
+});
+
 test("创建：草稿、已经有了、没有新提交、权限不够", async (t) => {
   let answer = [201, { number: 13, title: "登录改版", html_url: "https://git.example.com/team/app/pull/13", draft: true, head: { sha: SHA }, user: { login: "dev-a" }, updated_at: "2026-12-20T00:00:00Z" }];
   const { ask, got } = await start(t, () => answer);
@@ -172,6 +198,9 @@ test("接口在哪", () => {
   const at = (web, api) => Object.values(apis(api, web));
   assert.deepEqual(at("https://github.com/team/app"), ["https://api.github.com", "https://api.github.com/graphql"]);
   assert.deepEqual(at("https://github.com/team/app", "https://api.github.com/"), ["https://api.github.com", "https://api.github.com/graphql"]);
+  // 只填了站点的，当没填
+  assert.deepEqual(at("https://github.com/team/app", "https://github.com/"), ["https://api.github.com", "https://api.github.com/graphql"]);
+  assert.deepEqual(at("https://corp.ghe.com/team/app", "https://corp.ghe.com"), ["https://api.corp.ghe.com", "https://api.corp.ghe.com/graphql"]);
   assert.deepEqual(at("https://corp.ghe.com/team/app"), ["https://api.corp.ghe.com", "https://api.corp.ghe.com/graphql"]);
   // 远程、接口地址写成 http 的，令牌也不明文发出去
   assert.deepEqual(at("http://github.com/team/app"), ["https://api.github.com", "https://api.github.com/graphql"]);

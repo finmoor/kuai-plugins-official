@@ -10,6 +10,11 @@ const REST = 60_000;
 /** 最多跟几次跳转：仓库改过名的会跳到新名字的接口 */
 const HOPS = 3;
 
+/** 是文字的才要，别的是 undefined：报错的那几栏，各家、各版本写什么的都有。 */
+const phrase = (value) => (typeof value === "string" ? value : undefined);
+/** 是不是 `{…}`。 */
+const isObject = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+
 const wrong = (message, en) => fail(message, { code: codes.BAD_PARAMS, en });
 
 /** 填的接口地址 → 末尾没有 `/` 的。 */
@@ -76,7 +81,7 @@ async function secured(url, signal) {
 const limited = (host, retry) => fail(`${host} 限制了请求频率，请稍后重试`, { code: codes.BUSY, en: `${host} is limiting requests. Try again later`, retry });
 
 /**
- * 问一次，回 `{status, headers, body}`：`body` 是解析好的 JSON，不是 JSON 的是 undefined。连不上、没回答、限流了抛错，
+ * 问一次，回 `{status, headers, body}`：`body` 是解析好的 JSON，不是 `{…}` 的是 undefined。连不上、没回答、限流了抛错，
  * 别的状态码自己看。
  */
 async function call(url, { method = "GET", headers = {}, body, signal, wait = WAIT } = {}) {
@@ -119,7 +124,7 @@ async function call(url, { method = "GET", headers = {}, body, signal, wait = WA
   try {
     answer = JSON.parse(text);
   } catch {}
-  return { status: reply.status, headers: reply.headers, body: answer };
+  return { status: reply.status, headers: reply.headers, body: isObject(answer) ? answer : undefined };
 }
 
-module.exports = { address, authorization, call, limited, resting, wrong };
+module.exports = { address, authorization, call, isObject, limited, phrase, resting, wrong };

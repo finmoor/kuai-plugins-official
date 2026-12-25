@@ -3,7 +3,7 @@
 "use strict";
 
 const { codes, fail, run, serve } = require("./kuai.js");
-const { address, authorization, call, limited, resting } = require("./http.js");
+const { address, authorization, call, isObject, limited, phrase, resting } = require("./http.js");
 
 /** 从 GitHub CLI 取来的登录留多久，毫秒。 */
 const KEPT = 5 * 60_000;
@@ -11,11 +11,11 @@ const KEPT = 5 * 60_000;
 /** 接口在哪：没填的照网页的主机名。GitHub 自己的站点一律 https，令牌不明文发出去。 */
 function apis(api, web) {
   const { origin, hostname } = new URL(web);
+  const given = api?.trim() ? address(api) : "";
   let rest = `${origin}/api/v3`;
-  if (api?.trim()) {
-    rest = address(api);
-    // 只填了站点的
-    if (rest === origin && hostname !== "github.com") rest = `${origin}/api/v3`;
+  // 只填了站点的，当没填
+  if (given && given !== origin) {
+    rest = given;
   } else if (hostname === "github.com" || hostname.endsWith(".ghe.com")) {
     rest = `https://api.${hostname}`;
   }
@@ -30,6 +30,9 @@ const logins = new Map();
 const unset = () => fail("未设置令牌，此主机上的 GitHub CLI 也未登录", { code: codes.LOGIN, en: "No token set, and GitHub CLI on this host is not signed in" });
 const expired = () => fail("令牌无效或已过期", { code: codes.LOGIN, en: "The token is invalid or has expired" });
 const refused = (why) => fail(`令牌的权限不足：${why}`, { code: codes.DENIED, en: `The token lacks permission: ${why}` });
+
+/** 说的是限流了。 */
+const spent = (said) => /rate limit/i.test(said ?? "");
 
 /** GitHub CLI 在 `host` 上的登录；没装、没登录抛 `LOGIN`。 */
 async function signedIn(host, signal) {
@@ -47,37 +50,38 @@ async function signedIn(host, signal) {
   return token;
 }
 
-/** 填的 `values` → 怎么问：`ask` 问 GraphQL，回 `{data, errors}`；`post` 问 REST。 */
+/** 填的 `values` → 怎么问：`ask` 问 GraphQL，回 `{data, errors}`；`post` 问 REST；`odd` 是回答的样子不对时报的。 */
 async function client(values, web, signal) {
   const { host } = new URL(web);
   const { rest, graphql } = apis(values.api, web);
   const mine = values.token?.trim();
   const headers = authorization(mine || (await signedIn(host, signal)));
+  const at = new URL(rest).host;
+  const odd = (status) => fail(`${at} 的回答不是 GitHub 接口的格式（HTTP ${status}），请检查接口地址`, { en: `${at} did not answer like the GitHub API (HTTP ${status}). Check the API address` });
   const checked = async (url, body) => {
     const got = await call(url, { method: "POST", headers, body, signal });
     if (got.status === 401) {
       logins.delete(host);
       throw expired();
     }
-    if (got.body === undefined || typeof got.body !== "object") {
-      const at = new URL(url).host;
-      throw fail(`${at} 的回答不是 GitHub 接口的格式（HTTP ${got.status}），请检查接口地址`, { en: `${at} did not answer like the GitHub API (HTTP ${got.status}). Check the API address` });
-    }
+    if (!got.body) throw odd(got.status);
+    // 有几种限流只写在内容里
+    if (got.status === 403 && spent(phrase(got.body.message))) throw limited(at, resting(got.status, got.headers, { said: true }));
     return got;
   };
   return {
     async ask(query, variables) {
       const { status, headers, body } = await checked(graphql, { query, variables });
-      const errors = body.errors ?? [];
-      const said = errors[0]?.message ?? body.message;
-      if (errors.some((err) => err.type === "RATE_LIMITED") || (status === 403 && /rate limit/i.test(said))) {
-        throw limited(new URL(graphql).host, resting(status, headers, { said: true }));
+      const errors = Array.isArray(body.errors) ? body.errors : [];
+      const said = phrase(errors[0]?.message) ?? phrase(body.message) ?? `HTTP ${status}`;
+      if (errors.some((err) => err?.type === "RATE_LIMITED") || (status === 403 && spent(said))) {
+        throw limited(at, resting(status, headers, { said: true }));
       }
-      if (body.data) return { data: body.data, errors };
+      if (isObject(body.data)) return { data: body.data, errors };
       if (status === 403) throw refused(said);
-      const why = said ?? `HTTP ${status}`;
-      throw fail(`请求失败：${why}`, { en: `The request failed: ${why}` });
+      throw fail(`请求失败：${said}`, { en: `The request failed: ${said}` });
     },
+    odd,
     post: (path, body) => checked(`${rest}${path}`, body),
   };
 }
@@ -172,11 +176,13 @@ function split(path) {
   return { owner: path.slice(0, at), name: path.slice(at + 1) };
 }
 
+/** 没权限看哪一样时报的。 */
+const denied = (err) => ["FORBIDDEN", "INSUFFICIENT_SCOPES"].includes(err?.type);
+
 /** 仓库那一层；看不到的说清楚。仓库在、里面有几样没权限看的，有什么算什么。 */
 function repository({ data, errors }, path) {
   if (data.repository) return data.repository;
-  const why = errors[0];
-  if (["FORBIDDEN", "INSUFFICIENT_SCOPES"].includes(why?.type)) throw refused(why.message);
+  if (denied(errors[0])) throw refused(phrase(errors[0].message) ?? "");
   throw fail(`仓库 ${path} 不存在，或令牌没有访问权限`, { code: codes.MISSING, en: `Repository ${path} does not exist, or the token has no access to it` });
 }
 
@@ -189,8 +195,8 @@ async function requests({ values, repo, branch, state, limit, page }, { signal }
     states: state ? [state.toUpperCase()] : null,
     branch: branch || null,
   });
-  const { nodes, pageInfo } = repository(got, repo.path).pullRequests;
-  return { requests: nodes.map(request), next: pageInfo.hasNextPage ? pageInfo.endCursor : "" };
+  const { nodes, pageInfo } = repository(got, repo.path).pullRequests ?? {};
+  return { requests: (nodes ?? []).filter(Boolean).map(request), next: pageInfo?.hasNextPage ? pageInfo.endCursor : "" };
 }
 
 async function checks({ values, repo, commits }, { signal }) {
@@ -200,8 +206,8 @@ async function checks({ values, repo, commits }, { signal }) {
   const got = await github.ask(query, split(repo.path));
   const found = repository(got, repo.path);
   // 看得到仓库，看不到检查：细粒度的令牌要另外勾
-  const kept = got.errors.find((err) => ["FORBIDDEN", "INSUFFICIENT_SCOPES"].includes(err.type));
-  if (kept && commits.every((_, at) => !found[`c${at}`]?.statusCheckRollup)) throw refused(kept.message);
+  const kept = got.errors.find(denied);
+  if (kept && commits.every((_, at) => !found[`c${at}`]?.statusCheckRollup)) throw refused(phrase(kept.message) ?? "");
   const all = commits.map((id, at) => {
     const rollup = found[`c${at}`]?.statusCheckRollup;
     const items = (rollup?.contexts?.nodes ?? []).filter(Boolean).map(check);
@@ -212,7 +218,7 @@ async function checks({ values, repo, commits }, { signal }) {
 
 async function test({ values, web }, { signal }) {
   const { data } = await (await client(values, web, signal)).ask("query { viewer { login } }");
-  return { message: data.viewer.login };
+  return { message: data.viewer?.login ?? "" };
 }
 
 async function create({ values, repo, source, target, title, body = "", draft = false }, { signal }) {
@@ -221,6 +227,7 @@ async function create({ values, repo, source, target, title, body = "", draft = 
   const path = `/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}/pulls`;
   const { status, body: made } = await github.post(path, { title, head: source, base: target, body, draft });
   if (status === 201) {
+    if (!made.number) throw github.odd(status);
     return {
       id: `#${made.number}`,
       title: made.title,
@@ -234,7 +241,8 @@ async function create({ values, repo, source, target, title, body = "", draft = 
       updated: Date.parse(made.updated_at),
     };
   }
-  const why = made.errors?.map((one) => one.message ?? one.code).join("; ") || made.message || `HTTP ${status}`;
+  const each = Array.isArray(made.errors) ? made.errors.map((one) => phrase(one?.message) ?? phrase(one?.code) ?? phrase(one)) : [];
+  const why = each.filter((one) => one !== undefined).join("; ") || phrase(made.message) || `HTTP ${status}`;
   if (/pull request already exists/i.test(why)) throw fail("已有打开的拉取请求", { code: codes.EXISTS, en: "A pull request is already open" });
   if (status === 403) throw refused(why);
   if (status === 404) throw fail(`仓库 ${repo.path} 不存在，或令牌没有访问权限`, { code: codes.MISSING, en: `Repository ${repo.path} does not exist, or the token has no access to it` });

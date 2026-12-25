@@ -135,6 +135,27 @@ test("创建：草稿写在标题里、已经有了、填得不对、没登录",
   assert.equal(got.length, before);
 });
 
+test("没说原因的写状态码；样子不对的说不是接口的格式", async (t) => {
+  let answer;
+  const { ask } = await start(t, () => answer);
+  const wanted = { source: "a", target: "b", title: "x" };
+  const all = [["test", {}], ["requests", {}], ["checks", { commits: [SHA] }], ["create", wanted]];
+  const said = async (reply) => {
+    answer = reply;
+    const each = [];
+    for (const [method, params] of all) each.push((await ask(method, params)).error?.message);
+    return each;
+  };
+  for (const body of ["null", "[]"]) {
+    for (const message of await said([200, body])) assert.match(message, /不是 GitLab 接口的格式（HTTP 200）/);
+  }
+  assert.deepEqual(await said([403, { message: { base: ["x", "y"] } }]), ["令牌的权限不足：base x, y", ...Array(2).fill("令牌的权限不足：HTTP 403"), "令牌的权限不足：base x, y"]);
+  assert.deepEqual(await said([403, { error: "insufficient_scope" }]), ["令牌的权限不足：insufficient_scope", ...Array(2).fill("令牌的权限不足：HTTP 403"), "令牌的权限不足：insufficient_scope"]);
+  // 创建成了却没有编号
+  answer = [201, { title: "x" }];
+  assert.match((await ask("create", wanted)).error.message, /不是 GitLab 接口的格式（HTTP 201）/);
+});
+
 test("接口在哪；装在子目录里的", () => {
   const at = (web, api) => Object.values(apis(api, web));
   const own = ["https://gitlab.com/api/v4", "https://gitlab.com/api/graphql", ""];

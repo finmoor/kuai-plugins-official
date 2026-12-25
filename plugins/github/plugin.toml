@@ -1,7 +1,7 @@
 # 托管平台：GitHub、GitHub Enterprise 的拉取请求和检查。功能点：托管平台（plugins/docs/forge.md）。
 protocol = 4
 name = "github"
-version = "1.0.1"
+version = "1.0.2"
 about = "查看和创建 GitHub 拉取请求，查看提交的检查"
 about_en = "Lists and creates GitHub pull requests, and shows the checks of commits"
 run = ["node", "main.js"]
