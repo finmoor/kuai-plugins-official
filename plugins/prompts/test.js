@@ -28,6 +28,17 @@ test("要填的几处", () => {
   assert.equal(fill(literal("<p>{{ user.name }}</p> ${{ b }} {{c=1}}"), {}), "<p>{{ user.name }}</p> ${{ b }} {{c=1}}");
 });
 
+test("名称只有空白的不算一处，存为提示词时也照原样", () => {
+  for (const none of ["{{ }}", "{{  }}", "{{\t}}", "{{\n }}", "{{\u3000}}", "{{ =1}}", "{{ = }}"]) {
+    assert.deepEqual([blanks(none), fill(none, {}), literal(none)], [[], none, none], JSON.stringify(none));
+  }
+  // 名称两头的空白照样去掉
+  assert.deepEqual(blanks("{{\u3000名\u3000}} {{\n a = x \n}}"), [
+    { name: "名", value: "" },
+    { name: "a", value: "x" },
+  ]);
+});
+
 test("按名称找：一样的只有它，不然是有它的；用得多的在前", () => {
   const all = new Prompts([null, { id: "1", name: "审查", text: "a", used: 0 }]);
   all.put({ name: " 审查安全 ", text: "b" });
@@ -46,8 +57,10 @@ test("按名称找：一样的只有它，不然是有它的；用得多的在�
 
 const by = { lang: "zh-CN", ask: "1" };
 
-async function start() {
+/** `files`：数据目录里原来有的，文件名 → 内容 */
+async function start(files = {}) {
   const data = fs.mkdtempSync(path.join(os.tmpdir(), "kuai-prompts-"));
+  for (const [name, text] of Object.entries(files)) fs.writeFileSync(path.join(data, name), text);
   const one = stand([path.join(__dirname, "main.js")], { env: { KUAI_PLUGIN_DATA: data } });
   await one.hello();
   const run = (command, target) => one.call("command.run", { command, target, by });
@@ -62,7 +75,7 @@ async function start() {
     assert.equal(await one.end(), 0);
     fs.rmSync(data, { recursive: true });
   };
-  return { one, run, answer, kept, end };
+  return { one, run, answer, kept, end, data };
 }
 
 test("页面里加，输入框里打名称插入；要填的先问", async () => {
@@ -115,4 +128,23 @@ test("消息存为提示词；太长的不存；删了的说一声", async () =>
   assert.deepEqual(kept(), []);
   assert.equal((await act("copy", id)).error.message, "此提示词已被删除");
   await end();
+});
+
+test("存着的不是一个列表：改名留着，用上一份；不对的几条跳过", async () => {
+  const good = JSON.stringify([{ id: "1", name: "审查", text: "a", used: 1 }]);
+  const shown = async (files) => {
+    const { one, end, data } = await start(files);
+    const { result, error } = await one.call("view.open", { key: "k", page: "prompts", by });
+    assert.equal(error, undefined);
+    const broken = path.join(data, "prompts.json.broken");
+    const left = fs.existsSync(broken) && fs.readFileSync(broken, "utf8");
+    await end();
+    return [(result.blocks[0].rows ?? []).map((row) => row.cells), left];
+  };
+  assert.deepEqual(await shown({ "prompts.json": "{}", "prompts.json.bak": good }), [[["审查", "a", "1"]], "{}"]);
+  assert.deepEqual(await shown({ "prompts.json": "null" }), [[], "null"]);
+  assert.deepEqual(await shown({ "prompts.json": "{}", "prompts.json.bak": "1" }), [[], "1"]);
+  const some = [null, 1, [], { id: "2", name: 3, text: "b" }, { id: 4, name: "c", text: "d" }, { id: "5", name: "e", text: {} }, { id: "6", name: "甲", text: "f", used: "9" }, { id: "7", name: "乙", text: "g", used: -1 }];
+  const [rows, left] = await shown({ "prompts.json": JSON.stringify(some) });
+  assert.deepEqual([rows.sort(), left], [[["乙", "g", "0"], ["甲", "f", "0"]], false]);
 });

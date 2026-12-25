@@ -2,18 +2,34 @@
 // 消息菜单里的「存为提示词…」；快速打开里的「打开提示词」。
 "use strict";
 
-const { askUser, codes, fail, load, pages, save, serve } = require("./kuai.js");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const { askUser, codes, dataDir, fail, load, log, pages, save, serve } = require("./kuai.js");
 const { MOST, Prompts, blanks, fill, literal } = require("./prompts.js");
 
 const PAGE = "prompts/prompts";
+const FILE = "prompts.json";
 
-const prompts = new Prompts(load("prompts.json", []));
+/** 存着的提示词。读得出、却不是一个列表的，和坏了的一样：改名成 `.broken` 留着，用上一份。 */
+function stored() {
+  const file = path.join(dataDir(), FILE);
+  for (;;) {
+    const items = load(FILE, []);
+    if (Array.isArray(items)) return items;
+    log(`${file} 已损坏，改名为 ${FILE}.broken：不是一个列表`);
+    fs.renameSync(file, `${file}.broken`);
+    if (fs.existsSync(`${file}.bak`)) fs.renameSync(`${file}.bak`, file);
+  }
+}
+
+const prompts = new Prompts(stored());
 let kept = JSON.stringify(prompts.items);
 
 /** 存下。存不了的退回原来的样子：报了错的不能过一会儿又冒出来。 */
 function store() {
   try {
-    save("prompts.json", prompts.items);
+    save(FILE, prompts.items);
     kept = JSON.stringify(prompts.items);
   } catch (err) {
     prompts.items = JSON.parse(kept);

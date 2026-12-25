@@ -3,8 +3,8 @@
 
 const crypto = require("node:crypto");
 
-/** 要填的一处：`{{语言}}`，带默认值的 `{{语言=中文}}`。`\{{` 是原样的 `{{`；`${{ … }}` 是 GitHub Actions 的，也不算。 */
-const BLANK = /\\\{\{|(?<!\$)\{\{\s*([^{}=\n]+?)\s*(?:=\s*([^{}\n]*?)\s*)?\}\}/g;
+/** 要填的一处：`{{语言}}`，带默认值的 `{{语言=中文}}`。`\{{` 是原样的 `{{`；`${{ … }}` 是 GitHub Actions 的，也不算；名称不能是空的。 */
+const BLANK = /\\\{\{|(?<!\$)\{\{\s*([^\s{}=][^{}=\n]*?)\s*(?:=\s*([^{}\n]*?)\s*)?\}\}/g;
 /** 最多几处：Kuai 的表单一次放得下这么多格 */
 const MOST = 20;
 
@@ -25,10 +25,13 @@ const fill = (text, values) => text.replace(BLANK, (_, name) => (name ? (values[
 /** 一段现成的文字存成提示词：里面的 `{{…}}` 是它自己的，不是要填的。 */
 const literal = (text) => text.replace(BLANK, (one, name) => (name ? `\\${one}` : one));
 
+/** 存着的一条能不能用：编号、名称、内容都是文字，都不空。 */
+const whole = (one) => [one?.id, one?.name, one?.text].every((text) => typeof text === "string" && text);
+
 /** `items`：`[{id, name, text, used}]`，`used` 是插入过几次。 */
 class Prompts {
   constructor(items = []) {
-    this.items = items.filter((one) => one?.id && one.name && one.text);
+    this.items = items.filter(whole).map((one) => ({ ...one, used: one.used > 0 && Number.isSafeInteger(one.used) ? one.used : 0 }));
   }
 
   /** 用得多的在前，一样多的照名称。 */
