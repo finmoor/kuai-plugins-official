@@ -1,0 +1,178 @@
+{
+  "about": "输入框：打断了，派出去的子代理还在跑",
+  "screen": {
+    "rev": 72,
+    "cols": 120,
+    "rows": 32,
+    "alt": false,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 19,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "Microsoft Windows [Version 10.0]",
+        "at": 1
+      },
+      {
+        "text": "(c) Microsoft Corporation. All rights reserved.",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "~\\work>C:\\Users\\me\\work\\one\\two\\three\\s\\",
+        "wraps": true,
+        "at": 1
+      },
+      {
+        "text": "1\\tmp\\demo\\agy.cmd --model gemini-4-neon-low",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.4",
+        "at": 1
+      },
+      {
+        "text": "     ▀▀▀▀▀▀       me@example.com (Google AI)",
+        "at": 3
+      },
+      {
+        "text": "  \t ▀▀▀▀▀▀▀▀      Gemini Neon (Low)",
+        "at": 2
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄     ~/work",
+        "at": 2
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 6
+      },
+      {
+        "text": "> 派一个子代理跑 ping -n 25 127.0.0.1，等它完了只回好",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 40
+      },
+      {
+        "text": "● Spawned 1 subagent (ctrl+o to expand)",
+        "at": 40
+      },
+      {
+        "text": "",
+        "at": 61
+      },
+      {
+        "text": "  ⎿  Interrupted · What should Antigravity CLI do instead?",
+        "at": 61
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": ">",
+        "at": 61
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": "  ● Agent(self: Ping Runner) · Gemini Neon  Working · 48s",
+        "at": 72
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": "  press esc again to rewind",
+        "at": 66
+      },
+      {
+        "text": "? for shortcuts                                                          auto · Gemini Neon · low · 1 subagent · /agents",
+        "faint": 43,
+        "at": 66
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        17
+      ],
+      [
+        21,
+        23
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

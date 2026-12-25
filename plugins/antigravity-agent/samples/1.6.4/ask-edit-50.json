@@ -1,0 +1,162 @@
+{
+  "about": "要人确认：改文件，50 列，路径写不下",
+  "screen": {
+    "rev": 418,
+    "cols": 50,
+    "rows": 24,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "    # 隔离环境：. iso.sh，之后 K <kuai 的参数>",
+        "at": 418
+      },
+      {
+        "text": "    E=\"C:/Users/me/work/one/two/three/",
+        "at": 418
+      },
+      {
+        "text": "    s/1/tmp/demo\"",
+        "at": 418
+      },
+      {
+        "text": "",
+        "at": 417
+      },
+      {
+        "text": "───────────────────────────────────────────────",
+        "at": 418
+      },
+      {
+        "text": "> 写文件工具建 .env，内容三行 A=1 B=2 C=3；再把",
+        "at": 418
+      },
+      {
+        "text": "  B=2 改成 B=9",
+        "at": 418
+      },
+      {
+        "text": "",
+        "at": 417
+      },
+      {
+        "text": "● Edited 1 file (.env) (ctrl+o to expand)",
+        "at": 418
+      },
+      {
+        "text": "",
+        "at": 417
+      },
+      {
+        "text": "Pending edit",
+        "at": 418
+      },
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 418
+      },
+      {
+        "text": "",
+        "at": 417
+      },
+      {
+        "text": "C:\\Users\\me\\projects\\a-long-folder\\another-one",
+        "at": 418
+      },
+      {
+        "text": "  1  -  B=2",
+        "at": 418
+      },
+      {
+        "text": "  1  +  B=9",
+        "at": 418
+      },
+      {
+        "text": "",
+        "at": 417
+      },
+      {
+        "text": "  shift+tab to auto-approve file edits",
+        "at": 418
+      },
+      {
+        "text": "Accept this file edit?",
+        "at": 418
+      },
+      {
+        "text": "> 1. Yes, accept this change",
+        "at": 418
+      },
+      {
+        "text": "  2. No, reject this change",
+        "at": 418
+      },
+      {
+        "text": "",
+        "at": 417
+      },
+      {
+        "text": "  ↑/↓ Navigate · f full diff",
+        "at": 418
+      },
+      {
+        "text": "esc to cancel\t  \t     ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 418
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        9
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {},
+    "ask": {
+      "state": "present",
+      "mark": "5f89a71d85b0007b",
+      "kind": "approve",
+      "title": "Pending edit",
+      "detail": "C:\\Users\\me\\projects\\a-long-folder\\another-one",
+      "body": [
+        "  1  -  B=2",
+        "  1  +  B=9"
+      ],
+      "complete": true,
+      "about": "edit",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, accept this change",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, reject this change",
+          "key": "2"
+        }
+      ]
+    }
+  }
+}

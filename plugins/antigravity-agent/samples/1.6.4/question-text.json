@@ -1,0 +1,189 @@
+{
+  "about": "提问：自己填，填了字",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 24,
+      "col": 17,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  已完成：",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  1. node -e（打印 1–300 与 process.exit(3)）：均因 node.exe 权限被拒绝（Access is denied）未能执行。",
+        "at": 1
+      },
+      {
+        "text": "  2. 搜索 hi：匹配到 a.txt:1 第 1 行 hi。",
+        "at": 1
+      },
+      {
+        "text": "  3. 已通过 update_steps 列出两步计划并全部标记为完成。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> 用 ask_question 工具一次问我两题：1 单选，喜欢哪个水果（苹果、香蕉、梨）；2 多选，要哪些配料（奶酪、火腿、蘑菇）",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "? 你喜欢哪个水果？",
+        "at": 1
+      },
+      {
+        "text": "? 你要哪些配料？",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Question",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Question 1/2: 你喜欢哪个水果？",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  1. 苹果",
+        "at": 1
+      },
+      {
+        "text": "  2. 香蕉",
+        "at": 1
+      },
+      {
+        "text": "  3. 梨",
+        "at": 1
+      },
+      {
+        "text": "> 4. Write-in...",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  Your answer:",
+        "at": 1
+      },
+      {
+        "text": "  西瓜 watermelon",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  enter Submit · esc Back",
+        "at": 1
+      },
+      {
+        "text": "esc to cancel                                                    auto · Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        12
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "e5fff4b17441e9a5",
+      "kind": "question",
+      "title": "你喜欢哪个水果？",
+      "detail": "1/2",
+      "complete": true,
+      "choices": [
+        {
+          "id": "text",
+          "kind": "text",
+          "label": "西瓜 watermelon",
+          "selected": true
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter"
+      }
+    }
+  }
+}

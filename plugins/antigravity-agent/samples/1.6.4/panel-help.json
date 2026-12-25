@@ -1,0 +1,173 @@
+{
+  "about": "快捷键的帮助",
+  "screen": {
+    "rev": 254,
+    "cols": 120,
+    "rows": 30,
+    "alt": true,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 29,
+      "col": 50,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  ⎿  Exited /config command",
+        "at": 254
+      },
+      {
+        "text": "",
+        "at": 254
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 254
+      },
+      {
+        "text": ">",
+        "at": 254
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 254
+      },
+      {
+        "text": "Antigravity CLI   general    commands    shortcuts   (←/→ or tab to cycle)",
+        "at": 254
+      },
+      {
+        "text": "Keyboard Shortcuts",
+        "at": 254
+      },
+      {
+        "text": "  /keybindings to customize",
+        "at": 254
+      },
+      {
+        "text": "",
+        "at": 253
+      },
+      {
+        "text": "> /                               Open slash commands",
+        "faint": 50,
+        "at": 254
+      },
+      {
+        "text": "  \\ + enter                       Insert newline fallback",
+        "at": 254
+      },
+      {
+        "text": "  alt+enter, ctrl+j, shift+enter  Insert newline",
+        "at": 254
+      },
+      {
+        "text": "  alt+j                           Manage subagent",
+        "at": 254
+      },
+      {
+        "text": "  alt+m                           Send with opposite Queued Messages setting",
+        "at": 254
+      },
+      {
+        "text": "  alt+v, ctrl+v                   Paste image/video",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+_, ctrl+shift+-            Undo",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+c, esc                     Go back / dismiss",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+d                          Exit",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+end                        Go to bottom",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+g                          Open prompt in $EDITOR",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+home                       Go to top",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+k                          Approve subagent fast",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+l                          Clear CLI screen",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+o                          Toggle trajectory view",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+r                          Review artifact",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+shift+z                    Redo",
+        "at": 254
+      },
+      {
+        "text": "  ctrl+y                          Yank (paste from kill ring)",
+        "at": 254
+      },
+      {
+        "text": "  [1-18 of 27 items]",
+        "at": 254
+      },
+      {
+        "text": "",
+        "at": 254
+      },
+      {
+        "text": "Keyboard: ↑/↓ Navigate  ←/→ Switch View  esc Close",
+        "at": 254
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        1
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "6d19befae4259627",
+      "kind": "dialog",
+      "title": "Antigravity CLI",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "hint": "Keyboard: ↑/↓ Navigate  ←/→ Switch View  esc Close"
+  }
+}

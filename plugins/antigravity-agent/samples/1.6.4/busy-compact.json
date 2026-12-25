@@ -1,0 +1,169 @@
+{
+  "about": "干活中：在压缩对话",
+  "screen": {
+    "rev": 1409,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 27,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "● Ran (echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...) failed (ctrl+o to expand)",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "Command",
+        "at": 1400
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "> /model",
+        "at": 1400
+      },
+      {
+        "text": "  ⎿  Model set to Orchestrator: Gemini Neon (High) plans, Gemini Helium (High) executes",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "> /model",
+        "at": 1400
+      },
+      {
+        "text": "  ⎿  Model set to Claude Sonnet 5.5 (Medium)",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "> /model",
+        "at": 1400
+      },
+      {
+        "text": "  ⎿  Model set to Gemini Neon (Low)",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "> /effort",
+        "at": 1400
+      },
+      {
+        "text": "  ⎿  Effort set to low",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1400
+      },
+      {
+        "text": "> 运行 ping -n 9 127.0.0.1",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "● Ran (ping -n 9 127.0.0.1) (ctrl+o to expand)",
+        "at": 1400
+      },
+      {
+        "text": "",
+        "at": 1400
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1400
+      },
+      {
+        "text": "> /compact",
+        "at": 1399
+      },
+      {
+        "text": "⣟ Compacting conversation… (1s · esc to cancel)",
+        "at": 1409
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1400
+      },
+      {
+        "text": ">",
+        "at": 1400
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1400
+      },
+      {
+        "text": "esc to cancel                                                                                          Gemini Neon · low",
+        "faint": 107,
+        "at": 1399
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        25
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "secs": 1,
+      "why": "compact"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

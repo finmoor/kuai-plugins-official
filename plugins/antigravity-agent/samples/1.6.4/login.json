@@ -1,0 +1,190 @@
+{
+  "about": "没登录：选登录方式",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 32,
+    "alt": true,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - agy",
+    "cursor": {
+      "row": 13,
+      "col": 30,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "     ▄▀▀▄",
+        "at": 1
+      },
+      {
+        "text": "    ▀▀▀▀▀▀",
+        "at": 1
+      },
+      {
+        "text": "   ▀▀▀▀▀▀▀▀",
+        "at": 1
+      },
+      {
+        "text": "  ▄▀▀    ▀▀▄",
+        "at": 1
+      },
+      {
+        "text": " ▄▀▀      ▀▀▄",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": " Welcome to the Antigravity CLI. You are currently not signed in.",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": " Select login method:",
+        "at": 1
+      },
+      {
+        "text": " > 1. Continue with Google",
+        "at": 1
+      },
+      {
+        "text": "   2. Use enterprise SSO",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "   ↑/↓ Navigate · enter Select",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        5
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "6ee3303a14cf7fce",
+      "kind": "menu",
+      "title": "Select login method:",
+      "detail": "Welcome to the Antigravity CLI. You are currently not signed in.",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "Continue with Google",
+          "selected": true
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "Use enterprise SSO"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter"
+      }
+    }
+  }
+}

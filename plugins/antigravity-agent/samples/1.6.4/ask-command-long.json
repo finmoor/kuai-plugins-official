@@ -1,0 +1,205 @@
+{
+  "about": "要人确认：命令比窗口宽",
+  "screen": {
+    "rev": 1320,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 29,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1318
+      },
+      {
+        "text": "  已创建 ~/tmp/o.txt，内容为 1。",
+        "at": 1319
+      },
+      {
+        "text": "",
+        "at": 1318
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1319
+      },
+      {
+        "text": "> 运行 echo one",
+        "at": 1319
+      },
+      {
+        "text": "  abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefg",
+        "at": 1319
+      },
+      {
+        "text": "  hi-abcdefghi-abcdefghi-",
+        "at": 1319
+      },
+      {
+        "text": "  two && echo 三",
+        "at": 1319
+      },
+      {
+        "text": "",
+        "at": 1319
+      },
+      {
+        "text": "● Ran (echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefgh...) (ctrl+o to expand)",
+        "at": 1319
+      },
+      {
+        "text": "",
+        "at": 1318
+      },
+      {
+        "text": "Command",
+        "at": 1319
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1319
+      },
+      {
+        "text": "",
+        "at": 1318
+      },
+      {
+        "text": "Requesting permission for:",
+        "at": 1319
+      },
+      {
+        "text": "   echo one",
+        "at": 1319
+      },
+      {
+        "text": "abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcd",
+        "at": 1319
+      },
+      {
+        "text": "efghi-abcdefghi-abcdefghi-",
+        "at": 1319
+      },
+      {
+        "text": "two && echo 三",
+        "at": 1319
+      },
+      {
+        "text": "",
+        "at": 1319
+      },
+      {
+        "text": "Run this command?",
+        "at": 1319
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 1319
+      },
+      {
+        "text": "  2. Yes, and always allow in this conversation for commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-",
+        "at": 1319
+      },
+      {
+        "text": "abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'",
+        "at": 1319
+      },
+      {
+        "text": "  3. Yes, and always allow for commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-",
+        "at": 1319
+      },
+      {
+        "text": "abcdefghi-abcdefghi-a...' (Persist to settings.json)",
+        "at": 1319
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 1319
+      },
+      {
+        "text": "",
+        "at": 1319
+      },
+      {
+        "text": "  ↑/↓ Navigate · tab Amend · ctrl+g edit/expand command · ctrl+r Review",
+        "at": 1319
+      },
+      {
+        "text": "esc to cancel                                                           Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 1320
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        10
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "81b22829bd9f4211",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-",
+        "two && echo 三"
+      ],
+      "complete": true,
+      "about": "command",
+      "guess": true,
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'",
+          "key": "2",
+          "scope": "commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    }
+  }
+}

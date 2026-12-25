@@ -1,0 +1,179 @@
+{
+  "about": "要人确认：运行命令，80 列 24 行",
+  "screen": {
+    "rev": 43,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI · Run ping command and parse output",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> /model",
+        "at": 42
+      },
+      {
+        "text": "  ⎿  Exited /model command",
+        "at": 42
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 42
+      },
+      {
+        "text": "> 运行 ping -n 3 127.0.0.1，完了只回好",
+        "at": 42
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "● Ran (ping -n 3 127.0.0.1) (ctrl+o to expand)",
+        "at": 42
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "Command",
+        "at": 42
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "at": 42
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "Requesting permission for:",
+        "at": 42
+      },
+      {
+        "text": "   ping -n 3 127.0.0.1",
+        "at": 42
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "Run this command?",
+        "at": 42
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 42
+      },
+      {
+        "text": "  2. Yes, and always allow in this conversation for commands that start with",
+        "at": 42
+      },
+      {
+        "text": "'ping -n 3 127.0.0.1'",
+        "at": 42
+      },
+      {
+        "text": "  3. Yes, and always allow for commands that start with 'ping -n 3 127.0.0.1'",
+        "at": 42
+      },
+      {
+        "text": "(Persist to settings.json)",
+        "at": 42
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 42
+      },
+      {
+        "text": "",
+        "at": 42
+      },
+      {
+        "text": "  ↑/↓ Navigate · tab Amend · ctrl+g edit/expand command",
+        "at": 42
+      },
+      {
+        "text": "esc to cancel   \t       \t       Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 43
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        7
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "75b5fdb608239be5",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "ping -n 3 127.0.0.1"
+      ],
+      "complete": true,
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'ping -n 3 127.0.0.1'",
+          "key": "2",
+          "scope": "commands that start with 'ping -n 3 127.0.0.1'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'ping -n 3 127.0.0.1' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'ping -n 3 127.0.0.1'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    }
+  }
+}

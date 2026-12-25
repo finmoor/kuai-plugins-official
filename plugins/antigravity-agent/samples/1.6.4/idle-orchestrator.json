@@ -1,0 +1,164 @@
+{
+  "about": "输入框：编排模式",
+  "screen": {
+    "rev": 1340,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 27,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "  当前环境中没有 read_url_content 工具可用。如果需要获取该 URL 的内容，可以告诉我是否改用终端命令（例如 curl 或",
+        "at": 1340
+      },
+      {
+        "text": "  Invoke-WebRequest）来请求。",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1340
+      },
+      {
+        "text": "> 用写文件工具在工作目录上一级的 tmp 目录里建 o.txt，内容 1",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "○ Thought for 9.5s (Target path requires navigating outside the working directory to the parent folder level. Resol...)",
+        "at": 1340
+      },
+      {
+        "text": "● Edited 1 file (o.txt) (ctrl+o to expand)",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "  已创建 ~/tmp/o.txt，内容为 1。",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1340
+      },
+      {
+        "text": "> 运行 echo one",
+        "at": 1340
+      },
+      {
+        "text": "  abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefg",
+        "at": 1340
+      },
+      {
+        "text": "  hi-abcdefghi-abcdefghi-",
+        "at": 1340
+      },
+      {
+        "text": "  two && echo 三",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "● Ran (echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-a...) failed (ctrl+o to expand)",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "Command",
+        "at": 1340
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "> /model",
+        "at": 1340
+      },
+      {
+        "text": "  ⎿  Model set to Orchestrator: Gemini Neon (High) plans, Gemini Helium (High) executes",
+        "at": 1340
+      },
+      {
+        "text": "",
+        "at": 1340
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1340
+      },
+      {
+        "text": ">",
+        "at": 1340
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1340
+      },
+      {
+        "text": "? for shortcuts                                                                        Orchestrator · Gemini Neon · high",
+        "faint": 105,
+        "at": 1340
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        25
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-pro-orchestrator-neon",
+      "mode": "supervised"
+    }
+  }
+}

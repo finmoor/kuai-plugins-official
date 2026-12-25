@@ -1,0 +1,174 @@
+{
+  "about": "输入框：全屏渲染",
+  "screen": {
+    "rev": 4,
+    "cols": 120,
+    "rows": 32,
+    "alt": true,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low --conversation 2723c13e-cf4a-4005-92fb-de3488ba99c9",
+    "cursor": {
+      "row": 29,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "○ Thought for 7.3s (Target workspace requires file creation, modification, and subsequent reading of an external sc...)",
+        "at": 4
+      },
+      {
+        "text": "● Edited 1 file (b.txt)",
+        "at": 4
+      },
+      {
+        "text": "● Explored 1 file (iso.sh) (ctrl+o to expand)",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  已完成：",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "  1. 创建并修改了 b.txt（b → x）。",
+        "at": 4
+      },
+      {
+        "text": "  2. ~/iso.sh:1-2 前两行：",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "    # 隔离环境：. iso.sh，之后 K <kuai 的参数>",
+        "at": 4
+      },
+      {
+        "text": "    E=\"~\"",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 4
+      },
+      {
+        "text": "> 写文件工具建 .env，内容三行 A=1 B=2 C=3；再把 B=2 改成 B=9",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "● Edited 1 file (.env)",
+        "at": 4
+      },
+      {
+        "text": "● Edited 1 file (.env) (ctrl+o to expand)",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 4
+      },
+      {
+        "text": "> 只答五",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "  五",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": "",
+        "at": 4
+      },
+      {
+        "text": " ┃ Introducing Gemini Helium",
+        "at": 4
+      },
+      {
+        "text": " ┃ The next evolution of Gemini models for efficient, fast tasks.",
+        "at": 4
+      },
+      {
+        "text": " ┃ esc to dismiss",
+        "at": 4
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> Auto mode: edits & safe commands auto-approved (shift+tab to cycle)",
+        "faint": 68,
+        "at": 3
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "? for shortcuts                                                                                 auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 3
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        27
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

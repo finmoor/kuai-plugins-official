@@ -1,0 +1,169 @@
+{
+  "about": "启动时的警告，状态行右边空着",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 32,
+    "alt": false,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\bad\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 16,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "Microsoft Windows [Version 10.0]",
+        "at": 1
+      },
+      {
+        "text": "(c) Microsoft Corporation. All rights reserved.",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "~\\work>C:\\Users\\me\\work\\one\\two\\three\\s\\",
+        "wraps": true,
+        "at": 1
+      },
+      {
+        "text": "1\\tmp\\demo\\bad\\agy.cmd --model gemini-4-neon-low",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.4",
+        "at": 1
+      },
+      {
+        "text": "     ▀▀▀▀▀▀       me@example.com",
+        "at": 1
+      },
+      {
+        "text": "    ▀▀▀▀▀▀▀▀      ~/work",
+        "at": 1
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄",
+        "at": 1
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "⚠ Warning",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  model gemini-4-neon-low is not recognized as a known model or custom model in settings. Ignoring the flag.",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "? for shortcuts",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        14
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {}
+  }
+}

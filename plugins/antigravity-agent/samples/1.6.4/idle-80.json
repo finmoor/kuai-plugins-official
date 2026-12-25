@@ -1,0 +1,141 @@
+{
+  "about": "输入框：80 列 24 行",
+  "screen": {
+    "rev": 9,
+    "cols": 80,
+    "rows": 24,
+    "alt": false,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 17,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 7
+      },
+      {
+        "text": "      ▄▀▀▄",
+        "at": 7
+      },
+      {
+        "text": "     ▀▀▀▀▀▀",
+        "at": 7
+      },
+      {
+        "text": "    ▀▀▀▀▀▀▀▀",
+        "at": 7
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄",
+        "at": 7
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 7
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "  Antigravity CLI 1.6.4",
+        "at": 7
+      },
+      {
+        "text": "  me@example.com (Google AI)",
+        "at": 7
+      },
+      {
+        "text": "  Gemini Neon (Low)",
+        "at": 7
+      },
+      {
+        "text": "  ~/work",
+        "at": 7
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": " ┃ Introducing Gemini Helium",
+        "at": 7
+      },
+      {
+        "text": " ┃ The next evolution of Gemini models for efficient, fast tasks.",
+        "at": 7
+      },
+      {
+        "text": " ┃ esc to dismiss",
+        "at": 7
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "at": 7
+      },
+      {
+        "text": ">",
+        "at": 9
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────",
+        "at": 7
+      },
+      {
+        "text": "? for shortcuts                   \t     \t       \t              Gemini Neon · low",
+        "faint": 65,
+        "at": 9
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      },
+      {
+        "text": "",
+        "at": 6
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        15
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

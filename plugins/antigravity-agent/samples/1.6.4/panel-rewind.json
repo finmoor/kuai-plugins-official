@@ -1,0 +1,182 @@
+{
+  "about": "回退对话的面板",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 30,
+    "alt": true,
+    "title": "Antigravity CLI",
+    "cursor": {
+      "row": 29,
+      "col": 119,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "● Ran (ping -n 6 127.0.0.1) failed",
+        "at": 1
+      },
+      {
+        "text": "● Explored 1 file (a.txt) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  好",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "Rewind Conversation (chat only)",
+        "at": 1
+      },
+      {
+        "text": "Workspace and artifact files are left untouched.",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  用子代理工具派一个子代理，让它只回答 1+1 等于几，等它答完告诉我",
+        "at": 1
+      },
+      {
+        "text": "    (11m ago)",
+        "faint": 13,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  图是什么颜色？只答一个字",
+        "at": 1
+      },
+      {
+        "text": "    (10m ago)",
+        "faint": 13,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  /compact",
+        "at": 1
+      },
+      {
+        "text": "    (7m ago)",
+        "faint": 12,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  在同一次回复里并行调两个工具：run_command 跑 ping -n 6 127.0.0.1，和 read_fil...",
+        "at": 1
+      },
+      {
+        "text": "    (just now)",
+        "faint": 14,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "> (current)",
+        "at": 1
+      },
+      {
+        "text": "  [9-13 of 13 items]",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Keyboard: ↑/↓ Navigate  enter Select  esc Cancel",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "                                                                                                auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        5
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "ce5de57e54b0fad4",
+      "kind": "dialog",
+      "title": "Rewind Conversation (chat only)",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    },
+    "hint": "Keyboard: ↑/↓ Navigate  enter Select  esc Cancel"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "about": "信任目录：只有 10 行高",
+  "screen": {
+    "rev": 5,
+    "cols": 80,
+    "rows": 10,
+    "alt": true,
+    "title": "C:\\WINDOWS\\SYSTEM32\\cmd.exe - ~\\agy.cmd  --model gemini-4-neon-low",
+    "cursor": {
+      "row": 9,
+      "col": 10,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "Accessing workspace:",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "~\\work2",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "Do you trust the contents of this project?",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "Antigravity CLI requires permission to read, edit, and execute files here.",
+        "at": 5
+      },
+      {
+        "text": "",
+        "at": 5
+      },
+      {
+        "text": "> Yes, I trust this folder",
+        "at": 5
+      },
+      {
+        "text": "  No, exit",
+        "at": 5
+      }
+    ]
+  },
+  "view": {
+    "screen": "unknown",
+    "busy": "unknown",
+    "can_send": false
+  }
+}

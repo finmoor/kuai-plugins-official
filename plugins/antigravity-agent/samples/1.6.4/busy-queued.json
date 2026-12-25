@@ -1,0 +1,168 @@
+{
+  "about": "干活中：排着一句话",
+  "screen": {
+    "rev": 540,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 14,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.4",
+        "at": 490
+      },
+      {
+        "text": "     ▀▀▀▀▀▀       me@example.com (Google AI)",
+        "at": 490
+      },
+      {
+        "text": "    ▀▀▀▀▀▀▀▀      Gemini Neon (Low)",
+        "at": 490
+      },
+      {
+        "text": "   ▄▀▀    ▀▀▄     ~/work",
+        "at": 490
+      },
+      {
+        "text": "  ▄▀▀      ▀▀▄",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 492
+      },
+      {
+        "text": "> 运行 ping -n 14 127.0.0.1，完了只答好",
+        "at": 491
+      },
+      {
+        "text": "",
+        "at": 520
+      },
+      {
+        "text": "● Running (ping -n 14 127.0.0.1) (ctrl+o to expand)",
+        "at": 537
+      },
+      {
+        "text": "⣻ Running command... 3s",
+        "at": 540
+      },
+      {
+        "text": "▸ 最后再加一个字：六 (alt+m to send immediately)",
+        "at": 534
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 534
+      },
+      {
+        "text": ">",
+        "at": 534
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 534
+      },
+      {
+        "text": "  Press up to edit queued messages                                                                     Gemini Neon · low",
+        "faint": 86,
+        "at": 534
+      },
+      {
+        "text": "",
+        "at": 487
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 489
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 522
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      },
+      {
+        "text": "",
+        "at": 490
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        12
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "about": "规划模式下写好了计划，等人看",
+  "screen": {
+    "rev": 780,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "Antigravity CLI · 运行 ping 命令并仅回复好",
+    "cursor": {
+      "row": 26,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 778
+      },
+      {
+        "text": "▸ Thought for 7s, 237 tokens",
+        "at": 778
+      },
+      {
+        "text": "",
+        "at": 777
+      },
+      {
+        "text": "  群峰叠翠入云端，",
+        "at": 778
+      },
+      {
+        "text": "  松风拂面意悠然。",
+        "at": 778
+      },
+      {
+        "text": "  幽谷泉声清耳畔，",
+        "at": 778
+      },
+      {
+        "text": "  登高远望天地宽。",
+        "at": 778
+      },
+      {
+        "text": "",
+        "at": 778
+      },
+      {
+        "text": "? 喜欢哪个？",
+        "at": 778
+      },
+      {
+        "text": "> 梨",
+        "at": 778
+      },
+      {
+        "text": "? 要哪些？",
+        "at": 778
+      },
+      {
+        "text": "> 葱, 蒜",
+        "at": 778
+      },
+      {
+        "text": "",
+        "at": 778
+      },
+      {
+        "text": "  好",
+        "at": 778
+      },
+      {
+        "text": "",
+        "at": 777
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 778
+      },
+      {
+        "text": "> /plan 建 c.txt，内容 1。计划写三行就够",
+        "at": 778
+      },
+      {
+        "text": "",
+        "at": 778
+      },
+      {
+        "text": "○ Thought for 7.1s (Target requires generating a file containing specific text within a constrained structural scop...)",
+        "at": 778
+      },
+      {
+        "text": "● Edited 1 file (implementation_plan.md) (ctrl+o to expand)",
+        "at": 778
+      },
+      {
+        "text": "",
+        "at": 778
+      },
+      {
+        "text": "  已创建实施计划",
+        "at": 778
+      },
+      {
+        "text": "  ~/home/.gemini/antigravity-cli/brain/76527a70-869e-43bd-",
+        "at": 779
+      },
+      {
+        "text": "  9090-e40fc583381f/implementation_plan.md，请使用 /artifact 查看并回复确认是否执行。",
+        "at": 779
+      },
+      {
+        "text": "                                                                                        1 artifact · /artifact to review",
+        "at": 780
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 780
+      },
+      {
+        "text": ">",
+        "at": 780
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 780
+      },
+      {
+        "text": "? for shortcuts                                                                                 plan · Gemini Neon · low",
+        "faint": 20,
+        "at": 780
+      },
+      {
+        "text": "",
+        "at": 780
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        24
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "plan"
+    }
+  }
+}
