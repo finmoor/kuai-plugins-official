@@ -211,7 +211,7 @@ function target(fail = 0) {
     let text = "";
     request.on("data", (some) => (text += some)).on("end", () => {
       response.writeHead(fail-- > 0 ? 503 : 200).end("ok");
-      const one = [request.method, request.url, text ? JSON.parse(text) : null];
+      const one = [request.method, request.url, text ? JSON.parse(text) : null, request.headers];
       if (waiting.length > 0) waiting.shift()(one);
       else got.push(one);
     });
@@ -240,7 +240,7 @@ test("没送成的再试；状态又变了的不送旧的", async () => {
   const lamp = await target(2);
   const hooks = new Hooks({ waiting: [`${lamp.url}/w`], running: [`${lamp.url}/r`], idle: [] }, "GET", [10]);
   hooks.set("waiting", {});
-  for (let i = 0; i < 3; i += 1) assert.deepEqual(await lamp.next(), ["GET", "/w", null]);
+  for (let i = 0; i < 3; i += 1) assert.deepEqual((await lamp.next()).slice(0, 3), ["GET", "/w", null]);
   lamp.close();
   const down = `http://127.0.0.1:${await free()}/x`;
   const other = new Hooks({ waiting: [down], running: [], idle: [] }, "POST", [10]);
@@ -296,6 +296,45 @@ test("口令是中文的也认；照 UTF-8 的字节比", async () => {
   const with_ = (text) => ({ Authorization: Buffer.from(`Bearer ${text}`).toString("latin1") });
   assert.equal((await ask("GET", "/state", undefined, with_("口令")))[0], 200);
   assert.equal((await ask("GET", "/state", undefined, with_("口今")))[0], 401);
+  assert.equal(await end(), 0);
+});
+
+test("网址里带账号密码的换成请求头；没送成的，日志里没有密码", async () => {
+  const lamp = await target();
+  const at = lamp.url.replace("http://", "http://admin:p%40ss%E5%8F%A3%E4%BB%A4@");
+  const { end, errors, push } = await start({ on_waiting: `${at}/on?turn=on`, on_idle: "http://admin:p%40ss%E5%8F%A3%E4%BB%A4@127.0.0.1:1/off" });
+  await push(["t1", "waiting"]);
+  const [, at_, , headers] = await lamp.next();
+  assert.equal(at_, "/on?turn=on");
+  assert.equal(headers.authorization, `Basic ${Buffer.from("admin:p@ss口令").toString("base64")}`);
+  await push(["t1", "idle"]);
+  while (!errors().includes("127.0.0.1:1")) await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.ok(!/p%40ss|p@ss/.test(errors()), errors());
+  lamp.close();
+  assert.equal(await end(), 0);
+});
+
+test("重名的会话要写编号", async () => {
+  const { ask, end, push } = await start();
+  await push(["t1", "idle", { name: "网站" }], ["t2", "idle", { name: "网站" }]);
+  const said = { error: "several sessions have this name" };
+  assert.deepEqual(await ask("POST", `/sessions/${encodeURIComponent("网站")}/cancel`), [409, said]);
+  assert.deepEqual(await ask("POST", "/sessions/t3/cancel"), [404, { error: "no such session" }]);
+  assert.equal(await end(), 0);
+});
+
+test("连着却一直不读的断开，不攒在内存里", async () => {
+  const { ask, end, port, push } = await start();
+  await push(["t1", "idle"]);
+  const socket = net.connect(port, "127.0.0.1").on("error", () => {}).pause();
+  socket.write(`GET /events HTTP/1.1\r\nHost: a\r\nAuthorization: Bearer ${TOKEN}\r\n\r\n`);
+  const cwd = "x".repeat(100_000);
+  for (let at = 0; at < 300; at += 1) await push(["t1", at % 2 ? "idle" : "running", { cwd }]);
+  let got = 0;
+  const closed = new Promise((resolve) => socket.on("close", () => resolve(true)).on("data", (some) => (got += some.length)).resume());
+  assert.ok(await Promise.race([closed, new Promise((resolve) => setTimeout(resolve, 10_000).unref())]), "没断开");
+  assert.ok(got < 250 * cwd.length, `${got}`);
+  assert.equal((await ask("GET", "/state"))[0], 200);
   assert.equal(await end(), 0);
 });
 

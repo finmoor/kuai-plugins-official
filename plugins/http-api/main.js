@@ -16,6 +16,8 @@ const { Hooks, links } = require("./hooks.js");
 const BODY = 64 << 10;
 /** 隔这么久给连着 `/events` 的发一行注释，断了的才看得出来 */
 const BEAT = 20_000;
+/** 连着 `/events` 却一直不读的，攒到这么多就断开 */
+const BACKLOG = 1 << 20;
 /** 额度读一次用这么久 */
 const FRESH = 60_000;
 /** 另一台主机断开这么久还没连上，才当它的会话没了 */
@@ -42,10 +44,14 @@ class Refusal extends Error {
   }
 }
 
-function tell(event, data, to = listeners) {
-  const text = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
-  for (const response of to) response.write(text);
+function write(text, to = listeners) {
+  for (const response of to) {
+    response.write(text);
+    if (response.writableLength > BACKLOG) response.destroy();
+  }
 }
+
+const tell = (event, data, to) => write(`event: ${event}\ndata: ${JSON.stringify(data)}\n\n`, to);
 
 /** 上次说的合起来的状态 */
 let said = "";
@@ -80,8 +86,10 @@ async function kuai(host, args, input) {
 
 /** `which` 说的会话：它的编号，和在哪台主机（这一台是空的）。 */
 function session(which) {
-  const one = board.find(which);
-  if (!one) throw new Refusal(404, "no such session");
+  const found = board.find(which);
+  if (found.length === 0) throw new Refusal(404, "no such session");
+  if (found.length > 1) throw new Refusal(409, "several sessions have this name");
+  const [one] = found;
   const far = one.id.lastIndexOf(":");
   return { ...one, term: one.id.slice(far + 1), at: one.id.slice(0, Math.max(0, far)) };
 }
@@ -297,7 +305,7 @@ serve(
       if (!(Number.isInteger(port) && port >= 1 && port <= 65535)) throw wrong("端口应为 1～65535 的整数", "The port must be a whole number from 1 to 65535");
       const to = Object.fromEntries(["waiting", "running", "idle"].map((state) => [state, links(settings[`on_${state}`])]));
       await listen(port, lan === true);
-      setInterval(() => listeners.forEach((response) => response.write(": \n\n")), BEAT);
+      setInterval(() => write(": \n\n"), BEAT);
       hooks = new Hooks(to, method === "GET" ? "GET" : "POST");
       for (const host of new Set((hosts ?? "").split(/[;；\n]/).map((name) => name.trim()).filter(Boolean))) follow(host);
       setTimeout(begin, FIRST);

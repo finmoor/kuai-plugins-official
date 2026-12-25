@@ -5,7 +5,7 @@
 #   curl -H "Authorization: Bearer <口令>" http://127.0.0.1:8796/state
 protocol = 4
 name = "http-api"
-version = "1.0.0"
+version = "1.0.1"
 about = "将会话状态和常用操作提供给灯、按键、屏幕和脚本"
 about_en = "Exposes session status and common actions to lights, buttons, displays, and scripts"
 run = ["node", "main.js"]

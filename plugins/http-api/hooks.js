@@ -19,8 +19,24 @@ const links = (text) =>
     throw fail(`网址无效：${line}。应以 http:// 或 https:// 开头`, { code: codes.BAD_PARAMS, en: `Invalid URL: ${line}. It should start with http:// or https://` });
   });
 
-/** 日志里只写到主机：后面常带着口令。 */
+/** 日志里只写到主机：别处常带着口令。 */
 const where = (url) => new URL(url).origin;
+
+/** 登录从网址里拆出来，换成请求头：`fetch` 不收带登录的网址。 */
+function split(line) {
+  const url = new URL(line);
+  const read = (text) => {
+    try {
+      return decodeURIComponent(text);
+    } catch {
+      return text;
+    }
+  };
+  const login = `${read(url.username)}:${read(url.password)}`;
+  if (login === ":") return { url: line, headers: {} };
+  url.username = url.password = "";
+  return { url: url.href, headers: { Authorization: `Basic ${Buffer.from(login).toString("base64")}` } };
+}
 
 class Hooks {
   /** `to`：状态 → 要请求的网址。 */
@@ -55,18 +71,19 @@ class Hooks {
   }
 
   /** 送一次：成了回空的，没成回为什么。 */
-  async send(url, body, stop) {
+  async send(line, body, stop) {
+    const { url, headers } = split(line);
     const one = new AbortController();
     const end = () => one.abort();
     const timer = setTimeout(end, WAIT);
     stop.addEventListener("abort", end, { once: true });
     try {
-      const init = this.method === "GET" ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body };
+      const init = this.method === "GET" ? { headers } : { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body };
       const reply = await fetch(url, { ...init, signal: one.signal });
       await reply.body?.cancel();
       return reply.ok ? "" : `HTTP ${reply.status}`;
     } catch (err) {
-      return err.cause?.message || err.message;
+      return (err.cause?.message || err.message).replaceAll(url, where(url));
     } finally {
       clearTimeout(timer);
       stop.removeEventListener("abort", end);
