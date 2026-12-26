@@ -41,4 +41,7 @@ function last(text) {
   return said.replace(/^(remote: )?(fatal|error|ERROR): /, "");
 }
 
-module.exports = { fill, head, last, titled, today };
+/** 网址里的账号、密码、令牌换成 `***`。 */
+const redact = (text) => text.replace(/(:\/\/)[^/?#'"\s]*@/g, "$1***@");
+
+module.exports = { fill, head, last, redact, titled, today };
