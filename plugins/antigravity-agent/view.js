@@ -450,6 +450,16 @@ function watched(all, foot) {
   return { noise: above(rows.length), screen: "terminal", busy: "unknown", can_send: false, draft: { state: "unknown" }, ask: { state: "none" }, leave: "esc", ...(foot ? { status: foot.status } : {}), hint };
 }
 
+/**
+ * 满意度调查（`How's the CLI experience so far? …`、`[1] Good  [2] Fine  [3] Bad  [0] Skip`）：换掉了输入框，
+ * 不替人评分，要用输入框时按 0 跳过。
+ */
+function surveyed(rows, foot) {
+  const options = rows[rows.length - 1];
+  if (!/^\s*\[1\] .*\[0\] Skip$/.test(options)) return null;
+  return { noise: above(rows.length - 1), screen: "terminal", busy: "unknown", can_send: false, draft: { state: "unknown" }, ask: { state: "none" }, leave: "0", ...(foot ? { status: foot.status } : {}), hint: options.trim() };
+}
+
 /** `Question 1/2: 题` → [第几题, 题]。题的下面空一行才是选项。 */
 function posed(rows, start, end) {
   const text = rows.slice(start, end).join("\n").trim();
@@ -674,6 +684,8 @@ function view(screen, read = () => null) {
     const shown = rows.slice(0, last + 1);
     return managed(shown, screen.cols, foot) ?? watched(shown, foot) ?? dialog(-1, shown, foot);
   }
+  const survey = surveyed(rows.slice(0, last + 1), foot);
+  if (survey) return survey;
   // 开头那几行在、输入框还没画出来
   if (rows.some((text) => BANNER.test(text))) return { ...unknown, screen: "starting" };
   return unknown;

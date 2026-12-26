@@ -1,0 +1,143 @@
+{
+  "about": "拒绝命令以后弹出满意度调查，换掉了输入框",
+  "screen": {
+    "rev": 302,
+    "cols": 110,
+    "rows": 24,
+    "alt": false,
+    "title": "Antigravity CLI · Create big.txt with 60 lines",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  echo row33",
+        "at": 302
+      },
+      {
+        "text": "  echo row34",
+        "at": 302
+      },
+      {
+        "text": "  echo row35",
+        "at": 302
+      },
+      {
+        "text": "  echo row36",
+        "at": 302
+      },
+      {
+        "text": "  echo row37",
+        "at": 302
+      },
+      {
+        "text": "  echo row38",
+        "at": 302
+      },
+      {
+        "text": "  echo row39",
+        "at": 302
+      },
+      {
+        "text": "  echo row40",
+        "at": 302
+      },
+      {
+        "text": "  echo row41",
+        "at": 302
+      },
+      {
+        "text": "  echo row42",
+        "at": 302
+      },
+      {
+        "text": "  echo row43",
+        "at": 302
+      },
+      {
+        "text": "  echo row44",
+        "at": 302
+      },
+      {
+        "text": "  echo row45",
+        "at": 302
+      },
+      {
+        "text": "  echo row46",
+        "at": 302
+      },
+      {
+        "text": "",
+        "at": 301
+      },
+      {
+        "text": "● Ran (echo row1 echo row2 echo row3 echo row4 echo row5 echo row6 echo row7...) failed (ctrl+o to expand)",
+        "at": 302
+      },
+      {
+        "text": "",
+        "at": 301
+      },
+      {
+        "text": "Command",
+        "at": 302
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 302
+      },
+      {
+        "text": "",
+        "at": 301
+      },
+      {
+        "text": " How's the CLI experience so far? Help us improve:",
+        "at": 302
+      },
+      {
+        "text": " [1] Good  [2] Fine  [3] Bad  [0] Skip",
+        "at": 302
+      },
+      {
+        "text": "",
+        "at": 301
+      },
+      {
+        "text": "? for shortcuts                                                                              Gemini Neon · low",
+        "faint": 95,
+        "at": 302
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        20
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "leave": "0",
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "hint": "[1] Good  [2] Fine  [3] Bad  [0] Skip"
+  }
+}
