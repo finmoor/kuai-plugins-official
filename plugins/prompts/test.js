@@ -79,7 +79,7 @@ async function start(files = {}) {
 }
 
 test("页面里加，输入框里打名称插入；要填的先问", async () => {
-  const { one, run, answer, kept, end } = await start();
+  const { one, run, answer, kept, end, data } = await start();
   const typed = (text) => run("insert", { kind: "input", session: "t1", text });
   // 一个都没有：去页面
   assert.deepEqual((await typed("审查")).result, { open: { page: "prompts/prompts" }, message: "请先添加提示词" });
@@ -111,6 +111,13 @@ test("页面里加，输入框里打名称插入；要填的先问", async () =>
   const manage = run("insert", { kind: "session", session: "t1" });
   await answer({ id: "manage" });
   assert.deepEqual((await manage).result, { open: { page: "prompts/prompts" } });
+
+  // 次数存不下的照样插入
+  fs.rmSync(path.join(data, "prompts.json"));
+  fs.mkdirSync(path.join(data, "prompts.json"));
+  const uncounted = typed("审查");
+  await answer({ v0: "web" });
+  assert.deepEqual((await uncounted).result, { insert: { text: "审查改动\n只看 web" } });
   await end();
 });
 
