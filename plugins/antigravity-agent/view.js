@@ -34,10 +34,16 @@ const ASKING = /^\s*(↑\/↓ Navigate\b(?!.*\btab Complete$)|enter Submit\b.* �
 const MENU = /^\s*↑\/↓ Navigate · enter (Confirm|Select|Continue)$/;
 // 面板最底下的按键提示（窄了会折行）
 const KEYS = /^\s*Keyboard: |^\s*↑\/↓ Scroll\b|\besc (close|cancel|exit|go back|back|clear)\b/i;
-// 这些框横线下面头一行的样子：滚出去的那几行里照它认
-const OPENING = /^(Requesting permission for:|Question\b)|^\S.*  (\+\d+|-\d+)/;
-// 提问的上边滚出了屏幕：往回要这么多行
-const OVER = 200;
+// 要运行命令的那个框的按键提示
+const COMMAND = /· (tab Amend|ctrl\+g )/;
+// 别的框横线下面头一行的样子
+const OPENING = /^Question\b|^\S.*  (\+\d+|-\d+)/;
+// 看不到标题下面那条横线时，窗口至少这么高才照「Requesting permission for:」认：矮的窗口里，这一行可能是选项里照抄的命令
+const COPIED = 20;
+// 命令多于四行的收起来，写着藏了几行
+const HIDES = /^\s*⋯ \(\d+ lines? hidden\)$/;
+// 子代理要批准的那一段，标题最多折成这么多行
+const TITLE = 5;
 const OPTION = /^([>›]| ) (\d+)\. (?:\[([ x✓])\] )?(\S.*)$/;
 // 问的是什么 → 要批准的是什么
 const ABOUT = [
@@ -238,6 +244,55 @@ function numbered(rows, end) {
   return null;
 }
 
+/** 命令照宽度折开了，一行放得下 `room` 个字：下一行头一个词放得下的是它自己换的行，放不下的接回去。 */
+function unfold(rows, room) {
+  const body = [];
+  let last = 0;
+  for (const text of rows) {
+    if (body.length === 0) body.push(text.trimStart());
+    else if (text === "" || last + 1 + text.split(" ")[0].length <= room) body.push(text);
+    else body.push(last >= room ? body.pop() + text : rejoin(body.pop(), text));
+    last = text.length;
+  }
+  return body;
+}
+
+/** 去掉头尾的空行。 */
+function within(rows) {
+  const from = rows.findIndex((text) => text !== "");
+  return from < 0 ? [] : rows.slice(from, rows.findLastIndex((text) => text !== "") + 1);
+}
+
+/**
+ * 批准框的选项。「以后不再问」「一直拒绝」的几项照抄着命令开头的八十来个字，原样换行、空行也在，里面还可能有和选项长得一样的
+ * 行：每个号只有一行、从 1 挨着往下排的才认，不然点「拒绝」可能按成批准。回 `{from, options}`，分不清是 null。
+ */
+function listed(rows, start, end) {
+  const options = [];
+  let from = 0;
+  for (let row = start; row <= end; row++) {
+    const found = OPTION.exec(rows[row]);
+    if (found) {
+      if (Number(found[2]) !== options.length + 1) return null;
+      if (options.length === 0) from = row;
+      options.push({ number: Number(found[2]), pointed: found[1] !== " ", box: found[3], label: found[4].trim() });
+    } else if (options.length > 0 && rows[row] !== "") options.at(-1).label = rejoin(options.at(-1).label, rows[row].trim());
+  }
+  return { from, options };
+}
+
+/** 批准框里的命令：本来的每一行前面多三个空格，照宽度折下来的几截顶格。一截放得下 `room` 个字，占满的是从词中间断开的。 */
+function commandOf(rows, room) {
+  const body = [];
+  let last = 0;
+  for (const text of rows) {
+    if (text === "" || text.startsWith("   ") || body.length === 0) body.push(text.replace(/^ {3}/, ""));
+    else body.push(body.pop() + (last < room ? " " : "") + text);
+    last = text.length;
+  }
+  return body;
+}
+
 /** 要人批准：横线下面是要做的事（命令、改动），再下面一句问话、编了号的选项。 */
 function approve(rows, cols, { title, start, from, options }) {
   const inside = rows.slice(start, from).filter((text) => !/^\s+shift\+tab to auto-approve/.test(text));
@@ -258,17 +313,10 @@ function approve(rows, cols, { title, start, from, options }) {
     detail = [file?.replace(/  (\+\d+)?( ?-\d+)?$/, ""), why];
   } else if (/^Requesting permission for:/.test(inside[0])) inside.shift();
   while (inside[0] === "") inside.shift();
-  // 命令照窗口宽度折开了：下一行头一个词放得下的是它自己换的行，放不下的接回去
-  const width = cols - 6;
-  const body = [];
-  let last = 0;
-  for (const text of inside) {
-    if (about === "edit") body.push(text);
-    else if (body.length === 0) body.push(text.trimStart());
-    else if (last + 1 + text.split(" ")[0].length <= width) body.push(text);
-    else body.push(last >= width ? body.pop() + text : rejoin(body.pop(), text));
-    last = text.length;
-  }
+  const hides = inside.findIndex((text) => HIDES.test(text));
+  let body = about === "edit" ? inside : unfold(inside, cols - 6);
+  // 全文照记录里的
+  if (about === "command") body = hides < 0 ? commandOf(inside, cols - 6) : [...commandOf(inside.slice(0, hides), cols - 6), "…", ...commandOf(inside.slice(hides + 1), cols - 6)];
   const choices = [];
   for (const { number, pointed, label } of options) {
     // 第二个「Yes」是没见过的：不当成批准这一次，照原话显示
@@ -296,6 +344,22 @@ function approve(rows, cols, { title, start, from, options }) {
   };
 }
 
+/** 有个框要人答，只能到终端答：看不全、认不准。 */
+function unclear(title, foot, choices = [{ id: "cancel", kind: "cancel", label: "", key: "esc" }]) {
+  return {
+    noise: [],
+    screen: "terminal",
+    busy: "no",
+    can_send: false,
+    draft: { state: "unknown" },
+    ask: { state: "present", mark: mark(["dialog", title]), kind: "dialog", title, complete: true, ...(choices.length > 0 ? { choices } : {}) },
+    ...(foot ? { status: foot.status } : {}),
+  };
+}
+
+/** 比屏幕高：程序只画最下面一屏，上面的在往回翻的记录里也没有。它改大小时整个重画，临时改高就看得全。 */
+const short = (title, foot, choices) => ({ ...unclear(title, foot, choices), folded: true, stretch: true });
+
 /** 一个子代理要批准的事出成的提问。`tool` 是工具名，`who` 是哪个子代理。 */
 function agentAsk(top, foot, { tool, who, body, choices }) {
   return {
@@ -304,46 +368,86 @@ function agentAsk(top, foot, { tool, who, body, choices }) {
     busy: "no",
     can_send: false,
     draft: { state: "unknown" },
-    ask: { state: "present", mark: mark(["agent", tool, who, ...body, "\u0001", ...choices.map((one) => one.label)]), kind: "approve", title: tool, detail: who, body, complete: true, ...(tool === "Bash" ? { about: "command" } : {}), choices },
+    ask: { state: "present", mark: mark(["agent", tool, who, ...body, "\u0001", ...choices.map((one) => one.label)]), kind: "approve", title: tool, detail: who, body, complete: true, ...(tool === "Bash" ? { about: "command" } : {}), ...(body.length > 1 ? { guess: true } : {}), choices },
     ...(foot ? { status: foot.status } : {}),
   };
 }
 
 /**
- * 子代理要批准，主代理停在输入框上，写在输入框上面：` ┃ self: Ping Runner needs approval for Bash`，空一行是要做的事，
- * 末尾 ` ┃ ctrl+k approve · alt+j manage`。`box` 是输入框上面那条横线。
+ * 子代理要批准，主代理停在输入框上，写在输入框上面：` ┃ self: Ping Runner needs approval for Bash`，一条横线，空一行是要
+ * 做的事，末尾 ` ┃ ctrl+k approve · alt+j manage`。`box` 是输入框上面那条横线。
  */
-function blocked(rows, box, foot) {
+function blocked(rows, box, cols, foot) {
   if (!/^ ┃ ctrl\+k approve\b/.test(rows[box - 1] ?? "")) return null;
+  // 从下往上连着的这一段。要做的事里也会有「needs approval for」、横线：只认最上面的
   let top = box - 1;
-  while (top > 0 && !/ needs approval for /.test(rows[top]) && rows[top].startsWith(" ┃")) top--;
-  const [, who, tool] = /^ ┃ (.+) needs approval for (.+)$/.exec(rows[top]) ?? [];
-  if (!tool) return null;
-  const body = rows.slice(top + 1, box - 1).map((text) => text.replace(/^ ┃ ?/, "")).filter((text) => text !== "" && !/^─+$/.test(text));
+  while (top > 0 && rows[top - 1].startsWith(" ┃")) top--;
+  const inside = rows.slice(top, box - 1).map((text) => text.replace(/^ ┃ ?/, ""));
+  const line = inside.slice(0, TITLE).findIndex((text) => /^─+$/.test(text));
+  const [, who, tool] = /^(.+?) needs approval for (.+)$/.exec(inside.slice(0, Math.max(line, 0)).join(" ")) ?? [];
+  // 按 Esc 不是答它
+  if (!tool) return short("Approval Required", foot, []);
   const choices = [
     { id: "allow", kind: "allow", label: "approve", key: "ctrl+k" },
     { id: "manage", kind: "other", label: "manage", key: "alt+j" },
   ];
-  return agentAsk(top, foot, { tool, who, body, choices });
+  return agentAsk(top, foot, { tool, who, body: unfold(within(inside.slice(line + 1)), cols - 5), choices });
 }
 
-/** 打开了要批准的那个子代理的一页：`⚠ Approval Required`、`> Bash`、要做的事、编了号的选项。 */
-function managed(rows, foot) {
-  const from = rows.findIndex((text) => /^\s*⚠ Approval Required$/.test(text));
+/** 子代理的一页（`all` 到按键提示为止）：是哪个子代理、提示上面的几行、提示。窗口窄时提示折成几行，接成一行。 */
+function paged(all) {
+  const who = /^\s*main › (.*)$/.exec(all[0] ?? "")?.[1];
+  const from = all.findLastIndex((text) => /^\s*↑\/↓ (navigate|scroll) · /.test(text));
+  if (who === undefined || from < 0 || all.length - from > 4) return null;
+  return { who, rows: all.slice(0, from), hint: all.slice(from).map((text) => text.trim()).join(" · ") };
+}
+
+/**
+ * 打开了要批准的那个子代理的一页：`⚠ Approval Required`、`> Bash`、要做的事、编了号的选项，一条横线，再下面是它做过的
+ * （`Trajectory — …`）。`all` 到按键提示那一行为止。
+ */
+function managed(all, cols, foot) {
+  const { who, rows, hint } = paged(all) ?? {};
+  if (!hint?.startsWith("↑/↓ navigate · / select · enter confirm")) return null;
+  // 一页放不下，选项可能还在下面：`(1–29 of 79 lines)`
+  const part = /^\s*\((\d+)–(\d+) of (\d+) lines\)$/.exec(rows.at(-1))?.map(Number);
+  if (part) {
+    const more = part[3] - (part[2] - part[1] + 1);
+    if (more <= 0) return null;
+    return { ...unclear(`main › ${who}`, foot), above: more };
+  }
+  // 要做的事里也会有编了号的几行、这样的标题：标题只能有一处，选项只认最下面挨着横线的几行
+  const only = (from, is) => {
+    const found = rows.flatMap((text, at) => (at >= from && is(text.trimStart()) ? [at] : []));
+    return found.length === 1 ? found[0] : -1;
+  };
+  const from = only(0, (text) => text === "⚠ Approval Required");
   const tool = /^\s*> (\S.*)$/.exec(rows[from + 1] ?? "")?.[1];
-  if (from < 0 || !tool) return null;
-  const rest = rows.slice(from + 2);
-  const count = rest.findIndex((text) => text === "" || /^\s*─+$/.test(text));
-  const inside = rest.slice(0, count < 0 ? undefined : count);
-  const first = inside.findIndex((text) => /^\s+[> ] 1\. /.test(text));
-  if (first < 0) return null;
-  const choices = inside.slice(first).flatMap((text) => {
-    const [, pointer, key, label] = /^\s+([> ]) (\d+)\. (\S.*)$/.exec(text) ?? [];
-    const kind = label && meaning(label);
-    return label ? [{ id: `${kind}${key}`, kind, label, key, ...(pointer === ">" ? { selected: true } : {}) }] : [];
+  let end = only(from, (text) => text.startsWith("Trajectory — ")) - 1;
+  if (from < 0 || !tool || end < 0) return null;
+  while (rows[end] === "") end--;
+  if (!/^\s*─+$/.test(rows[end])) return null;
+  const inside = within(rows.slice(from + 2, end).map((text) => (text.startsWith("      ") ? text.slice(6) : text.trimStart())));
+  const options = [];
+  while (options[0]?.number !== 1) {
+    const [, pointer, number, , label] = OPTION.exec(inside.at(-1 - options.length) ?? "") ?? [];
+    if (!label) return null;
+    options.unshift({ number: Number(number), pointed: pointer !== " ", label: label.trim() });
+  }
+  if (options.length < 2 || options.some((one, at) => one.number !== at + 1) || options.filter((one) => one.pointed).length !== 1) return null;
+  const choices = options.map(({ number, pointed, label }) => {
+    const kind = meaning(label);
+    return { id: `${kind}${number}`, kind, label, key: String(number), ...(pointed ? { selected: true } : {}) };
   });
-  const who = rows.find((text) => /^\s*main › /.test(text))?.trim().replace(/^main › /, "") ?? "";
-  return agentAsk(0, foot, { tool, who, body: inside.slice(0, first).map((text) => text.trim()), choices: [...choices, { id: "cancel", kind: "cancel", label: "", key: "esc" }] });
+  const body = unfold(within(inside.slice(0, -options.length)), cols - 6);
+  return agentAsk(0, foot, { tool, who, body, choices: [...choices, { id: "cancel", kind: "cancel", label: "", key: "esc" }] });
+}
+
+/** 一个子代理做到哪了的一页（批准完了还留在上面）：只给人看，盖着输入框。 */
+function watched(all, foot) {
+  const { rows, hint } = paged(all) ?? {};
+  if (!hint?.endsWith(" · esc back")) return null;
+  return { noise: above(rows.length), screen: "terminal", busy: "unknown", can_send: false, draft: { state: "unknown" }, ask: { state: "none" }, leave: "esc", ...(foot ? { status: foot.status } : {}), hint };
 }
 
 /** `Question 1/2: 题` → [第几题, 题]。题的下面空一行才是选项。 */
@@ -396,40 +500,47 @@ function writing(rows, { start, from }) {
   };
 }
 
-/** 要人确认、问人的那一屏：`hint` 是按键提示那一行。不是的是 null。`over` 是滚出屏幕顶上的几行。 */
-function asked(shown, cols, hint, foot, over) {
-  const rows = [...over, ...shown];
-  let end = over.length + hint - 1;
+/** 要人确认、问人的那一屏：`hint` 是按键提示那一行。不是的是 null。 */
+function asked(rows, cols, hint, foot) {
+  let end = hint - 1;
   while (end >= 0 && rows[end] === "") end--;
-  const seen = { screen: "ask", busy: "no", can_send: false, draft: { state: "unknown" }, ...(foot ? { status: foot.status } : {}) };
+  if (!rows.slice(0, end + 1).some((text) => OPTION.test(text) || /^\s*Your answer:/.test(text))) return null;
+  // 是哪种框照按键提示认：它在最底下，命令里的字到不了
+  const command = COMMAND.test(rows[hint]);
   // 标题和它下面的横线
   let rule = end;
   while (rule >= 0 && !(rows[rule].length >= cols && /^─+$/.test(rows[rule]))) rule--;
   let start = rule + 1;
   while (start < end && rows[start] === "") start++;
-  const known = rule >= 0 && (over.length === 0 ? rule > 0 || OPENING.test(rows[start]) : rule > over.length || OPENING.test(rows[start]));
-  if (!known) {
-    // 上边滚出去了
-    if (!rows.slice(over.length).some((text) => OPTION.test(text))) return null;
-    return { ...seen, noise: [], ask: { state: "unknown", complete: false }, ...(over.length > 0 ? {} : { above: OVER }) };
-  }
-  const top = Math.max(rule - 1, 0);
-  const title = rule > 0 ? rows[top].trim() : "";
+  const opening = command ? rows[start] === "Requesting permission for:" : OPENING.test(rows[start]);
+  const named = command ? "Command" : "Antigravity CLI";
+  // 看不到横线的只差标题
+  const known = rule >= 0 ? opening || (!command && rule > 0) : opening && rows.length >= COPIED;
+  if (!known) return short(named, foot);
+  const title = rule > 0 ? rows[rule - 1].trim() : "";
   let answer = -1;
   for (let row = end; row >= start; row--) if (/^\s*Your answer:/.test(rows[row])) answer = row;
   let ask;
   if (answer >= 0) ask = writing(rows.slice(0, end + 1), { start, from: answer });
   else {
-    const found = numbered(rows, end);
-    if (!found || found.from <= start || found.options.length < 2 || found.options.filter((one) => one.pointed).length !== 1) return null;
+    const questions = !command && /^Question\b/.test(title || rows[start]);
+    const found = questions ? numbered(rows, end) : listed(rows, start, end);
+    // 命令里有和选项长得一样的行：分不清
+    if (!found) return unclear(named, foot);
+    if (found.from <= start || found.options.length < 2 || found.options.filter((one) => one.pointed).length !== 1) return null;
     const what = { title, start, ...found };
-    ask = /^Question\b/.test(title || rows[start]) ? question(rows, what) : approve(rows, cols, what);
+    ask = questions ? question(rows, what) : approve(rows, cols, what);
   }
+  if (command && ask.about !== "command") return unclear(named, foot);
   const names = ask.choices.filter((choice) => choice.kind !== "text").map((choice) => choice.label);
   return {
-    noise: above(top - over.length),
-    ...seen,
+    noise: above(rule - 1),
+    screen: "ask",
+    busy: "no",
+    can_send: false,
+    draft: { state: "unknown" },
     ask: { state: "present", mark: mark([ask.kind, answer >= 0 ? "text" : "", ask.title, ask.detail ?? "", ...(ask.body ?? []), "\u0001", ...names]), ...ask },
+    ...(foot ? { status: foot.status } : {}),
   };
 }
 
@@ -499,8 +610,7 @@ function view(screen, read = () => null) {
   while (last > 0 && rows[last] === "") last--;
 
   if (ASKING.test(rows[last])) {
-    const over = (screen.over ?? []).map((line) => line.text.replaceAll("\t", " ").trimEnd());
-    const found = asked(rows, screen.cols, last, foot, over);
+    const found = asked(rows, screen.cols, last, foot);
     if (found) return found;
   }
 
@@ -534,8 +644,10 @@ function view(screen, read = () => null) {
     let said = top - 1;
     while (said > 0 && rows[said] === "") said--;
     const helping = under.slice(0, agents + 1).some((text) => /^\s*● Agent\(/.test(text)) && !INTERRUPTED.test(rows[said] ?? "");
-    const waits = blocked(rows, top, foot);
-    if (waits) return waits;
+    const below = !menu && last > bottom ? [[bottom + 1, last]] : [];
+    const waits = blocked(rows, top, screen.cols, foot);
+    // 输入框下面写着它等了几秒
+    if (waits) return { ...waits, noise: [...waits.noise, ...below] };
     let spinning = null;
     for (let row = top - 1; row >= Math.max(0, top - 6) && !spinning; row--) spinning = SPINNER.exec(rows[row]);
     // 框里有字时左边是空的，只看得到转圈
@@ -544,7 +656,7 @@ function view(screen, read = () => null) {
     const compact = /^Compacting conversation/.test(spinning?.[1] ?? "");
     const secs = compact ? secondsOf(/\(([^)]*)/.exec(spinning[1])?.[1] ?? "") : undefined;
     return {
-      noise: [...above(top), ...(!menu && last > bottom ? [[bottom + 1, last]] : [])],
+      noise: [...above(top), ...below],
       screen: "input",
       busy: busy ? "yes" : "no",
       // 这时按 Esc 停不了它们，按两下还会打开回退面板
@@ -558,7 +670,10 @@ function view(screen, read = () => null) {
     };
   }
 
-  if (KEYS.test(rows[last])) return managed(rows, foot) ?? dialog(-1, rows.slice(0, last + 1), foot);
+  if (KEYS.test(rows[last])) {
+    const shown = rows.slice(0, last + 1);
+    return managed(shown, screen.cols, foot) ?? watched(shown, foot) ?? dialog(-1, shown, foot);
+  }
   // 开头那几行在、输入框还没画出来
   if (rows.some((text) => BANNER.test(text))) return { ...unknown, screen: "starting" };
   return unknown;

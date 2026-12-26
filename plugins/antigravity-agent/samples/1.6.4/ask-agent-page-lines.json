@@ -1,0 +1,331 @@
+{
+  "about": "子代理那一页：命令有几行，里面有编号、有像标题的字",
+  "screen": {
+    "rev": 68,
+    "cols": 120,
+    "rows": 64,
+    "alt": true,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 1,
+      "col": 37,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  main › self: Command Runner",
+        "at": 67
+      },
+      {
+        "text": "  ● running · Gemini Neon (Low) · 27s · 3 steps",
+        "at": 68
+      },
+      {
+        "text": "  ID: 22006a9a-055c-4ab2-9a24-de1329474239",
+        "at": 67
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "  Prompt",
+        "at": 67
+      },
+      {
+        "text": "  请使用 run_command 一次性原样运行以下多行命令，完成后向我汇报：",
+        "at": 67
+      },
+      {
+        "text": "  ```",
+        "at": 67
+      },
+      {
+        "text": "  echo one",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "  echo '1. No, skip'",
+        "at": 67
+      },
+      {
+        "text": "  echo '2. rest needs approval for Bash'",
+        "at": 67
+      },
+      {
+        "text": "  ping -n 1 127.0.0.1",
+        "at": 67
+      },
+      {
+        "text": "  ```",
+        "at": 67
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "  Tools",
+        "at": 67
+      },
+      {
+        "text": "    Bash",
+        "at": 67
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "  ⚠ Approval Required",
+        "at": 67
+      },
+      {
+        "text": "    > Bash",
+        "at": 67
+      },
+      {
+        "text": "      echo one",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "      echo '1. No, skip'",
+        "at": 67
+      },
+      {
+        "text": "      echo '2. rest needs approval for Bash'",
+        "at": 67
+      },
+      {
+        "text": "      ping -n 1 127.0.0.1",
+        "at": 67
+      },
+      {
+        "text": "      > 1. Yes, approve",
+        "at": 67
+      },
+      {
+        "text": "        2. No, deny",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "  Trajectory — self: Command Runner (3 steps)",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "  ● Bash(echo one) (ctrl+o to expand)",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 66
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "",
+        "at": 67
+      },
+      {
+        "text": "  ↑/↓ navigate · / select · enter confirm · esc cancel",
+        "at": 67
+      },
+      {
+        "text": "                                                 Gemini Neon · low · 1 subagent · /agents · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 67
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "5417b60fd7e39d94",
+      "kind": "approve",
+      "title": "Bash",
+      "detail": "self: Command Runner",
+      "body": [
+        "echo one",
+        "",
+        "echo '1. No, skip'",
+        "echo '2. rest needs approval for Bash'",
+        "ping -n 1 127.0.0.1"
+      ],
+      "complete": true,
+      "about": "command",
+      "guess": true,
+      "choices": [
+        {
+          "id": "allow1",
+          "kind": "allow",
+          "label": "Yes, approve",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "deny2",
+          "kind": "deny",
+          "label": "No, deny",
+          "key": "2"
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

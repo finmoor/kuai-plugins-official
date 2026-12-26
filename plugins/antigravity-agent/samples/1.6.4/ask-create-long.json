@@ -1,0 +1,212 @@
+{
+  "about": "要人确认：新建六十行的文件，只画了头二十行",
+  "screen": {
+    "rev": 695,
+    "cols": 100,
+    "rows": 32,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI · Create big.txt with 60 lines",
+    "cursor": {
+      "row": 31,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "Create file",
+        "at": 694
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 694
+      },
+      {
+        "text": "",
+        "at": 694
+      },
+      {
+        "text": "~\\work\\.env  +60",
+        "at": 694
+      },
+      {
+        "text": "   1  +  K1=1",
+        "at": 694
+      },
+      {
+        "text": "   2  +  K2=2",
+        "at": 694
+      },
+      {
+        "text": "   3  +  K3=3",
+        "at": 694
+      },
+      {
+        "text": "   4  +  K4=4",
+        "at": 694
+      },
+      {
+        "text": "   5  +  K5=5",
+        "at": 694
+      },
+      {
+        "text": "   6  +  K6=6",
+        "at": 694
+      },
+      {
+        "text": "   7  +  K7=7",
+        "at": 694
+      },
+      {
+        "text": "   8  +  K8=8",
+        "at": 694
+      },
+      {
+        "text": "   9  +  K9=9",
+        "at": 694
+      },
+      {
+        "text": "  10  +  K10=10",
+        "at": 694
+      },
+      {
+        "text": "  11  +  K11=11",
+        "at": 694
+      },
+      {
+        "text": "  12  +  K12=12",
+        "at": 694
+      },
+      {
+        "text": "  13  +  K13=13",
+        "at": 694
+      },
+      {
+        "text": "  14  +  K14=14",
+        "at": 694
+      },
+      {
+        "text": "  15  +  K15=15",
+        "at": 694
+      },
+      {
+        "text": "  16  +  K16=16",
+        "at": 694
+      },
+      {
+        "text": "  17  +  K17=17",
+        "at": 694
+      },
+      {
+        "text": "  18  +  K18=18",
+        "at": 694
+      },
+      {
+        "text": "  19  +  K19=19",
+        "at": 694
+      },
+      {
+        "text": "  20  +  K20=20",
+        "at": 694
+      },
+      {
+        "text": "  … 40 more lines (f for full diff)",
+        "at": 694
+      },
+      {
+        "text": "",
+        "at": 656
+      },
+      {
+        "text": "Allow creation of this file?",
+        "at": 694
+      },
+      {
+        "text": "> 1. Yes, allow creation",
+        "at": 694
+      },
+      {
+        "text": "  2. No, deny creation",
+        "at": 694
+      },
+      {
+        "text": "",
+        "at": 656
+      },
+      {
+        "text": "  ↑/↓ Navigate · f full diff",
+        "at": 694
+      },
+      {
+        "text": "esc to cancel                                       Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 695
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "331aa64845a1145e",
+      "kind": "approve",
+      "title": "Create file",
+      "detail": "~\\work\\.env",
+      "body": [
+        "   1  +  K1=1",
+        "   2  +  K2=2",
+        "   3  +  K3=3",
+        "   4  +  K4=4",
+        "   5  +  K5=5",
+        "   6  +  K6=6",
+        "   7  +  K7=7",
+        "   8  +  K8=8",
+        "   9  +  K9=9",
+        "  10  +  K10=10",
+        "  11  +  K11=11",
+        "  12  +  K12=12",
+        "  13  +  K13=13",
+        "  14  +  K14=14",
+        "  15  +  K15=15",
+        "  16  +  K16=16",
+        "  17  +  K17=17",
+        "  18  +  K18=18",
+        "  19  +  K19=19",
+        "  20  +  K20=20",
+        "  … 40 more lines (f for full diff)"
+      ],
+      "complete": false,
+      "about": "edit",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, allow creation",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, deny creation",
+          "key": "2"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

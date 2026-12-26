@@ -153,20 +153,14 @@
     "draft": {
       "state": "unknown"
     },
-    "status": {
-      "model": "gemini-4-neon",
-      "effort": "low",
-      "mode": "supervised"
-    },
     "ask": {
       "state": "present",
-      "mark": "81b22829bd9f4211",
+      "mark": "035d4ce240cc89a0",
       "kind": "approve",
       "title": "Command",
       "detail": "Run this command?",
       "body": [
-        "echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-",
-        "two && echo 三"
+        "echo one abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi-abcdefghi- two && echo 三"
       ],
       "complete": true,
       "about": "command",
@@ -200,6 +194,11 @@
           "key": "4"
         }
       ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
     }
   }
 }

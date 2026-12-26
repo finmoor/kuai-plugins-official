@@ -37,19 +37,19 @@ function running(at) {
   return found;
 }
 
-let asked = { at: 0, version: null };
+/** `renew`：新开了会话，程序可能更新过 */
+const asked = { at: 0, version: null, renew: true };
 
-/** 装着的是哪一版。先回手上的，不等：问到了下一次 `locate` 带上。没问到的下次再问。 */
+/** 装着的是哪一版。先回手上的，不等：问到了下一次 `locate` 带上。问到了的一直用，新开了会话再问。 */
 function programVersion() {
-  if (Date.now() - asked.at >= FRESH) {
-    asked = { ...asked, at: Date.now() };
-    run("agy", ["--version"]).then(
+  if ((asked.renew || !asked.version) && Date.now() - asked.at >= FRESH) {
+    Object.assign(asked, { at: Date.now(), renew: false });
+    // 有的版本每运行一次留一个日志，从不清理
+    run("agy", ["--log-file", os.devNull === "/dev/null" ? "/dev/null" : "NUL", "--version"]).then(
       ({ stdout }) => {
-        asked.version = /\d+\.\d+\.\d+/.exec(stdout)?.[0] ?? null;
+        asked.version = /\d+\.\d+\.\d+/.exec(stdout)?.[0] ?? asked.version;
       },
-      () => {
-        asked.version = null;
-      },
+      () => {},
     );
   }
   return asked.version ? { version: asked.version } : {};
@@ -222,6 +222,7 @@ const requests = {
     const old = known?.run === number ? known : {};
     const argv = params.argv?.length ? params.argv : (old.argv ?? []);
     runs.set(session, { ...old, run: number, argv, config: sessions.configDir(argv), conversation: old.conversation ?? "", file: old.file ?? "" });
+    asked.renew = true;
     return {};
   },
 
@@ -235,7 +236,9 @@ const requests = {
   locate({ at, conversation }) {
     const now = running(at);
     const id = conversation || now.conversation || sessions.flag(now.argv, "--conversation", "--resume", "-r");
-    if (!sessions.proper(id)) return { state: "pending", ...programVersion() };
+    // 启动时给了完全访问的，在哪种模式下都不问
+    const loose = now.argv.includes(SKIP) ? { loose: true } : {};
+    if (!sessions.proper(id)) return { state: "pending", ...loose, ...programVersion() };
     // 头一次认出来的：画面可能先看过了，看到的停下是它的
     if (id !== now.conversation) Object.assign(now, { conversation: id, file: "", turn: 0, end: now.conversation ? undefined : now.end, errors: undefined, live: undefined, title: "", told: undefined, looked: 0 });
     now.file ||= sessions.transcript(now.config, id);
@@ -244,8 +247,7 @@ const requests = {
       conversation: id,
       records: now.file ? { file: now.file } : {},
       sure: Boolean(conversation),
-      // 启动时给了完全访问的，在哪种模式下都不问
-      ...(now.argv.includes(SKIP) ? { loose: true } : {}),
+      ...loose,
       ...programVersion(),
     };
   },

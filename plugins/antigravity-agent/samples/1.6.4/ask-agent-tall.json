@@ -1,0 +1,179 @@
+{
+  "about": "子代理要人批准：比屏幕高，顶上几行没画出来",
+  "screen": {
+    "rev": 245,
+    "cols": 120,
+    "rows": 32,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 27,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": " ┃ echo line26",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line27",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line28",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line29",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line30",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line31",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line32",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line33",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line34",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line35",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line36",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line37",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line38",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line39",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line40",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line41",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line42",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line43",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line44",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo line45",
+        "at": 245
+      },
+      {
+        "text": " ┃ echo",
+        "at": 245
+      },
+      {
+        "text": " ┃ longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglon",
+        "at": 245
+      },
+      {
+        "text": " ┃ glonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglo",
+        "at": 245
+      },
+      {
+        "text": " ┃ nglonglong",
+        "at": 245
+      },
+      {
+        "text": " ┃",
+        "at": 245
+      },
+      {
+        "text": " ┃ ctrl+k approve · alt+j manage",
+        "at": 245
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 245
+      },
+      {
+        "text": ">",
+        "at": 245
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 245
+      },
+      {
+        "text": "  ● Agent(self: Command Runner) · Gemini Neon  Blocked · Bash · 10s",
+        "at": 245
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 245
+      },
+      {
+        "text": "? for shortcuts                                  Gemini Neon · low · 1 subagent · /agents · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 245
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        29,
+        30
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "e22814c12d1f2b46",
+      "kind": "dialog",
+      "title": "Approval Required",
+      "complete": true
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "folded": true,
+    "stretch": true
+  }
+}
