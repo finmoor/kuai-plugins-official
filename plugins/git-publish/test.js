@@ -9,7 +9,7 @@ const path = require("node:path");
 const test = require("node:test");
 
 const { stand } = require("../../sdk/stand.js");
-const { fill, head, last, titled, today } = require("./text.js");
+const { fill, head, last, redact, titled, today } = require("./text.js");
 
 test("提交说明：模板里的几样，回复取头几行；标题", () => {
   const now = new Date(2026, 11, 3);
@@ -31,6 +31,7 @@ test("git 没做成：挑要紧的一行", () => {
   assert.equal(last(rejected), "! [rejected]        topic -> topic (fetch first)");
   assert.equal(last("remote: ERROR: Permission denied\nfatal: Could not read from remote repository.\n"), "Permission denied");
   assert.equal(last("a\r\nb\r\n"), "b");
+  assert.equal(redact("fatal: unable to access 'https://me:s3cret@git.example.com/a.git/': x@y"), "fatal: unable to access 'https://***@git.example.com/a.git/': x@y");
 });
 
 test("做不了的：不是仓库、没有远程、就在目标分支上；没有改动的跳过", async (t) => {
@@ -96,12 +97,12 @@ async function start(t, settings) {
     fs.rmSync(dir, { recursive: true, force: true });
   });
   await one.hello(settings);
-  const publish = async () => {
-    const run = { id: "r1", task: { id: "t1", name: "更新依赖" }, cwd: repo, repo, reply: "" };
-    const answer = await one.call("step.run", { key: "s1", step: "publish", values: { draft: false }, when: "after", run, by: { lang: "zh-CN" } });
+  const publish = async (values = {}, more = {}) => {
+    const run = { id: "r1", task: { id: "t1", name: "更新依赖" }, cwd: repo, repo, reply: "", ...more };
+    const answer = await one.call("step.run", { key: "s1", step: "publish", values: { draft: false, ...values }, when: "after", run, by: { lang: "zh-CN" } });
     return answer.result ?? answer.error.message;
   };
-  return { publish, far: (...args) => git(far, ...args), git: (...args) => git(repo, ...args) };
+  return { one, repo, publish, far: (...args) => git(far, ...args), git: (...args) => git(repo, ...args) };
 }
 
 test("有同名标签的分支照样推到同名的分支，照样认得出默认分支", async (t) => {
@@ -113,6 +114,55 @@ test("有同名标签的分支照样推到同名的分支，照样认得出默�
   assert.equal(far("for-each-ref", "--format=%(refname)"), "refs/heads/main\nrefs/heads/topic");
   git("checkout", "-q", "main", "--");
   assert.match(await publish(), /^不能直接提交到 main，/);
+});
+
+test("默认分支改过名的，新旧两个都不推", async (t) => {
+  const { publish, git } = await start(t, { message: "{task}" });
+  git("update-ref", "refs/remotes/origin/master", "HEAD");
+  git("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/master");
+  git("checkout", "-q", "main");
+  assert.match(await publish(), /^不能直接提交到 main，/);
+  git("checkout", "-q", "-b", "master");
+  assert.match(await publish({ target: "release" }), /^不能直接提交到 master，/);
+  // 远程连不上：看得到的 `main` 也算
+  git("remote", "set-url", "origin", "none.git");
+  git("checkout", "-q", "main");
+  assert.match(await publish(), /^不能直接提交到 main，/);
+  assert.equal(git("status", "--porcelain"), "?? a.txt");
+});
+
+test("有冲突的不提交；子模块里的不算改动；不列新文件的也认得", async (t) => {
+  const { repo, publish, git } = await start(t, { message: "{task}" });
+  const commit = (message) => (git("add", "a.txt"), git("commit", "-q", "-m", message));
+  commit("topic");
+  git("checkout", "-q", "-b", "other", "main");
+  fs.writeFileSync(path.join(repo, "a.txt"), "2");
+  commit("other");
+  assert.throws(() => git("merge", "topic"));
+  assert.equal(await publish(), "有未解决的冲突，未提交");
+  assert.equal(git("log", "-1", "--format=%s"), "other");
+  git("merge", "--abort");
+
+  git("checkout", "-q", "-b", "lib", "main");
+  const lib = path.join(repo, "lib");
+  git("init", "-q", lib);
+  git("-C", lib, "commit", "-q", "--allow-empty", "-m", "lib");
+  git("add", "lib");
+  git("commit", "-q", "-m", "lib");
+  fs.writeFileSync(path.join(lib, "build.log"), "1");
+  assert.deepEqual(await publish({}, { base: git("rev-parse", "HEAD") }), { skip: true, message: "没有改动" });
+  git("config", "status.showUntrackedFiles", "no");
+  fs.writeFileSync(path.join(repo, "b.txt"), "1");
+  await publish();
+  assert.equal(git("show", "--format=", "--name-only", "HEAD"), "b.txt");
+});
+
+test("推送目标是带令牌的网址：输出、报错里不带令牌", async (t) => {
+  const { one, publish, git } = await start(t, { message: "{task}" });
+  git("config", "remote.pushDefault", "http://me:s3cret@127.0.0.1:9/a.git");
+  const said = await publish();
+  assert.ok(said.includes("http://***@127.0.0.1:9/a.git"), said);
+  assert.ok(!JSON.stringify(one.left("step.output")).includes("s3cret"));
 });
 
 test("kuai 没说创建了什么：不算成了", async (t) => {

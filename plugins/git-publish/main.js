@@ -3,24 +3,28 @@
 "use strict";
 
 const { fail, output, run, serve, settings } = require("./kuai.js");
-const { fill, last, titled } = require("./text.js");
+const { fill, last, redact, titled } = require("./text.js");
 
 /** 没人在场：要账号、口令、确认主机密钥的马上失败，不弹窗，也不等。 */
 const UNATTENDED = { GIT_TERMINAL_PROMPT: "0", GIT_ASKPASS: "", GCM_INTERACTIVE: "never", SSH_ASKPASS: "false", SSH_ASKPASS_REQUIRE: "force", LC_ALL: "C.UTF-8" };
 
+/** 还没解决的冲突，`git status --porcelain` 开头的两个字。 */
+const CONFLICTS = /^(DD|AU|UD|UA|DU|AA|UU) /m;
+
 /** 在 `cwd` 里跑 git 的那几个：`ask` 不管成不成都回，`git` 不成就报错，`show` 另把命令和输出写进这一步的输出。 */
 function gitIn({ cwd, key, signal }) {
   const ask = (args, more = {}) => run("git", ["-C", cwd, ...args], { signal, env: UNATTENDED, timeout: 60_000, ...more });
+  const broke = (args, done) => fail(redact(last(done.stderr) || last(done.stdout)) || `git ${args[0]}：${done.code}`);
   const git = async (args, more) => {
     const done = await ask(args, more);
-    if (done.code !== 0) throw fail(last(done.stderr) || last(done.stdout) || `git ${args[0]}：${done.code}`);
+    if (done.code !== 0) throw broke(args, done);
     return done.stdout.trim();
   };
   const show = async (args, more) => {
-    output(key, `$ git ${args.join(" ")}\n`);
+    output(key, redact(`$ git ${args.join(" ")}\n`));
     const done = await ask(args, more);
-    output(key, `${done.stdout}${done.stderr}`);
-    if (done.code !== 0) throw fail(last(done.stderr) || last(done.stdout) || `git ${args[0]}：${done.code}`);
+    output(key, redact(`${done.stdout}${done.stderr}`));
+    if (done.code !== 0) throw broke(args, done);
     return done.stdout.trim();
   };
   return { ask, git, show };
@@ -38,18 +42,17 @@ async function remoteOf({ ask, git }, branch) {
   throw all.length === 0 ? fail("仓库没有远程，无法推送", { en: "The repository has no remote to push to" }) : fail("仓库有多个远程，请设置 remote.pushDefault", { en: "The repository has several remotes; set remote.pushDefault" });
 }
 
-/** 远程的默认分支：本地没记着的问远程，问不到的看有没有 `main`、`master`；都没有是空的。 */
-async function defaultOf({ ask }, remote, signal) {
+/** 可能是远程默认分支的，头一个最像：它现在的、本地记着的（改过名的还是旧的），问不到的再加上本地看得到的 `main`、`master`。 */
+async function homesOf({ ask }, remote, signal) {
   const near = `refs/remotes/${remote}/`;
   const head = (await ask(["symbolic-ref", "-q", `${near}HEAD`])).stdout.trim();
-  if (head.startsWith(near)) return head.slice(near.length);
   const said = await ask(["ls-remote", "--symref", remote, "HEAD"]).catch(() => signal.throwIfAborted());
-  const found = /^ref: refs\/heads\/(\S+)\s+HEAD$/m.exec(said?.stdout ?? "")?.[1];
-  if (found) return found;
-  for (const name of ["main", "master"]) {
-    if ((await ask(["show-ref", "--verify", "--quiet", `${near}${name}`])).code === 0) return name;
+  const now = /^ref: refs\/heads\/(\S+)\s+HEAD$/m.exec(said?.stdout ?? "")?.[1];
+  const homes = [now, head.startsWith(near) && head.slice(near.length)].filter(Boolean);
+  for (const name of now ? [] : ["main", "master"]) {
+    if ((await ask(["show-ref", "--verify", "--quiet", `${near}${name}`])).code === 0) homes.push(name);
   }
-  return "";
+  return homes;
 }
 
 /** 有没有这次运行带来的提交：比工作树开出来的那个提交多的，没有工作树的比目标分支多的。 */
@@ -66,7 +69,7 @@ async function kuai(args, { signal, lang, input }) {
   try {
     answer = JSON.parse(done.stdout);
   } catch {}
-  return { ok: done.code === 0, answer, said: last(done.stderr).replace(/^kuai: /, "") };
+  return { ok: done.code === 0, answer, said: redact(last(done.stderr).replace(/^kuai: /, "")) };
 }
 
 /** 创建合并请求，回 `{message, url}`。平台没指定、只能打开网页的不算失败。 */
@@ -103,18 +106,23 @@ serve({
     const branch = /^refs\/heads\/(.+)$/.exec((await ask(["symbolic-ref", "-q", "HEAD"])).stdout.trim())?.[1];
     if (!branch) throw fail("当前未检出分支，无法推送", { en: "No branch is checked out, nothing to push" });
     const remote = await remoteOf(all, branch);
-    const home = await defaultOf(all, remote, signal);
-    const target = values.target || home;
+    const homes = await homesOf(all, remote, signal);
+    const target = values.target || homes[0] || "";
     // 不在新建的工作树里，说不准现在是不是就在主分支上：不替用户提交、推送
     if (!target && !at.base) {
-      throw fail(`无法确定 ${remote} 的默认分支，请填写「目标分支」`, { en: `Cannot tell the default branch of ${remote}; fill in "Target branch"` });
+      // 可以写成带账号密码的网址
+      const name = redact(remote);
+      throw fail(`无法确定 ${name} 的默认分支，请填写「目标分支」`, { en: `Cannot tell the default branch of ${name}; fill in "Target branch"` });
     }
     // 直接推到主分支上就没有合并请求了，也不该替用户这么做
-    if ([target, home].includes(branch)) {
+    if ([target, ...homes].includes(branch)) {
       throw fail(`不能直接提交到 ${branch}，请在「运行前」添加「新建工作树」`, { en: `Cannot commit directly to ${branch}; add "New worktree" to the steps before the run` });
     }
 
-    if (await git(["status", "--porcelain"])) {
+    // 子模块里没提交的不是这个仓库的改动；用户设了不列新文件的也要列
+    const changed = await git(["status", "--porcelain", "--untracked-files=normal", "--ignore-submodules=dirty"]);
+    if (CONFLICTS.test(changed)) throw fail("有未解决的冲突，未提交", { en: "Unresolved conflicts, nothing committed" });
+    if (changed) {
       await show(["add", "--all"]);
       const message = fill(settings.message ?? "", { task: at.task.name, reply: at.reply });
       await show(["commit", "--file", "-"], { input: message, timeout: 300_000 });
