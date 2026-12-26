@@ -25,6 +25,26 @@ const runs = new Map();
 /** 读过的记录 */
 const books = new Books(reader);
 
+/** 各个对话最近是哪个终端连着的：它另开了对话、休眠了，也不归同一个目录里的别的终端 */
+const owners = new Map();
+
+/** 会话 `session` 的那次运行 `now` 连着哪个对话。同一个目录里可能开着几个，别的终端的不认。 */
+function locate(session, now) {
+  now.others = new Set([...owners].filter(([, by]) => by !== session).map(([id]) => id));
+  now.rivals = [];
+  for (const [other, one] of runs) {
+    if (other === session) continue;
+    // 在程序里另开了对话、还没说话的，启动时指定的那个不算了
+    const id = one.id || (one.fresh || one.switched ? "" : sessions.wantedOf(one));
+    if (id) now.others.add(id);
+    else now.rivals.push(one.fresh || one.started);
+  }
+  const found = sessions.locate(now);
+  now.id = found?.id ?? "";
+  if (found) owners.set(found.id, session);
+  return found;
+}
+
 /** `at` 说的那次运行。没收到过它的 `session.open`（这个进程重起过）、已经换成下一次的：回「过期」，kuaid 会重新打开。 */
 function running(at) {
   const found = runs.get(at.session);
@@ -190,7 +210,7 @@ const requests = {
   // 这次运行连着哪个对话
   locate({ at }) {
     const now = running(at);
-    const found = sessions.locate(now);
+    const found = locate(at.session, now);
     if (!found) return { state: "pending", ...programVersion() };
     now.file = found.file;
     return {
@@ -207,7 +227,7 @@ const requests = {
     if (!ask.at) return books.read(fileOf(ask.ref), ask);
     // 运行中的：locate 认出的那个文件，指定了会话号、还没说第一句话的还没有
     const now = running(ask.at);
-    now.file ||= sessions.locate(now)?.file ?? "";
+    now.file ||= locate(ask.at.session, now)?.file ?? "";
     // 等着再试时按了 Esc 这类，记录里不再写什么，只有屏幕上看得到
     const stopped = now.idle > 0 && Date.now() - now.idle >= RESTED;
     return roomed(now, await books.read(now.file, ask, stopped));
@@ -274,7 +294,7 @@ const requests = {
           // 头一屏就带着的（这个插件重起过）：不知道是什么时候换的，从进程起来算
           const since = now.viewed ? Date.now() : now.started || Date.now();
           if (mark.kind === "fresh") {
-            [now.fresh, now.switched, now.guess, now.file] = [since, 0, "", ""];
+            [now.fresh, now.switched, now.guess, now.file, now.id] = [since, 0, "", "", ""];
           } else {
             const dir = sessions.sessionDir(now.cwd, now.argv, now.env);
             const found = sessions.shown(sessions.list(dir, now.cwd).slice(0, CANDIDATES), mark.above, (file) => said(file, 3));

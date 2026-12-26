@@ -144,12 +144,27 @@ function byId(dir, id) {
   return files(dir).find((one) => one.id === id) ?? null;
 }
 
+/** 起来、新开以后这么久以内建好对话（毫秒）：第一行里写的时刻 */
+const BORN = 10_000;
+
+/** 命令里指定的会话号（`--session` 也可以是文件、号的开头）；没指定是空的。 */
+function wantedOf(run) {
+  return run.conversation || flag(run.argv ?? [], "--session-id", "--session") || "";
+}
+
 /**
  * 一次运行连着哪个会话文件。`run`：{cwd, argv, env, started（进程什么时候起的，毫秒）, conversation（Kuai 启动时
- * 指定的会话号）, fresh（在程序里新开对话是什么时候，没有过是 0）}。回 {file, id, sure}，认不出是 null。
+ * 指定的会话号）, fresh（在程序里新开对话是什么时候，没有过是 0）, others（别的终端连着的、连过的会话号）, rivals（别的
+ * 还没认出来的 pi 各是什么时候起的、在里面新开对话的）}。回 {file, id, sure}，认不出是 null。
  */
 function locate(run) {
-  const all = files(sessionDir(run.cwd, run.argv, run.env), run.cwd);
+  const wanted = wantedOf(run);
+  // 同一个目录里别的终端的不算；自己指定的、屏幕上认出来的照样是它
+  const theirs = (one) =>
+    (run.others?.has(one.id) || run.rivals?.some((at) => one.created >= at - 2000 && one.created < at + BORN)) &&
+    one.id !== wanted &&
+    !(run.guess && samePath(one.file, run.guess));
+  const all = files(sessionDir(run.cwd, run.argv, run.env), run.cwd).filter((one) => !theirs(one));
   if (run.switched) {
     // 在程序里换到了别的对话（/resume）：照屏幕上重画的那几句话认出来的；认不出的等它被写（说了下一句话）
     const guessed = run.guess && all.find((one) => samePath(one.file, run.guess));
@@ -166,7 +181,6 @@ function locate(run) {
   }
   // 进程起来以后建的：在程序里新开过对话（/new）就换到新的那个
   const born = all.filter((one) => run.started > 0 && one.created >= run.started - 2000).sort(latest);
-  const wanted = run.conversation || flag(run.argv, "--session-id", "--session");
   if (wanted) {
     const named = all.find((one) => one.id === wanted || one.id.startsWith(wanted) || samePath(one.file, full(wanted, run.cwd)));
     const newer = named && born.find((one) => one.created > named.created && one.updated > named.updated);
@@ -205,4 +219,4 @@ function shown(all, rows, said) {
   return tie ? null : best;
 }
 
-module.exports = { agentDir, byId, everything, header, list, locate, movedTo, sessionDir, settings, shown };
+module.exports = { agentDir, byId, everything, header, list, locate, movedTo, sessionDir, settings, shown, wantedOf };
