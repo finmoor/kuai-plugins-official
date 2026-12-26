@@ -10,6 +10,8 @@
 // - `turn-metrics`：一轮做完了。人拒绝了一次调用、按了停止、出了错的没有这一条：后两样另写一条 `assistant`，
 //   `providerData.error` 里是原因。
 // - 干活时插进来的一句也是 `user`，带着 `startsNewUserRequest: false`。
+// - 图另存成文件：`{"type":"image_blob_ref","mime":…,"blob_path":…}`，在 `content` 里，或者在结果的 `output.text`
+//   （一段 JSON）里。`ViewImage` 的结果只有字，图是参数里的 `image_path`。
 // - 压缩了对话：两条带 `isCompactInternal` 的 `user`，是摘要和「接着做」。
 // - 默认的工具模式下，模型调的是 `REPL`：一段调 `Bash`、`Write` 这些的代码；结果里 `replToolCalls` 列着实际
 //   调了哪几个。
@@ -21,6 +23,8 @@ const path = require("node:path");
 const { peek } = require("./jsonl.js");
 
 const OUTPUT_MAX = 64 * 1024;
+const IMAGE_MAX = 32 * 1024 * 1024;
+const MIMES = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".bmp": "image/bmp" };
 // 程序自己记的、不是人说的话
 const LOCAL = /^<(command-name|command-message|command-args|local-command-stdout|local-command-stderr|system-reminder)\b/;
 /** 人用 `!` 运行的命令，和它的输出（没有转义） */
@@ -53,14 +57,71 @@ function textOf(content, type) {
     .join("\n");
 }
 
+/** 工具结果里的各段；不是一段段的是 null。 */
+function partsOf(entry) {
+  const raw = typeof entry.output === "string" ? entry.output : entry.output?.text;
+  if (Array.isArray(raw)) return raw;
+  if (typeof raw !== "string" || !raw.startsWith("[") || !raw.includes("image_blob_ref")) return null;
+  try {
+    const parts = JSON.parse(raw);
+    return Array.isArray(parts) ? parts : null;
+  } catch {
+    return null;
+  }
+}
+
+/** 一条里的图，各在哪个文件。 */
+function pictures(entry) {
+  if (entry.type === "function_call") {
+    const file = entry.name === "ViewImage" ? parse(entry.arguments).image_path : undefined;
+    const mime = typeof file === "string" ? MIMES[path.extname(file).toLowerCase()] : undefined;
+    return mime && fs.existsSync(file) ? [{ mime, file }] : [];
+  }
+  const parts = entry.type === "message" ? entry.content : partsOf(entry);
+  return (Array.isArray(parts) ? parts : [])
+    .map((part) => (part?.type === "input_image" ? part.image : part))
+    .filter((part) => part?.type === "image_blob_ref" && typeof part.blob_path === "string" && /^image\//.test(part.mime))
+    .map((part) => ({ mime: part.mime, file: part.blob_path }));
+}
+
+/** 编号是 `<这一条的 id>#<第几张>`。只写编号和格式，要看时再取（[image]）。 */
+function imagesOf(entry) {
+  const images = pictures(entry);
+  return images.length > 0 ? { images: images.map(({ mime }, index) => ({ id: `${entry.id}#${index}`, mime })) } : {};
+}
+
+/** 记录里的一张图；没有是 null，太大的写着 `big`。 */
+function image(file, id) {
+  const [, wanted, index] = /^(.+)#(\d+)$/.exec(id) ?? [];
+  if (!wanted) return null;
+  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
+    if (!line.includes(wanted)) continue;
+    const entry = parse(line);
+    const found = entry.id === wanted && pictures(entry)[index];
+    if (!found) continue;
+    try {
+      if (fs.statSync(found.file).size > IMAGE_MAX) return { big: true };
+      return { mime: found.mime, data: fs.readFileSync(found.file).toString("base64") };
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 /** 人说的话；程序自己记的那几种是 null。 */
 function said(entry) {
   if (entry.type !== "message" || entry.role !== "user" || entry.providerData?.isCompactInternal) return null;
   // 话里写着 `@文件` 的，文件的内容、说明各是单独的一段
   const own = (part) => part.type !== "input_text" || !HINT.test(part.text ?? "");
   const content = Array.isArray(entry.content) ? entry.content.filter(own) : entry.content;
-  const text = textOf(content, "input_text").trim();
-  if (text === "" || LOCAL.test(text)) return null;
+  const images = pictures(entry).length;
+  // 贴图的地方留着记号，张数对得上的才是
+  const marks = /\[Image #\d+\] ?/g;
+  const whole = textOf(content, "input_text").trim();
+  const text = images > 0 && whole.match(marks)?.length === images ? whole.replace(marks, "").trim() : whole;
+  if (text === "") return images > 0 ? "" : null;
+  if (LOCAL.test(text)) return null;
   const typed = TYPED.exec(text);
   return typed ? `!${typed[1].trim()}` : text;
 }
@@ -198,6 +259,9 @@ function resultText(entry) {
     if (backgroundTask || entry.name === "EnterPlanMode") return "";
     // 找文件、找字：一行一个
     if (Array.isArray(content)) return content.filter((line) => typeof line === "string").join("\n");
+    // 带着图的：只要里面的字
+    const parts = partsOf(entry);
+    if (parts) return textOf(parts, "text");
     if (subAgent) return raw.replace(/\s*\[Agent ID: [^\]]*\]\s*$/, "");
     if (renderer?.type === "text" && typeof renderer.value === "string") {
       // 带颜色的转义序列去掉
@@ -348,7 +412,7 @@ function reader(items, file = "") {
           began = at;
           items.open = true;
         }
-        put({ id: entry.id, turn, at, status: "done", kind: "user", text });
+        put({ id: entry.id, turn, at, status: "done", kind: "user", text, ...imagesOf(entry) });
       } else if (entry.role === "assistant" && entry.providerData?.error) {
         const { error } = entry.providerData;
         const text = String(error.message ?? textOf(entry.content, "output_text"));
@@ -382,7 +446,7 @@ function reader(items, file = "") {
         else if (plans.has(plan) && args.old_string) plans.set(plan, plans.get(plan).replace(String(args.old_string), () => String(args.new_string ?? "")));
       }
       if (body.kind === "plan") body.text = plans.get(plan) ?? "";
-      put({ id: entry.id, turn, at, status: "running", ...body });
+      put({ id: entry.id, turn, at, status: "running", ...body, ...(body.kind === "tool" ? imagesOf(entry) : {}) });
       calls.set(entry.callId, entry.id);
       waiting.add(entry.id);
     },
@@ -412,6 +476,7 @@ function reader(items, file = "") {
         if (typeof content === "string" && content !== "" && (done || declined)) item.text = content;
       } else {
         item.output = declined ? "" : clip(resultText(entry));
+        if (item.kind === "tool") Object.assign(item, imagesOf(entry));
       }
       if (item.kind === "command") {
         if (Number.isInteger(own?.exitCode)) item.exit = own.exitCode;
@@ -449,4 +514,4 @@ function title(file) {
   return (named || first).slice(0, 80);
 }
 
-module.exports = { callBody, planFile, reader, said, single, title };
+module.exports = { callBody, image, planFile, reader, said, single, title };

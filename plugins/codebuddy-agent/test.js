@@ -10,7 +10,7 @@ const test = require("node:test");
 const { Books } = require("./jsonl.js");
 const { codes } = require("./kuai.js");
 const { notifications, plan, requests } = require("./main.js");
-const { reader, single, title, planFile } = require("./records.js");
+const { image, reader, single, title, planFile } = require("./records.js");
 const sessions = require("./sessions.js");
 const { view } = require("./view.js");
 
@@ -113,6 +113,36 @@ test("记录：话里写着 `@文件` 的，夹着的文件内容不算人说的
   entry.content = [hint("Called the Read tool"), hint('Result: "x\n"'), { type: "input_text", text: "看看 @a.txt " }];
   const made = await read(write(path.join(scratch(), "s1.jsonl"), [entry, assistant("a1", "好", 2)]));
   assert.deepEqual(made.items.map((item) => [item.kind, item.text]), [["user", "看看 @a.txt"], ["assistant", "好"]]);
+});
+
+test("记录：附的图、看的图、工具截的图", async () => {
+  const dir = scratch();
+  const put = (name) => {
+    fs.writeFileSync(path.join(dir, name), name);
+    return path.join(dir, name);
+  };
+  const ref = (name, mime = "image/png") => ({ type: "image_blob_ref", blob_id: "0", mime, size: 5, blob_path: put(name) });
+  const asked = user("u1", "[Image #1] 看图 [Image #2]", 1);
+  asked.content.push(ref("a.png"), { type: "input_image", image: ref("b.jpg", "image/jpeg") });
+  const only = user("u2", "[Image #1]", 6);
+  only.content.push(ref("e.png"));
+  const file = write(path.join(dir, "s1.jsonl"), [
+    asked,
+    call("c1", "k1", "ViewImage", { image_path: put("c.png"), query: "什么颜色" }, 2),
+    result("x1", "k1", "ViewImage", "completed", "蓝的", 3),
+    call("c2", "k2", "ViewImage", { image_path: path.join(dir, "没有.png"), query: "" }, 4),
+    call("c3", "k3", "mcp__fake__shot", {}, 4),
+    result("x3", "k3", "mcp__fake__shot", "completed", JSON.stringify([{ type: "text", text: "took a screenshot" }, ref("d.png")]), 5),
+    only,
+  ]);
+  const { items } = await read(file);
+  const [first, looked, gone, shot, , last] = items;
+  assert.deepEqual([first.text, first.images.map((one) => one.mime)], ["看图", ["image/png", "image/jpeg"]]);
+  assert.deepEqual([looked.images.length, looked.output, gone.images], [1, "蓝的", undefined]);
+  assert.deepEqual([shot.output, shot.images.length, last.text, last.images.length], ["took a screenshot", 1, "", 1]);
+  const got = [...first.images, ...looked.images, ...shot.images].map(({ id }) => Buffer.from(image(file, id).data, "base64").toString());
+  assert.deepEqual(got, ["a.png", "b.jpg", "c.png", "d.png"]);
+  for (const id of ["u1#2", "nope#0", "u1", "../x#0"]) assert.equal(image(file, id), null);
 });
 
 test("记录：改了哪几行，末尾的换行不另算一行", async () => {

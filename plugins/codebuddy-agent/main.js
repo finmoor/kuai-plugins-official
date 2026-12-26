@@ -9,7 +9,7 @@ const path = require("node:path");
 
 const { Books, search, unwatch } = require("./jsonl.js");
 const { codes, fail, run, serve } = require("./kuai.js");
-const { planFile, reader, title } = require("./records.js");
+const { image, planFile, reader, title } = require("./records.js");
 const sessions = require("./sessions.js");
 const { view } = require("./view.js");
 
@@ -167,6 +167,15 @@ const requests = {
     const now = ask.at ? running(ask.at) : null;
     if (now) now.file ||= sessions.locate(now)?.file ?? "";
     return books.read(now ? now.file : fileOf(ask.ref), ask);
+  },
+
+  // 对话里的一张图
+  "records.image"(ask) {
+    const file = ask.at ? running(ask.at).file : fileOf(ask.ref);
+    const found = file ? image(file, ask.id) : null;
+    if (!found) throw fail("未找到图片", { code: codes.MISSING, en: "Image not found" });
+    if (found.big) throw fail("图片过大", { code: codes.TOO_BIG, en: "The image is too large" });
+    return found;
   },
 
   // 一个目录下的对话，最近的在前。没说过话的（空文件、只运行过命令）不列
