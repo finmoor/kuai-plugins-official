@@ -1,0 +1,181 @@
+{
+  "about": "批准框里按 Ctrl+G 展开的命令",
+  "screen": {
+    "rev": 733,
+    "cols": 100,
+    "rows": 32,
+    "alt": true,
+    "title": "⚑ 1 needs you · Antigravity CLI · Create big.txt with 60 lines",
+    "cursor": {
+      "row": 31,
+      "col": 99,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "Expanded Tool Permission Editor",
+        "at": 732
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "  Full Command:",
+        "at": 732
+      },
+      {
+        "text": "    cat > note.md <<'EOF'",
+        "at": 732
+      },
+      {
+        "text": "    # title",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 731
+      },
+      {
+        "text": "      4. No, cancel",
+        "at": 732
+      },
+      {
+        "text": "    > 1. Yes, run command",
+        "at": 732
+      },
+      {
+        "text": "    a long line a long line a long line a long line a long line a long line a long line a long",
+        "at": 732
+      },
+      {
+        "text": "    line a long line a long line end",
+        "at": 732
+      },
+      {
+        "text": "        indented",
+        "at": 732
+      },
+      {
+        "text": "    EOF",
+        "at": 732
+      },
+      {
+        "text": "    cat note.md",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 732
+      },
+      {
+        "text": "  Requested Permission (Editable): [↓ 2]",
+        "at": 732
+      },
+      {
+        "text": "  > cat > note.md <<'EOF'",
+        "at": 732
+      },
+      {
+        "text": "    # title",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "      4. No, cancel",
+        "at": 732
+      },
+      {
+        "text": "    > 1. Yes, run command",
+        "at": 732
+      },
+      {
+        "text": "    a long line a long line a long line a long line a long line a long line a long line a",
+        "at": 732
+      },
+      {
+        "text": "    long line a long line a long line end",
+        "at": 732
+      },
+      {
+        "text": "        indented",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 732
+      },
+      {
+        "text": "",
+        "at": 731
+      },
+      {
+        "text": "  enter confirm · esc back · pgup/pgdown scroll Full Command",
+        "at": 732
+      },
+      {
+        "text": "esc to cancel                                       Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 733
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "6d19befae4259627",
+      "kind": "dialog",
+      "title": "Antigravity CLI",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "hint": "enter confirm · esc back · pgup/pgdown scroll Full Command"
+  }
+}

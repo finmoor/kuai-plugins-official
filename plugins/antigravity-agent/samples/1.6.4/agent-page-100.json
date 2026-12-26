@@ -1,0 +1,175 @@
+{
+  "about": "子代理批准完了、还留在它的一页上，窗口 100 列，按键提示折成两行",
+  "screen": {
+    "rev": 393,
+    "cols": 100,
+    "rows": 32,
+    "alt": true,
+    "title": "Antigravity CLI · Create big.txt with 60 lines",
+    "cursor": {
+      "row": 31,
+      "col": 99,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  main › self: Command Runner",
+        "at": 393
+      },
+      {
+        "text": "  ● done · Gemini Neon (Low) · worked 12s · 3 steps",
+        "at": 393
+      },
+      {
+        "text": "  ID: b597a4dc-ba09-49a6-ad5c-71301f3717e1",
+        "at": 393
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 393
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "  Prompt",
+        "at": 393
+      },
+      {
+        "text": "  使用 run_command",
+        "at": 393
+      },
+      {
+        "text": "  一次性原样运行下面这段多行命令（一字不改，不要拆分，不要做别的事），运行完毕后向我汇报：",
+        "at": 393
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "  echo line1",
+        "at": 393
+      },
+      {
+        "text": "  echo line2",
+        "at": 393
+      },
+      {
+        "text": "  echo line3",
+        "at": 393
+      },
+      {
+        "text": "  echo line4",
+        "at": 393
+      },
+      {
+        "text": "  echo line5",
+        "at": 393
+      },
+      {
+        "text": "  echo line6",
+        "at": 393
+      },
+      {
+        "text": "  echo line7",
+        "at": 393
+      },
+      {
+        "text": "  ... (truncated)",
+        "at": 393
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 393
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "  Tools",
+        "at": 393
+      },
+      {
+        "text": "    Bash",
+        "at": 393
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 393
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "  Trajectory — self: Command Runner (3 steps)",
+        "at": 393
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "  ● Bash(echo line1) (ctrl+o to expand)",
+        "at": 393
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "",
+        "at": 392
+      },
+      {
+        "text": "  ↑/↓ scroll · pgup/pgdown page · ctrl+end bottom · ctrl+home top · ctrl+o expand · shift+k kill",
+        "at": 392
+      },
+      {
+        "text": "  esc back",
+        "at": 392
+      },
+      {
+        "text": "                                                                                   Gemini Neon · low",
+        "faint": 100,
+        "at": 392
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        28
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "leave": "esc",
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    },
+    "hint": "↑/↓ scroll · pgup/pgdown page · ctrl+end bottom · ctrl+home top · ctrl+o expand · shift+k kill · esc back"
+  }
+}

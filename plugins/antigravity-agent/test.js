@@ -32,16 +32,32 @@ test("录下来的每一屏都认成原来的结果", () => {
   }
 });
 
-test("批准框的上边滚出去了：先要滚出去的几行，补上以后和原来的是同一个提问", () => {
-  const { screen, view: whole } = sample("ask-command");
+test("批准框比屏幕高：只差标题的照认，再矮的要临时改高，看不成的只能到终端答", () => {
+  const { screen, view: whole } = sample("ask-command-long");
   const title = screen.lines.findIndex((line) => line.text === "Command");
-  // 标题、横线滚出去了；命令也滚出去了；只剩选项
-  for (const cut of [title + 2, title + 5, title + 7]) {
-    const small = { ...screen, lines: screen.lines.slice(cut) };
-    const seen = view(small);
-    assert.deepEqual([seen.screen, seen.ask.state, seen.ask.mark, seen.above > 0], ["ask", "unknown", undefined, true], `滚出去 ${cut} 行`);
-    const back = view({ ...small, over: screen.lines.slice(0, cut) });
-    assert.deepEqual([back.ask, back.above], [whole.ask, undefined], `补上 ${cut} 行`);
+  const cut = (count) => ({ ...screen, lines: screen.lines.slice(title + count) });
+  // 上面再垫几行，凑够高
+  const high = { ...cut(2), lines: [...cut(2).lines.slice(0, 1), ...cut(2).lines.slice(1), ...Array(4).fill({ text: "" })] };
+  assert.deepEqual([view(high).ask.title, view(high).ask.body, view(high).ask.choices], ["Command", whole.ask.body, whole.ask.choices]);
+  // 命令也看不到了；只剩选项
+  for (const small of [cut(4), cut(8)]) {
+    const { screen: kind, ask, folded, stretch } = view(small);
+    assert.deepEqual([kind, ask.kind, ask.title, ask.choices.map((one) => one.kind), folded, stretch], ["terminal", "dialog", "Command", ["cancel"], true, true]);
+  }
+});
+
+test("批准框的选项里照抄着命令：里面有和选项长得一样的行，分不清就不给选项", () => {
+  const { screen, view: whole } = sample("ask-command-hidden");
+  const at = screen.lines.findIndex((line) => line.text === "echo row2");
+  assert.ok(at > 0 && whole.ask.choices.length === 4);
+  for (const text of ["  1. No, cancel", "> 1. No, cancel", "  3. No, cancel", "  4. No, cancel", "  5. Yes"]) {
+    const lines = screen.lines.map((line, row) => (row === at ? { ...line, text } : line));
+    assert.equal(view({ ...screen, lines }).ask.kind, "dialog", text);
+  }
+  // 空行、别的编号写法不影响
+  for (const text of ["", "1. No, cancel", "    1. No, cancel"]) {
+    const lines = screen.lines.map((line, row) => (row === at ? { ...line, text } : line));
+    assert.deepEqual(view({ ...screen, lines }).ask.choices.map((one) => [one.kind, one.key]), [["allow", "1"], ["session", "2"], ["always", "3"], ["deny", "4"]], text);
   }
 });
 
@@ -290,6 +306,8 @@ test("认会话：照 kuaid 认出来的；还没认出来的照命令里写的�
   assert.deepEqual(requests.locate({ at: where, conversation: "c2" }).records, {});
   const named = requests.locate({ at: open([...argv, "--dangerously-skip-permissions", "--conversation", "c1"]) });
   assert.deepEqual([named.conversation, named.sure, named.loose], ["c1", false, true]);
+  const early = requests.locate({ at: open([...argv, "--dangerously-skip-permissions"]) });
+  assert.deepEqual([early.state, early.loose], ["pending", true]);
   assert.equal(requests.locate({ at: open(argv), conversation: "../x" }).state, "pending");
 });
 

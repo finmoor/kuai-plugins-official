@@ -1,0 +1,292 @@
+{
+  "about": "要人确认：命令里有和选项长得一样的行，分不清，到终端答",
+  "screen": {
+    "rev": 356,
+    "cols": 100,
+    "rows": 60,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI",
+    "cursor": {
+      "row": 59,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  echo row36",
+        "at": 355
+      },
+      {
+        "text": "  echo row37",
+        "at": 355
+      },
+      {
+        "text": "  echo row38",
+        "at": 355
+      },
+      {
+        "text": "  echo row39",
+        "at": 355
+      },
+      {
+        "text": "  echo row40",
+        "at": 355
+      },
+      {
+        "text": "  echo row41",
+        "at": 355
+      },
+      {
+        "text": "  echo row42",
+        "at": 355
+      },
+      {
+        "text": "  echo row43",
+        "at": 355
+      },
+      {
+        "text": "  echo row44",
+        "at": 355
+      },
+      {
+        "text": "  echo row45",
+        "at": 355
+      },
+      {
+        "text": "  echo row46",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "● Ran (echo row1 echo row2 echo row3 echo row4 echo row5 echo row6...) failed (ctrl+o to expand)",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "Command",
+        "at": 355
+      },
+      {
+        "text": "  ⎿  User declined the tool call",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 355
+      },
+      {
+        "text": "> 用 Bash 运行下面这段，一字不改，一次运行完，别的都不做：",
+        "at": 355
+      },
+      {
+        "text": "  cat > note.md <<'EOF'",
+        "at": 355
+      },
+      {
+        "text": "  # title",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "    4. No, cancel",
+        "at": 355
+      },
+      {
+        "text": "  > 1. Yes, run command",
+        "at": 355
+      },
+      {
+        "text": "  a long line a long line a long line a long line a long line a long line a long line a long line a",
+        "at": 355
+      },
+      {
+        "text": "  long line a long line end",
+        "at": 355
+      },
+      {
+        "text": "      indented",
+        "at": 355
+      },
+      {
+        "text": "  EOF",
+        "at": 355
+      },
+      {
+        "text": "  cat note.md",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "● Ran (cat > note.md <<'EOF' # title 4. No, cancel > 1. Yes, run command a...) (ctrl+o to expand)",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "Command",
+        "at": 355
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "Requesting permission for:",
+        "at": 355
+      },
+      {
+        "text": "   cat > note.md <<'EOF'",
+        "at": 355
+      },
+      {
+        "text": "   # title",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 352
+      },
+      {
+        "text": "     4. No, cancel",
+        "at": 355
+      },
+      {
+        "text": "   ⋯ (5 lines hidden)",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 352
+      },
+      {
+        "text": "Run this command?",
+        "at": 355
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 355
+      },
+      {
+        "text": "  2. Yes, and always allow in this conversation for commands that start with 'cat > note.md <<'EOF'",
+        "at": 355
+      },
+      {
+        "text": "# title",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 352
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 355
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 355
+      },
+      {
+        "text": "a long line...'",
+        "at": 355
+      },
+      {
+        "text": "  3. Yes, and always allow for commands that start with 'cat > note.md <<'EOF'",
+        "at": 355
+      },
+      {
+        "text": "# title",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 355
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 355
+      },
+      {
+        "text": "a long line...' (Persist to settings.json)",
+        "at": 355
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 355
+      },
+      {
+        "text": "",
+        "at": 355
+      },
+      {
+        "text": "  ↑/↓ Navigate · tab Amend · ctrl+g edit/expand command · ctrl+r Review",
+        "at": 355
+      },
+      {
+        "text": "esc to cancel                                       Gemini Neon · low · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 356
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "terminal",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "aaf39db55cb607fc",
+      "kind": "dialog",
+      "title": "Command",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

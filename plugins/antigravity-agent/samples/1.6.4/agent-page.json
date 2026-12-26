@@ -141,7 +141,12 @@
     ]
   },
   "view": {
-    "noise": [],
+    "noise": [
+      [
+        0,
+        27
+      ]
+    ],
     "screen": "terminal",
     "busy": "unknown",
     "can_send": false,
@@ -149,20 +154,9 @@
       "state": "unknown"
     },
     "ask": {
-      "state": "present",
-      "mark": "d7ca970a56a6f357",
-      "kind": "dialog",
-      "title": "main › self: Ping Runner",
-      "complete": true,
-      "choices": [
-        {
-          "id": "cancel",
-          "kind": "cancel",
-          "label": "",
-          "key": "esc"
-        }
-      ]
+      "state": "none"
     },
+    "leave": "esc",
     "status": {
       "model": "gemini-4-neon",
       "effort": "low",
