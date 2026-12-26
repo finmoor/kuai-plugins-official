@@ -147,22 +147,33 @@ function byId(dir, id) {
 /** 起来、新开以后这么久以内建好对话（毫秒）：第一行里写的时刻 */
 const BORN = 10_000;
 
-/** 命令里指定的会话号（`--session` 也可以是文件、号的开头）；没指定是空的。 */
+/** 命令里指定的对话：会话号，`--session` 的也可以是文件、号的开头。没指定是空的。 */
 function wantedOf(run) {
   return run.conversation || flag(run.argv ?? [], "--session-id", "--session") || "";
+}
+
+/** `one` 是不是 `run` 的命令里指定的那个。 */
+function named(run, one) {
+  const wanted = wantedOf(run);
+  return wanted !== "" && (one.id.startsWith(wanted) || samePath(one.file, full(wanted, run.cwd)));
 }
 
 /**
  * 一次运行连着哪个会话文件。`run`：{cwd, argv, env, started（进程什么时候起的，毫秒）, conversation（Kuai 启动时
  * 指定的会话号）, fresh（在程序里新开对话是什么时候，没有过是 0）, others（别的终端连着的、连过的会话号）, rivals（别的
- * 还没认出来的 pi 各是什么时候起的、在里面新开对话的）}。回 {file, id, sure}，认不出是 null。
+ * 还没认出来的 pi，各是一次运行）}。回 {file, id, sure}，认不出是 null。
  */
 function locate(run) {
   const wanted = wantedOf(run);
+  // 还没认出来的 `other` 该是这个：命令里指定了的照它；没指定、在程序里又另开了的，照什么时候建的
+  const claims = (other, one) => {
+    const from = other.fresh || other.switched || (wantedOf(other) ? 0 : other.started);
+    return from ? one.created >= from - 2000 && one.created < from + BORN : named(other, one);
+  };
   // 同一个目录里别的终端的不算；自己指定的、屏幕上认出来的照样是它
   const theirs = (one) =>
-    (run.others?.has(one.id) || run.rivals?.some((at) => one.created >= at - 2000 && one.created < at + BORN)) &&
-    one.id !== wanted &&
+    (run.others?.has(one.id) || run.rivals?.some((other) => claims(other, one))) &&
+    !named(run, one) &&
     !(run.guess && samePath(one.file, run.guess));
   const all = files(sessionDir(run.cwd, run.argv, run.env), run.cwd).filter((one) => !theirs(one));
   if (run.switched) {
@@ -182,10 +193,10 @@ function locate(run) {
   // 进程起来以后建的：在程序里新开过对话（/new）就换到新的那个
   const born = all.filter((one) => run.started > 0 && one.created >= run.started - 2000).sort(latest);
   if (wanted) {
-    const named = all.find((one) => one.id === wanted || one.id.startsWith(wanted) || samePath(one.file, full(wanted, run.cwd)));
-    const newer = named && born.find((one) => one.created > named.created && one.updated > named.updated);
+    const own = all.find((one) => named(run, one));
+    const newer = own && born.find((one) => one.created > own.created && one.updated > own.updated);
     if (newer) return { file: newer.file, id: newer.id, sure: false };
-    if (named) return { file: named.file, id: named.id, sure: true };
+    if (own) return { file: own.file, id: own.id, sure: true };
     // 指定了会话号、还没说话：文件还没有
     if (!flag(run.argv, "--session")) return { file: "", id: wanted, sure: true };
   }
@@ -219,4 +230,4 @@ function shown(all, rows, said) {
   return tie ? null : best;
 }
 
-module.exports = { agentDir, byId, everything, header, list, locate, movedTo, sessionDir, settings, shown, wantedOf };
+module.exports = { agentDir, byId, everything, header, list, locate, movedTo, sessionDir, settings, shown };

@@ -202,6 +202,8 @@ test("同一个目录里开着几个：各认各的对话", async () => {
   open("乙", t + 20_000, "bbb");
   open("丙", t + 40_000);
   open("丁", t + 60_000);
+  const old = write(dir, "fff-old", cwd, t - 900_000, []);
+  fs.utimesSync(old, new Date(t - 800_000), new Date(t - 800_000));
   const say = (id, created, spoken) => {
     const file = write(dir, id, cwd, created, []);
     fs.utimesSync(file, new Date(spoken), new Date(spoken));
@@ -225,11 +227,20 @@ test("同一个目录里开着几个：各认各的对话", async () => {
   await notifications["session.close"]({ at: at("丁") });
   say("ddd", t + 61_000, t + 80_000);
   assert.deepEqual(["甲", "乙", "丙"].map((one) => now(one)), ["aaa", "eee", "ccc"]);
-  open("丁", t + 90_000, "ddd", ["pi", "--session", "ddd"], 2);
+  const file = (id) => sessions.byId(dir, id).file;
+  open("丁", t + 90_000, undefined, ["pi", "--session", file("ddd")], 2);
   assert.deepEqual([now("甲"), now("丁", 2)], ["aaa", "ddd"]);
-  // 从别处恢复它的，照指定的
-  open("戊", t + 100_000, "ccc");
-  assert.equal(now("戊"), "ccc");
+  // 别的终端用过的，指定了恢复它就是它：写会话号、号的开头、文件都行
+  for (const [nth, argv] of [["--session-id", "ccc"], ["--session", "cc"], ["--session", file("ccc")]].entries()) {
+    open(`戊${nth}`, t + 100_000 + nth * 20_000, undefined, ["pi", ...argv]);
+    assert.equal(now(`戊${nth}`), "ccc");
+  }
+  // 指定了、还没轮到认的，也不归别人
+  open("己", t + 200_000);
+  open("庚", t + 201_000, undefined, ["pi", "--session", old]);
+  fs.utimesSync(old, new Date(t + 210_000), new Date(t + 210_000));
+  assert.equal(now("己"), null);
+  assert.equal(now("庚"), "fff-old");
 });
 
 test("在同一个终端里退出再启动：上一次的关闭晚到，不动新的", async () => {
