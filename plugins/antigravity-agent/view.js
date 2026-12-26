@@ -172,8 +172,11 @@ function panels(title, rows) {
 /** 一个面板：能换模型、思考深度的带上它的选项，别的只能到终端操作、在这里只能关掉。`rows` 是面板的那几行。 */
 function dialog(top, rows, foot) {
   const heading = rows.find((text) => text !== "" && !/\(tab to cycle\)$/.test(text)) ?? "";
+  const below = heading.trim().startsWith("└ ");
   const shown = heading.trim().replace(/^└ /, "").split(/\s{2,}/)[0].slice(0, 80);
   const [panel, ...others] = panels(shown, rows);
+  // 人用命令、按键打开的：`/usage`（挂在输入框下面）、`/model`、`/effort`、`/config`、`/resume`、`/rewind`
+  const opened = below || !!panel || /^(Settings|Conversations|Set Effort|Rewind Conversation\b.*)$/.test(shown);
   // 窗口矮了，看得见的头一行不是标题
   const title = panel?.id === "model" ? "Switch Model" : top < 0 && !shown.startsWith("main › ") ? "Antigravity CLI" : shown;
   return {
@@ -187,6 +190,7 @@ function dialog(top, rows, foot) {
       mark: mark(["dialog", title]),
       kind: "dialog",
       title,
+      ...(opened ? { opened } : {}),
       complete: true,
       choices: [{ id: "cancel", kind: "cancel", label: "", key: "esc" }],
     },

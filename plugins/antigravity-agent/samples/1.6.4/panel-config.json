@@ -162,6 +162,7 @@
       "mark": "9ad3af52839c059e",
       "kind": "dialog",
       "title": "Settings",
+      "opened": true,
       "complete": true,
       "choices": [
         {
