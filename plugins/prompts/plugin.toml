@@ -1,7 +1,7 @@
 # 提示词：存起来，插进会话的输入框。功能点：命令（plugins/docs/command.md）、页面（plugins/docs/page.md）。
 protocol = 4
 name = "prompts"
-version = "1.0.2"
+version = "1.0.3"
 about = "保存常用的提示词，插入会话的输入框"
 about_en = "Save the prompts you reuse and insert them into a session's input box"
 run = ["node", "main.js"]

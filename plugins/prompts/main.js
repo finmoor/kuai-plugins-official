@@ -168,7 +168,12 @@ async function insert({ target, by }) {
     : {};
   const text = fill(one.text, Object.fromEntries(asked.map(({ name }, at) => [name, filled[`v${at}`] ?? ""])));
   one.used += 1;
-  store();
+  try {
+    store();
+  } catch (err) {
+    // 次数存不下的照样插入
+    log(err.message);
+  }
   await board.refresh();
   return { insert: { text } };
 }
