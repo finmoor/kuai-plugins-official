@@ -187,6 +187,51 @@ test("会话存在哪、这次运行连着哪个", () => {
   assert.deepEqual(sessions.locate(fresh), { file: next, id: "next", sure: true });
 });
 
+test("同一个目录里开着几个：各认各的对话", async () => {
+  const home = scratch();
+  const [cwd, env] = ["/work/demo", { PI_CODING_AGENT_DIR: home }];
+  const dir = sessions.sessionDir(cwd, [], env);
+  fs.mkdirSync(dir, { recursive: true });
+  const t = Date.UTC(2026, 0, 2);
+  const at = (session, run = 1) => ({ session, run, bind: 1, serve: 1 });
+  const open = (session, started, conversation, argv = ["pi"], run = 1) =>
+    requests["session.open"]({ at: at(session, run), group: "session", argv, ctx: { cwd, env }, started, conversation });
+  const now = (session, run = 1) => requests.locate({ at: at(session, run) }).conversation ?? null;
+  // 甲、乙从 Kuai 开，指定了会话号；丙、丁是在终端里敲的
+  open("甲", t, "aaa");
+  open("乙", t + 20_000, "bbb");
+  open("丙", t + 40_000);
+  open("丁", t + 60_000);
+  const say = (id, created, spoken) => {
+    const file = write(dir, id, cwd, created, []);
+    fs.utimesSync(file, new Date(spoken), new Date(spoken));
+  };
+  // 说话的先后和开的先后不一样
+  say("ddd", t + 61_000, t + 70_000);
+  assert.deepEqual(["甲", "乙", "丙", "丁"].map((one) => now(one)), ["aaa", "bbb", null, "ddd"]);
+  say("aaa", t + 1000, t + 71_000);
+  say("ccc", t + 41_000, t + 72_000);
+  say("bbb", t + 21_000, t + 73_000);
+  assert.deepEqual(["甲", "乙", "丙", "丁"].map((one) => now(one)), ["aaa", "bbb", "ccc", "ddd"]);
+  // 乙在里面新开了对话，说第一句话以前、以后都不归甲
+  const sample = JSON.parse(fs.readFileSync(path.join(__dirname, "samples/1.2.0/idle-new-session.json"), "utf8"));
+  const blank = { ...sample.screen, lines: sample.screen.lines.filter((line) => !/New session/i.test(line.text)) };
+  assert.equal(marker(blank), null);
+  for (const screen of [blank, sample.screen]) requests.view({ at: at("乙"), screen });
+  assert.equal(now("乙"), null);
+  say("eee", Date.now(), Date.now());
+  assert.deepEqual(["甲", "丁", "乙", "甲"].map((one) => now(one)), ["aaa", "ddd", "eee", "aaa"]);
+  // 丁休眠了，它的对话也不归别人；恢复后还是它的
+  await notifications["session.close"]({ at: at("丁") });
+  say("ddd", t + 61_000, t + 80_000);
+  assert.deepEqual(["甲", "乙", "丙"].map((one) => now(one)), ["aaa", "eee", "ccc"]);
+  open("丁", t + 90_000, "ddd", ["pi", "--session", "ddd"], 2);
+  assert.deepEqual([now("甲"), now("丁", 2)], ["aaa", "ddd"]);
+  // 从别处恢复它的，照指定的
+  open("戊", t + 100_000, "ccc");
+  assert.equal(now("戊"), "ccc");
+});
+
 test("在同一个终端里退出再启动：上一次的关闭晚到，不动新的", async () => {
   const cwd = process.platform === "win32" ? "C:\\work\\demo" : "/work/demo";
   const env = { PI_CODING_AGENT_DIR: scratch() };
