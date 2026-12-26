@@ -40,6 +40,18 @@ function fenced(lang, text) {
   return `${fence}${lang}\n${code}\n${fence}`;
 }
 
+/** 代码块没收尾的补上围栏，不连累后面几段。缩进照开头那行：写在列表里的，顶格的围栏收不了它。 */
+function closed(block) {
+  let open = "";
+  let indent = "";
+  for (const [, lead, run, rest] of block.matchAll(/^( {0,3})(`{3,}|~{3,})(.*)$/gm)) {
+    // 反引号的，后面不能再有反引号；收尾的那行只有围栏，不比开头的短
+    if (!open && !(run[0] === "`" && rest.includes("`"))) [open, indent] = [run, lead];
+    else if (open && run.startsWith(open) && !rest.trim()) open = "";
+  }
+  return open ? `${block}\n${indent}${open}` : block;
+}
+
 /** 网页里的字。 */
 function told(html) {
   const names = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
@@ -79,7 +91,7 @@ function blocks(book, english) {
     if (one.output_type === "error") return fenced("", printed((one.traceback ?? []).join("\n")) || `${one.ename}: ${one.evalue}`);
     const data = one.data ?? {};
     const kinds = Object.keys(data);
-    if (data["text/markdown"]) return written(data["text/markdown"]);
+    if (data["text/markdown"]) return closed(written(data["text/markdown"]));
     // 图旁边也带一句 text/plain（<Figure size 640x480 …>），没用
     if (kinds.some((kind) => /^image\/|plotly|vega|bokeh/.test(kind))) return left(picture);
     const text = printed(data["text/plain"]);
@@ -93,7 +105,7 @@ function blocks(book, english) {
   for (const cell of book.cells) {
     const source = joined(cell?.source);
     if (cell?.cell_type === "markdown") {
-      found.push(written(source));
+      found.push(closed(written(source)));
     } else if (cell?.cell_type === "code") {
       if (source.trim()) found.push(`\`In [${cell.execution_count ?? " "}]\`\n\n${fenced(lang, source)}`);
       for (const one of cell.outputs ?? []) found.push(output(one ?? {}));
@@ -110,13 +122,7 @@ function clipped(block, limit) {
   if (bytes.length <= limit) return block;
   let end = limit;
   while (end > 0 && (bytes[end] & 0xc0) === 0x80) end -= 1;
-  const text = bytes.subarray(0, end).toString("utf8");
-  let open = "";
-  for (const [, run] of text.matchAll(/^ {0,3}(`{3,}|~{3,})/gm)) {
-    if (!open) open = run;
-    else if (run.startsWith(open)) open = "";
-  }
-  return open ? `${text}\n${open}` : text;
+  return closed(bytes.subarray(0, end).toString("utf8"));
 }
 
 /** 一段最多给多少字节才都放得下：短的给全，剩下的长的平分。 */

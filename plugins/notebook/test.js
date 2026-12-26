@@ -101,6 +101,22 @@ test("放不下：长的几段截短，后面的照给；代码块补上围栏�
   assert.equal((await page(cells, { limit: 301_000 })).cut, undefined);
 });
 
+// Jupyter 里一格一格分开画，忘了收尾的看不出来：转出来接在一起，不收住后面全乱
+test("代码块没收尾的补上，不连累后面的格子", async () => {
+  const after = async (source) => (await page([{ cell_type: "markdown", source }, { cell_type: "markdown", source: "后面" }])).text;
+  for (const [text, end] of [
+    ["```python\nx = 1", "```"],
+    ["~~~~\n~~~\n```", "~~~~"],
+    ["- 一项\n  ```\n  x", "  ```"],
+    // 写着语言的不算收尾
+    ["```\nx\n```js", "```"],
+  ])
+    assert.equal(await after(text), `${text}\n${end}\n\n后面`);
+  for (const text of ["```\nx\n```", "```\nx\n`````  ", "```a`b```", "    ```\n    x", "没有代码块"]) assert.equal(await after(text), `${text}\n\n后面`);
+  // 输出里的说明同样
+  assert.equal(await one(shown({ "text/markdown": "```\nx" })), "```\nx\n```");
+});
+
 test("开头带 BOM 的读得进去；不是笔记本、旧格式、读不了的各说各的", async () => {
   const at = file(`\ufeff${JSON.stringify({ cells: [{ cell_type: "markdown", source: "好" }] })}`);
   const ask = { path: at, limit: 1000, purpose: "agent", by: { lang: "zh-CN" } };
