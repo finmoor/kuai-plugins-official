@@ -25,6 +25,8 @@ const { split } = require("./models.js");
 const OUTPUT_MAX = 64 * 1024;
 // 读文件、列目录、搜索的结果留开头这么多字
 const LISTING_MAX = 8 * 1024;
+/** 生成图片的工具 */
+const DRAW = "generate_image";
 const TODO = { done: "done", skipped: "done", in_progress: "active" };
 
 const tail = (text, max = OUTPUT_MAX) => (text.length > max ? `…\n${text.slice(text.length - max)}` : text);
@@ -155,6 +157,8 @@ function toolBody(name, args) {
       const questions = Array.isArray(args.questions) ? args.questions : [];
       return tool("other", name, questions.map((one) => arg(one ?? {}, "question")).join("\n"));
     }
+    case DRAW:
+      return tool("other", name, arg(args, "ImageName"), { input: arg(args, "Prompt") });
     default:
       return tool("other", name, arg(args, "toolSummary", ...PATHS, "Action"), { input: JSON.stringify(args, null, 2) });
   }
@@ -211,6 +215,19 @@ function steps(log, turn) {
     }),
   );
   return calls.length > 0 ? { total: calls.length, steps: calls.slice(-20) } : null;
+}
+
+/** 子代理生成的图（模型派专门的一个去画，图记在它自己的记录里）：编号前面写着是哪个子代理的。 */
+function drawn(id, log) {
+  let file;
+  try {
+    file = fileURLToPath(log);
+  } catch {
+    return [];
+  }
+  const entries = peek(file, 512 * 1024);
+  const asked = new Set(entries.flatMap((entry) => (entry.tool_calls ?? []).flatMap((call, index) => (call.name === DRAW ? [entry.step_index + 1 + index] : []))));
+  return entries.flatMap((entry) => (entry.type === "GENERIC" && asked.has(entry.step_index) ? pictures(entry) : [])).map((one) => ({ ...one, id: `${id}/${one.id}` }));
 }
 
 /** 出错的原话 → 归哪一类、这一轮怎么停的。 */
@@ -358,7 +375,8 @@ function reader(items) {
         const item = items.get(agent.item);
         const more = [...agents.values()].some((one) => one.item === agent.item);
         const sub = steps(agent.log, turn);
-        items.put({ ...item, output: tail([item.output, found[3]].filter(Boolean).join("\n\n")), ...(sub ? { sub } : {}), ...(more ? {} : { status: "done", end: at }) });
+        const images = [...(item.images ?? []), ...drawn(found[2], agent.log)];
+        items.put({ ...item, output: tail([item.output, found[3]].filter(Boolean).join("\n\n")), ...(sub ? { sub } : {}), ...(images.length > 0 ? { images } : {}), ...(more ? {} : { status: "done", end: at }) });
         return;
       }
       const said = (found?.[3] ?? text.replace(/<\/?SYSTEM_MESSAGE>/g, "")).replaceAll("\r\n", "\n").trim();

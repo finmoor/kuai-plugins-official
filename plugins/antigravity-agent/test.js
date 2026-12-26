@@ -405,6 +405,29 @@ test("取一张图", async () => {
   for (const id of ["0#1", "0#2", "../x"]) await assert.rejects(requests["records.image"]({ at: where, id }), { code: codes.MISSING });
 });
 
+test("子代理生成的图摆在派出去的那一条上，从子代理的记录里取", async () => {
+  const image = path.join(scratch(), "dot.jpg");
+  fs.writeFileSync(image, "jpg");
+  const media = [{ mime_type: "image/jpeg", uri: pathToFileURL(image).href }];
+  const sub = [
+    reply(0, 3, { tool_calls: [{ name: "generate_image", args: { ImageName: "dot", Prompt: "一个圆点" } }] }),
+    { ...result(1, 3, 4, "Generated image is saved at dot.jpg."), media },
+    reply(2, 4, { tool_calls: [{ name: "view_file", args: { AbsolutePath: "/w/a.png" } }] }),
+    { ...result(3, 4, 5, "The following is the end"), media },
+  ];
+  const { argv, file } = home({ a: [user(0, "画一个", 1)], "sub-1": sub });
+  const born = `Created the following subagent:\n${JSON.stringify({ conversationId: "sub-1", logAbsoluteUri: pathToFileURL(file("sub-1")).href }, null, 2)}\n`;
+  const calls = { tool_calls: [{ name: "invoke_subagent", args: { Role: "Image Generator" } }] };
+  fs.writeFileSync(file("a"), text([user(0, "画一个", 1), reply(1, 2, calls), result(2, 2, 3, born), system(3, 5, "sub-1", "dot.jpg")]));
+  const where = open(argv, "a");
+  const { items } = await requests["records.read"]({ at: where, mode: "open" });
+  // 它看过的图不摆，生成的才摆
+  assert.deepEqual(items[1].images, [{ id: "sub-1/1#0", mime: "image/jpeg" }]);
+  assert.equal(items[1].sub.steps[0].target, "dot");
+  assert.equal((await requests["records.image"]({ at: where, id: "sub-1/1#0" })).data, Buffer.from("jpg").toString("base64"));
+  for (const id of ["sub-1/1#1", "../a/1#0", "sub-2/1#0"]) await assert.rejects(requests["records.image"]({ at: where, id }), { code: codes.MISSING });
+});
+
 test("在同一个终端里退出再启动：上一次的关闭晚到，不动新的", async () => {
   const { argv } = home({ one: [user(0, "第一次", 1)], two: [user(0, "第二次", 2)] });
   const where = (run) => ({ session: "again", run, bind: 1, serve: 1 });
