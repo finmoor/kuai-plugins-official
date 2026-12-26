@@ -164,6 +164,7 @@
       "mark": "52cbdf9f296488a0",
       "kind": "dialog",
       "title": "Conversations",
+      "opened": true,
       "complete": true,
       "choices": [
         {

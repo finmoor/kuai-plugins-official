@@ -160,6 +160,7 @@
       "mark": "715287c3066529a0",
       "kind": "dialog",
       "title": "Set Effort",
+      "opened": true,
       "complete": true,
       "choices": [
         {

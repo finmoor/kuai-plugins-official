@@ -162,6 +162,7 @@
       "mark": "ce5de57e54b0fad4",
       "kind": "dialog",
       "title": "Rewind Conversation (chat only)",
+      "opened": true,
       "complete": true,
       "choices": [
         {

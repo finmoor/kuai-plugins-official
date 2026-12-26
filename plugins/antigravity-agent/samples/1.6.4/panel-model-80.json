@@ -137,6 +137,7 @@
       "mark": "5ccdfffaa5ffba7d",
       "kind": "dialog",
       "title": "Switch Model",
+      "opened": true,
       "complete": true,
       "choices": [
         {
