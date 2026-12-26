@@ -47,8 +47,13 @@ const proper = (id) => typeof id === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(id
 
 /** 一个会话的记录文件；还没有的是空的。 */
 function transcript(config, id) {
+  return logged(path.join(dataDir(config), "brain"), id);
+}
+
+/** 同 [transcript]，`brain` 是放着各个会话的那个目录。 */
+function logged(brain, id) {
   if (!proper(id)) return "";
-  const dir = path.join(dataDir(config), "brain", id, ".system_generated", "logs");
+  const dir = path.join(brain, id, ".system_generated", "logs");
   return ["transcript_full.jsonl", "transcript.jsonl"].map((name) => path.join(dir, name)).find((file) => fs.existsSync(file)) ?? "";
 }
 
@@ -142,4 +147,4 @@ function distinct(configs) {
   });
 }
 
-module.exports = { configDir, dataDir, details, distinct, everything, flag, local, named, proper, samePath, title, transcript };
+module.exports = { configDir, dataDir, details, distinct, everything, flag, local, logged, named, proper, samePath, title, transcript };

@@ -192,9 +192,11 @@ function entitle(now, answer) {
   return { ...answer, info: { ...now.info, ...(now.title ? { title: now.title } : {}) } };
 }
 
-/** 对话里的一张图：编号是第几步的第几张，图在哪写在记录里。 */
-async function image(file, id) {
-  const [, step, index] = /^(\d+)#(\d+)$/.exec(id) ?? [];
+/** 对话里的一张图：编号是第几步的第几张，子代理生成的前面写着是哪个子代理；图在哪写在记录里。 */
+async function image(main, id) {
+  const [, agent, step, index] = /^(?:([\w-]+)\/)?(\d+)#(\d+)$/.exec(id) ?? [];
+  // `brain/<会话号>/.system_generated/logs/<记录>`
+  const file = agent && main ? sessions.logged(path.resolve(main, "../../../.."), agent) : main;
   let found;
   // 回退过的对话里一步可能有几份，后写的算数
   if (file && step) for await (const entry of entries(file, (line) => line.includes('"media"'))) if (entry.step_index === Number(step)) found = entry.media?.[Number(index)];
