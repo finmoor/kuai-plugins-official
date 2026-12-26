@@ -31,14 +31,7 @@ const owners = new Map();
 /** 会话 `session` 的那次运行 `now` 连着哪个对话。同一个目录里可能开着几个，别的终端的不认。 */
 function locate(session, now) {
   now.others = new Set([...owners].filter(([, by]) => by !== session).map(([id]) => id));
-  now.rivals = [];
-  for (const [other, one] of runs) {
-    if (other === session) continue;
-    // 在程序里另开了对话、还没说话的，启动时指定的那个不算了
-    const id = one.id || (one.fresh || one.switched ? "" : sessions.wantedOf(one));
-    if (id) now.others.add(id);
-    else now.rivals.push(one.fresh || one.started);
-  }
+  now.rivals = [...runs].filter(([other, one]) => other !== session && !one.id).map(([, one]) => one);
   const found = sessions.locate(now);
   now.id = found?.id ?? "";
   if (found) owners.set(found.id, session);
