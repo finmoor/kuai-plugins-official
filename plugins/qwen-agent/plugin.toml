@@ -1,0 +1,49 @@
+# Qwen Code（https://github.com/QwenLM/qwen-code）的定义，和能选的模型：只在终端里用。功能点：AI 程序
+# （plugins/docs/program.md）。
+protocol = 4
+name = "qwen-agent"
+version = "1.0.0"
+about = "在终端中使用 Qwen Code"
+about_en = "Use Qwen Code in terminals"
+run = ["node", "main.js"]
+needs = "Kuai 3.1.0 以上、Node.js 20 以上"
+needs_en = "Kuai 3.1.0 or later, Node.js 20 or later"
+
+[uses]
+files = ["~/.qwen/settings.json"]
+
+# 0.29.10 上核对过
+[program]
+id = "qwen"
+name = "Qwen Code"
+bins = ["qwen"]
+icon = "icon.svg"
+color = "#6950ef"
+# 干活时转圈那一行写着 `(esc to cancel, 3s)`
+busy = ["esc to cancel"]
+reply = "✦"
+setup = { npm = "@qwen-code/qwen-code", update = "qwen update" }
+
+[program.resume]
+flag = "--resume"
+drop = ["-c", "--continue", "--fork-session"]
+drop_valued = ["--session-id"]
+drop_optional = ["-r", "--resume"]
+last = "--continue"
+
+# 没有指定思考深度的参数。第一条消息跟在 -i 后面：运行它、之后留在会话里
+[program.args]
+model = "--model"
+prompt = "-i"
+read_only = "--approval-mode plan"
+accept_edits = "--approval-mode auto-edit"
+auto = "--approval-mode auto"
+skip_all = "--approval-mode yolo"
+drop = ["-y", "--yolo"]
+
+[agent]
+for = "qwen"
+
+[[agent.group]]
+id = "session"
+features = [{ id = "caps" }]
