@@ -15,6 +15,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 | [antigravity-agent](plugins/antigravity-agent) | Use Antigravity CLI in chats |
 | [archive](plugins/archive) | Browse archives as folders |
 | [codebuddy-agent](plugins/codebuddy-agent) | Use CodeBuddy Code in chats |
+| [copilot-agent](plugins/copilot-agent) | Use GitHub Copilot CLI in terminals |
 | [disk-watch](plugins/disk-watch) | Notifies you when a disk is almost full |
 | [docker-reach](plugins/docker-reach) | Manage Docker containers as hosts |
 | [docker-runner](plugins/docker-runner) | Run AI programs and commands in a Docker container |
@@ -29,6 +30,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 | [http-trigger](plugins/http-trigger) | Runs tasks when an HTTP request arrives |
 | [issue-links](plugins/issue-links) | Recognizes ticket keys, #12 and commit hashes in terminals, chats and commit messages |
 | [keepassxc](plugins/keepassxc) | Gets passwords from a KeePassXC database |
+| [kimi-agent](plugins/kimi-agent) | Use Kimi Code CLI in terminals |
 | [mention-git](plugins/mention-git) | Refer to commits, branches and tags with @ in the message box |
 | [notebook](plugins/notebook) | Previews Jupyter notebooks |
 | [ntfy](plugins/ntfy) | Sends notifications through ntfy |
@@ -38,6 +40,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 | [permalink](plugins/permalink) | Copies web links to files, repositories, commits and branches |
 | [pi-agent](plugins/pi-agent) | Use pi in chats |
 | [prompts](plugins/prompts) | Save the prompts you reuse and insert them into a session's input box |
+| [qwen-agent](plugins/qwen-agent) | Use Qwen Code in terminals |
 | [session-stats](plugins/session-stats) | Totals unpushed changes per directory in the session details |
 | [sqlite](plugins/sqlite) | Previews SQLite databases: the structure and the first 200 rows of each table |
 | [tailscale-hosts](plugins/tailscale-hosts) | Lists the hosts in your Tailscale network |

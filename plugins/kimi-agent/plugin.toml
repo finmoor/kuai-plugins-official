@@ -1,0 +1,19 @@
+# Kimi Code CLI（https://code.kimi.com）的定义：只在终端里用。功能点：AI 程序（plugins/docs/program.md）。
+protocol = 4
+name = "kimi-agent"
+version = "1.0.0"
+about = "在终端中使用 Kimi Code CLI"
+about_en = "Use Kimi Code CLI in terminals"
+needs = "Kuai 3.1.0 以上"
+needs_en = "Kuai 3.1.0 or later"
+
+[program]
+id = "kimi"
+name = "Kimi Code CLI"
+bins = ["kimi"]
+icon = "icon.svg"
+resume = { last = "--continue" }
+
+[program.setup]
+install = "curl -fsSL https://code.kimi.com/kimi-code/install.sh | bash"
+install_windows = 'powershell -NoProfile -Command "irm https://code.kimi.com/kimi-code/install.ps1 | iex"'

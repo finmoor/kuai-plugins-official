@@ -1,0 +1,20 @@
+# GitHub Copilot CLI（https://github.com/features/copilot/cli）的定义：只在终端里用。功能点：AI 程序
+# （plugins/docs/program.md）。
+protocol = 4
+name = "copilot-agent"
+version = "1.0.0"
+about = "在终端中使用 GitHub Copilot CLI"
+about_en = "Use GitHub Copilot CLI in terminals"
+needs = "Kuai 3.1.0 以上"
+needs_en = "Kuai 3.1.0 or later"
+
+[program]
+id = "copilot"
+name = "GitHub Copilot CLI"
+bins = ["copilot"]
+icon = "icon.svg"
+resume = { last = "--continue" }
+
+[program.setup]
+install = "curl -fsSL https://gh.io/copilot-install | bash"
+install_windows = "winget install GitHub.Copilot"
