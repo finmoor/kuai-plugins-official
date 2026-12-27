@@ -1,0 +1,196 @@
+{
+  "about": "停着，后台有两个子代理在跑：状态行下面列着它们",
+  "screen": {
+    "rev": 38,
+    "cols": 120,
+    "rows": 32,
+    "alt": false,
+    "title": "",
+    "cursor": {
+      "row": 24,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 28
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": "> 派一个出去",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": "● general-purpose · 查改动1 (background)",
+        "style": "38;2;129;201;149",
+        "at": 30
+      },
+      {
+        "text": "  └ 看看改了什么",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 30
+      },
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 29
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 28
+      },
+      {
+        "text": "> 再派一个",
+        "style": "38;2;245;245;245;48;2;48;48;48",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 27
+      },
+      {
+        "text": "● general-purpose · 查改动2 (background)",
+        "style": "38;2;129;201;149",
+        "at": 30
+      },
+      {
+        "text": "  └ 看看改了什么",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 30
+      },
+      {
+        "text": "● 好",
+        "style": "38;2;245;245;245",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 29
+      },
+      {
+        "text": "✔ Worked for 1s",
+        "style": "38;2;129;201;149",
+        "at": 30
+      },
+      {
+        "text": "",
+        "at": 28
+      },
+      {
+        "text": "✹ Waiting for 2 teammates…",
+        "style": "38;2;40;184;148",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 28
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 28
+      },
+      {
+        "text": "> 好                                                                                                             ↵ send",
+        "faint": 117,
+        "style": "38;2;184;191;197",
+        "at": 29
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "style": "38;2;40;184;148",
+        "at": 28
+      },
+      {
+        "text": "hy4-preview high                                                              ⏵⏵ bypass permissions on (meta+m to cycle)",
+        "style": "38;2;255;193;7",
+        "at": 28
+      },
+      {
+        "text": "  ● main",
+        "style": "38;2;129;201;149",
+        "at": 28
+      },
+      {
+        "text": "  2 general-purpose agents running · 6s · ↓30",
+        "style": "38;2;184;191;197",
+        "at": 38
+      },
+      {
+        "text": "  ● general-purpose @general-purpose-1 查改动1                                                              6s       ↑10",
+        "style": "38;2;138;180;248",
+        "at": 38
+      },
+      {
+        "text": "  ● general-purpose @general-purpose-2 查改动2                                                              2s       ↑10",
+        "style": "38;2;138;180;248",
+        "at": 38
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        22
+      ],
+      [
+        27,
+        31
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "model": "hy4-preview",
+      "effort": "high",
+      "mode": "full"
+    }
+  }
+}

@@ -164,6 +164,7 @@
     "progress": {
       "why": "work"
     },
+    "push": "esc",
     "ask": {
       "state": "none",
       "complete": false

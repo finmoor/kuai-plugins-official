@@ -1,0 +1,185 @@
+{
+  "about": "命令在跑，排着两句",
+  "screen": {
+    "rev": 26,
+    "cols": 120,
+    "rows": 32,
+    "alt": true,
+    "title": "π - cwd",
+    "cursor": {
+      "row": 28,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": true,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 16
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 7
+      },
+      {
+        "text": " 开始",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 7
+      },
+      {
+        "text": " 好",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": " 做慢的",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": " $ node -e \"setTimeout(()=>console.log('done-slow'),25000)\"",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": " Elapsed 3.0s",
+        "faint": 13,
+        "at": 25
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "",
+        "at": 16
+      },
+      {
+        "text": " Steering: 插的第一句",
+        "faint": 16,
+        "at": 20
+      },
+      {
+        "text": " Steering: 插的第二句",
+        "faint": 16,
+        "at": 20
+      },
+      {
+        "text": " ↳ Alt+Q to edit all queued messages",
+        "faint": 36,
+        "at": 16
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "── ⠴ Working ───────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 26
+      },
+      {
+        "text": "",
+        "at": 20
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 2
+      },
+      {
+        "text": "~\\work\\demo",
+        "faint": 34,
+        "at": 2
+      },
+      {
+        "text": "↑20 ↓10 0.0%/200k (auto)                                                                                     m1 • medium",
+        "faint": 120,
+        "at": 7
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        27
+      ],
+      [
+        30,
+        31
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "push": "esc",
+    "ask": {
+      "state": "none",
+      "complete": false
+    },
+    "status": {
+      "effort": "medium"
+    }
+  }
+}

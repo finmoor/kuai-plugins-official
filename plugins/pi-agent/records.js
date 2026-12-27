@@ -6,7 +6,7 @@
 //   一条接在前面那条下面。现在这一支 = 从最后一行往上走到头。
 // - `message` 的 `role`：`user`、`assistant`（`content` 里是 `thinking`、`text`、`toolCall`）、`toolResult`
 //   （用 `toolCallId` 对上调用）、`bashExecution`（人用 `!` 运行的命令）、`system`（不显示）。`assistant` 的
-//   `stopReason` 是 `toolUse` 时这一轮还没完。
+//   `stopReason` 是 `toolUse` 时这一轮还没完；是 `error`、`errorMessage` 写着被中止的，是在命令运行时按了停止。
 // - 出了错要自己再试、上下文满了要压缩了再来的：跟着写一条 `context_edit`（`targetId` 是那条回答，`replacement`
 //   是 null）。等着再试时按了 Esc、没有东西可压缩的，后面不再写什么。
 // - `model_change`、`thinking_level_change` 是现在的模型、思考深度，`session_info` 是用 /name 起的名字。
@@ -24,6 +24,8 @@ const FROM_USER = (line) => line.includes('"role":"user"');
 const NAMED = (line) => line.includes('"type":"session_info"');
 /** `/skill:名字` 展开成的整篇说明，后面跟着人写的 */
 const SKILL = /^<skill name="([^"]+)" location="[^"]*">\n[^]*?\n<\/skill>(?:\n\n([^]+))?$/;
+/** 按了停止，记成一条出错，写的是这样一句 */
+const ABORTED = /^(?:This operation|Request) was aborted\.?$/;
 /** `bash` 的输出末尾 */
 const EXITED = /\n*Command exited with code (-?\d+)$/;
 
@@ -229,7 +231,8 @@ function reader(items) {
     [ended, ending] = [ending, null];
     parts(entry, at);
     const { stopReason, errorMessage } = entry.message;
-    if (stopReason !== "error") return close(end, stopReason === "aborted" ? "interrupted" : "done");
+    const aborted = stopReason === "aborted" || ABORTED.test(errorMessage ?? "");
+    if (aborted || stopReason !== "error") return close(end, aborted ? "interrupted" : "done");
     const body = errorBody(String(errorMessage ?? ""), end);
     put(`${entry.id}.error`, end, { ...body, ...(retries > 0 ? { retries } : {}) });
     close(end, ["limit", "auth"].includes(body.fail) ? body.fail : "error");

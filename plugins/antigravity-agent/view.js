@@ -662,8 +662,12 @@ function view(screen, read = () => null) {
     const waits = blocked(rows, top, screen.cols, foot);
     // 输入框下面写着它等了几秒
     if (waits) return { ...waits, noise: [...waits.noise, ...below] };
+    // 排着的话列在输入框上面（`▸ …`），转圈的在它们上面
+    let queue = top;
+    for (let row = top - 1; row >= 0 && rows[row]; row--) if (/^▸ (?!📎)/u.test(rows[row])) queue = row;
+    const push = /\(([a-z0-9+]+?)tosendimmediately\)$/.exec(rows.slice(queue, top).join("").replace(/\s+/g, ""))?.[1];
     let spinning = null;
-    for (let row = top - 1; row >= Math.max(0, top - 6) && !spinning; row--) spinning = SPINNER.exec(rows[row]);
+    for (let row = queue - 1; row >= Math.max(0, queue - 6) && !spinning; row--) spinning = SPINNER.exec(rows[row]);
     // 框里有字时左边是空的，只看得到转圈
     const own = Boolean(spinning) || (foot?.left === "esc to cancel" && !menu);
     const busy = own || helping;
@@ -678,6 +682,7 @@ function view(screen, read = () => null) {
       // 干活时也收：排着，这一步做完交给模型
       can_send: true,
       draft: draftOf(lines, rows, top, bottom),
+      ...(push ? { push } : {}),
       ...(busy ? { progress: { ...(secs === undefined ? {} : { secs }), why: compact ? "compact" : "work" } } : {}),
       ask: { state: "none" },
       status: foot?.status ?? {},

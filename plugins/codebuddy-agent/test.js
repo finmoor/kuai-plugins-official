@@ -7,10 +7,10 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 
-const { Books } = require("./jsonl.js");
+const { Books, unwatch } = require("./jsonl.js");
 const { codes } = require("./kuai.js");
 const { notifications, plan, requests } = require("./main.js");
-const { image, reader, single, title, planFile } = require("./records.js");
+const { image, reader, single, subsOf, title, planFile } = require("./records.js");
 const sessions = require("./sessions.js");
 const { view } = require("./view.js");
 
@@ -311,6 +311,115 @@ test("记录：子代理做的几步从它自己的记录里取", async () => {
   const { sub, output, target } = made.items[1];
   assert.deepEqual([target, output, sub.total], ["看目录", "看完了", 2]);
   assert.deepEqual(sub.steps.map((step) => [step.kind, step.status, step.command ?? step.target]), [["tool", "done", "*.txt"], ["command", "running", "npm test"]]);
+});
+
+/** 模型答的一句：`finish` 是停在哪（`stop`、`tool_calls`）。 */
+const reply = (id, text, seconds, finish = "stop") => {
+  const entry = assistant(id, text, seconds);
+  return { ...entry, providerData: { ...entry.providerData, rawUsage: { model_calls: [{ finish_reason: finish }] } } };
+};
+const letter = (from, text) => `<teammate-message teammate_id="${from}" summary="一句 > 总结">\n${text}\n</teammate-message>`;
+const settled = (words, more = "") => letter("system", `[Framework Auto-Notification]\nTeammate "helper-1" ${words}.\nTask: 查改动\nDuration: 9s${more}`);
+
+test("记录：派到后台的子代理，回的话写成那一步的结果，做完了不再列", async () => {
+  const dir = scratch();
+  const file = path.join(dir, "s1.jsonl");
+  const spawned = {
+    ...result("c1", "j1", "Agent", "completed", "Spawned successfully.\nname: helper-1", 3),
+    providerData: {
+      arguments: JSON.stringify({ description: "查改动" }),
+      toolResult: { renderer: { type: "team-member-spawned", value: "{}" }, subAgent: { sessionId: "agent-1", descriptor: { mode: "background", agentNickname: "helper-1", description: "查改动" } } },
+    },
+  };
+  const own = path.join(dir, "s1", "subagents", "agent-1.jsonl");
+  write(own, [
+    { ...user("v1", "", 3), content: [{ type: "input_text", text: "<system-reminder data-role=\"team-context\">\n规矩\n</system-reminder>" }, { type: "input_text", text: letter("team-lead", "看看改了什么") }] },
+    call("d1", "k1", "Bash", { command: "git diff" }, 4),
+    result("e1", "k1", "Bash", "completed", "", 5, "两处"),
+    call("d2", "k2", "SendMessage", { type: "message", recipient: "team-lead", summary: "查完了", content: "改了两处" }, 6),
+    result("e2", "k2", "SendMessage", "completed", '{"success":true}', 6),
+    reply("f1", "好了", 7),
+  ]);
+  const metrics = (id, seconds, more = {}) => ({ id, timestamp: at(seconds), type: "turn-metrics", durationMs: 1000, ...more });
+  const head = [user("a1", "派一个", 1), call("b1", "j1", "Agent", { description: "查改动", subagent_type: "general", run_in_background: true }, 2), spawned, reply("g1", "派了", 4), metrics("m1", 4)];
+  const books = new Books(reader);
+  const read = async (entries) => {
+    write(file, entries);
+    const got = await books.read(file, { mode: "open", at: { session: "没有" } });
+    return { ...got, subs: subsOf(file, books.books.get(file).items) };
+  };
+  try {
+    const first = await read(head);
+    assert.deepEqual(first.subs.map(({ last, ...one }) => [one, last > 0]), [[{ id: "agent-1", title: "查改动", at: at(3), steps: 1 }, true]]);
+    const step = (got) => got.items.find((item) => item.id === "b1");
+    assert.deepEqual([step(first).output, step(first).status, step(first).sub.id, step(first).sub.steps.map((one) => one.command)], ["", "done", "agent-1", ["git diff"]]);
+
+    // 停着的时候来的：不当成人说的，叫起来接着答的自成一轮、答完就停
+    const told = [...head, user("h1", letter("helper-1", "改了两处"), 8), reply("g2", "它说改了两处", 9)];
+    const second = await read(told);
+    assert.equal(step(second).output, "改了两处");
+    assert.deepEqual(second.items.slice(-2).map((item) => [item.kind, item.turn, item.text ?? item.stop]), [["assistant", 2, "它说改了两处"], ["turn", 2, "done"]]);
+    assert.deepEqual([second.open_turn, second.subs.length], [false, 1]);
+    // 商量关掉的那种给程序看的不算
+    const third = await read([...told, user("h2", `${settled("completed successfully")}\n\n${letter("helper-1", '{"type":"idle_notification"}')}`, 10)]);
+    assert.deepEqual([third.items.length, step(third).status, third.subs], [second.items.length, "done", []]);
+    const failed = await read([...told, user("h2", settled("failed", "\nError: 额度用完了"), 10)]);
+    assert.deepEqual([step(failed).status, step(failed).output, failed.subs], ["failed", "改了两处\n\n额度用完了", []]);
+    // 又给它派了活
+    const again = await read([...told, user("h2", settled("completed successfully"), 10), call("i1", "j9", "SendMessage", { recipient: "helper-1", content: "再看看" }, 11), result("i2", "j9", "SendMessage", "completed", "{}", 12)]);
+    assert.equal(again.subs.length, 1);
+    // 不知道是谁的
+    const stray = await read([user("a1", "你好", 1), reply("g1", "好", 2), metrics("m1", 2), user("h1", letter("别人", "在吗"), 3), user("h2", settled("was stopped"), 4)]);
+    assert.deepEqual(stray.items.filter((item) => item.kind === "notice").map((item) => item.text), ["别人：在吗", 'Teammate "helper-1" was stopped.']);
+    assert.deepEqual(stray.items.filter((item) => item.kind === "user").length, 1);
+
+    // 它自己的对话：派它的话当成人说的，回派它的话当成回答
+    const inner = await books.read(own, { mode: "open" }, false);
+    assert.deepEqual(inner.items.map((item) => [item.kind, item.text ?? item.output ?? item.stop]), [["user", "看看改了什么"], ["command", "两处"], ["assistant", "改了两处"], ["assistant", "好了"], ["turn", "done"]]);
+    assert.equal(inner.open_turn, false);
+  } finally {
+    notifications["session.close"]({ at: { session: "没有" } });
+    unwatch("没有");
+  }
+});
+
+test("记录：后台命令的结果写回起它的那一步，不当成人说的", async () => {
+  const file = path.join(scratch(), "s1.jsonl");
+  const told = (callId, status, summary) => ({
+    ...user("n1", `<task-notification>\n<task-id>x1</task-id>\n<tool-use-id>${callId}</tool-use-id>\n<status>${status}</status>\n<summary>${summary}</summary>\n</task-notification>\n\nUse the TaskOutput tool`, 9),
+    providerData: { isMeta: true },
+  });
+  const running = { ...result("c1", "j1", "Bash", "completed", "Status: Running in background", 3), providerData: { toolResult: { backgroundTask: { status: "running", taskId: "x1" } } } };
+  const head = [user("a1", "跑一下", 1), call("b1", "j1", "Bash", { command: "npm test", run_in_background: true }, 2), running];
+  // 命令先跑完，这一轮还没完
+  const over = { id: "m9", timestamp: at(8), type: "turn-metrics", durationMs: 6000, source: "background-task", taskStatus: "failed" };
+  const read = async (...more) => new Books(reader).read(write(file, [...head, over, ...more]), { mode: "open" }, false);
+  const failed = await read(told("j1", "failed", "Background command &quot;npm test&quot; failed with exit code 3"));
+  assert.deepEqual(failed.items.map((item) => [item.kind, item.status, item.exit]), [["user", "done", undefined], ["command", "failed", 3]]);
+  assert.equal(failed.open_turn, true);
+  const [, done] = (await read(told("j1", "completed", "Background command &quot;npm test&quot; completed (exit code 0)"))).items;
+  assert.deepEqual([done.status, done.exit], ["done", 0]);
+  assert.equal((await read(told("j1", "killed", "Background command was stopped"))).items[1].status, "stopped");
+  // 起它的那一步找不到了
+  const stray = await read(told("别的", "completed", "Background command &quot;a &lt; b&quot; completed (exit code 0)"));
+  assert.deepEqual(stray.items.slice(2).map((item) => [item.kind, item.text]), [["notice", 'Background command "a < b" completed (exit code 0)']]);
+  assert.equal(title(file), "跑一下");
+});
+
+test("有话排着：在跑命令的转到后台，别的按两下 Esc；排得多了照样认得在干活", () => {
+  const sample = () => JSON.parse(fs.readFileSync(path.join(__dirname, "samples/2.191.3/busy-queued.json"), "utf8")).screen;
+  const seen = (from, to) => {
+    const screen = sample();
+    for (const line of screen.lines) line.text = line.text.replace(from, to);
+    const { busy, push, progress } = view(screen);
+    return [busy, push, progress?.secs];
+  };
+  assert.deepEqual(seen("", ""), ["yes", "ctrl+b", 5]);
+  // 刚开始跑，还没写能转到后台
+  assert.deepEqual(seen("(ctrl+b to background execution)", ""), ["yes", "ctrl+b", 5]);
+  assert.deepEqual(seen(/\(ctrl\+b to background execution\)| · running Bash/, ""), ["yes", "esc esc", 5]);
+  // 没有排着的
+  assert.deepEqual(seen("Messages to be submitted", "x"), ["yes", undefined, 5]);
 });
 
 test("记录：人拒绝了一次调用，这一轮就停下", async () => {
