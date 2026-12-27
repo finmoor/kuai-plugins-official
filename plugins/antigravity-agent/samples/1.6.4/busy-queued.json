@@ -153,6 +153,7 @@
     "draft": {
       "state": "empty"
     },
+    "push": "alt+m",
     "progress": {
       "why": "work"
     },

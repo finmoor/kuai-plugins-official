@@ -9,7 +9,7 @@ const path = require("node:path");
 
 const { Books, search, unwatch } = require("./jsonl.js");
 const { codes, fail, run, serve } = require("./kuai.js");
-const { image, planFile, reader, title } = require("./records.js");
+const { image, planFile, reader, subFile, subsOf, title } = require("./records.js");
 const sessions = require("./sessions.js");
 const { view } = require("./view.js");
 
@@ -56,6 +56,13 @@ function fileOf(reference) {
   const { cwd = "", config_dir: config } = reference?.origin ?? {};
   const dir = reference?.records?.dir || sessions.sessionDir(cwd, { CODEBUDDY_CONFIG_DIR: config });
   return sessions.byId(dir, reference?.conversation ?? "")?.file ?? "";
+}
+
+/** 对话 `file` 派出去的子代理 `id` 的记录。不是它派的（没有这份）报错。 */
+function subOf(file, id) {
+  const own = file && subFile(file, id);
+  if (!own || !fs.existsSync(own)) throw fail("没有这个子任务", { code: codes.BAD_PARAMS, en: "No such subtask" });
+  return own;
 }
 
 /** 启动、恢复的参数表。出的是参数表，不是一行命令：怎么加引号是 kuaid 的事。 */
@@ -162,16 +169,27 @@ const requests = {
     };
   },
 
-  "records.read"(ask) {
+  async "records.read"(ask) {
     // 运行中的：locate 认出的那个文件，指定了会话号、还没说第一句话的还没有；没在跑的：照引用找
     const now = ask.at ? running(ask.at) : null;
     if (now) now.file ||= sessions.locate(now)?.file ?? "";
-    return books.read(now ? now.file : fileOf(ask.ref), ask);
+    const file = now ? now.file : fileOf(ask.ref);
+    // 派出去的一个子代理自己的对话：不盯它的文件
+    if (ask.sub) return books.read(subOf(file, ask.sub), { ...ask, at: undefined }, !now);
+    const answer = await books.read(file, ask);
+    const items = now && books.books.get(file)?.items;
+    if (!items) return answer;
+    // 后台的子代理做了几步在它们自己的记录里，主对话的记录没变也会变
+    const subs = subsOf(file, items);
+    const same = subs.length === 0 && !now.subs;
+    now.subs = subs.length > 0;
+    return same && !answer.info ? answer : { ...answer, info: { ...items.info, subs } };
   },
 
   // 对话里的一张图
   "records.image"(ask) {
-    const file = ask.at ? running(ask.at).file : fileOf(ask.ref);
+    const own = ask.at ? running(ask.at).file : fileOf(ask.ref);
+    const file = ask.sub ? subOf(own, ask.sub) : own;
     const found = file ? image(file, ask.id) : null;
     if (!found) throw fail("未找到图片", { code: codes.MISSING, en: "Image not found" });
     if (found.big) throw fail("图片过大", { code: codes.TOO_BIG, en: "The image is too large" });

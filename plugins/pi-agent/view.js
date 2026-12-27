@@ -22,6 +22,8 @@ const FRESH = /^ ✓ New session started$/;
 const RESUMED = /^ Resumed session$/;
 // 面板里的按键提示
 const KEYS = /cancel|close|esc|ctrl\+|enter to/i;
+// 排着的话列在输入框上面，最后是这一行
+const QUEUED = /^ ↳ .+ to edit all queued messages$/;
 // 重试时写的，后面跟着倒数：`Retrying (1/3) in 2s... (escape to cancel)`
 const RETRY = /^Retrying \(\d+\/\d+\)/;
 
@@ -201,6 +203,10 @@ function view(screen) {
   else if (text === "") draft = { state: "empty" };
   else if (folded) draft = { state: "folded", ...(folded[1] ? { lines: Number(folded[1]) } : { chars: Number(folded[2]) }) };
   else draft = { state: "text", text, lines: typed.length };
+  // 有话排着：按 Esc 停下，它们回到输入框里，kuaid 接着按回车。框里有别的字时会混在一起，不做
+  let above = top - 1;
+  while (above >= 0 && rows[above].trim() === "") above--;
+  const queued = working && draft.state === "empty" && above >= 0 && QUEUED.test(rows[above]);
   const doing = working?.[2] ?? "";
   const retry = RETRY.exec(doing);
   return {
@@ -215,6 +221,7 @@ function view(screen) {
     can_send: true,
     draft,
     ...(working ? { progress: { why: /compact/i.test(doing) ? "compact" : "work", ...(retry ? { what: `${retry[0]}…` } : {}) } } : {}),
+    ...(queued ? { push: "esc" } : {}),
     ask: { state: "none", complete: false },
     status,
     ...(rows.slice(0, top).some((text) => FRESH.test(text) || RESUMED.test(text)) ? { rebind: true } : {}),

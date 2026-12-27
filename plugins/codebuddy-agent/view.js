@@ -65,6 +65,23 @@ function above(top) {
   return top > 0 ? [[0, top - 1]] : [];
 }
 
+// 排着的话列在转圈的那一行和输入框之间：这一行，再是 ` ↳ 句子`（最多三句，后面 ` +5 more`）
+const QUEUED = /^ Messages to be submitted\b/;
+// 正在运行的命令能转到后台：排着的话跟着就交
+const MOVABLE = /\bctrl\+b to background\b|^[✶✷✸✹✺] .*\brunning (?:Bash|PowerShell)\b/;
+
+/**
+ * 有话排着时，从哪一行起、按什么键马上交出去；没有的是 null。在跑命令的按 Ctrl+B 转到后台，别的按两下 Esc 停下
+ * （第一下只问「再按一次停止」）。`top` 是输入框上面那条横线。
+ */
+function queue(rows, top) {
+  let head = top - 1;
+  while (head >= Math.max(0, top - BOX_ROWS) && !QUEUED.test(rows[head])) head--;
+  if (head < 0 || !QUEUED.test(rows[head])) return null;
+  const movable = rows.slice(Math.max(0, head - 8), head).some((text) => MOVABLE.test(text));
+  return { head, push: movable ? "ctrl+b" : "esc esc" };
+}
+
 /** 状态行：`deepseek-v4.1-flash high · ← for agents · ? for shortcuts        ⏵⏵ accept edits on (…)`。 */
 function status(text) {
   const [name, level] = text.trim().split(" · ")[0].split(/\s{2,}/)[0].split(" ");
@@ -439,6 +456,13 @@ function menuTop(rows, end) {
   return rows.slice(row, end).some((text) => /^ ❯ [/@]/.test(text)) ? row : end;
 }
 
+/** 后台有子代理在跑：状态行下面列着它们，头一行是 `  ● main`。给那一行；没列着的是 `end`。 */
+function teamTop(rows, end) {
+  let row = end - 1;
+  while (row > 0 && /^\s/.test(rows[row]) && !/^ {1,2}\S main\b/.test(rows[row])) row--;
+  return /^ {1,2}\S main\b/.test(rows[row]) ? row : end;
+}
+
 function view(screen) {
   const rows = screen.lines.map((line) => line.text.trimEnd());
   const unknown = { screen: "unknown", busy: "unknown", can_send: false };
@@ -451,7 +475,8 @@ function view(screen) {
 
   // 输入框：下面那条横线以下只有状态行（和一行临时的提示），上面那条横线的下一行以 `>`、`!` 开头
   let bottom = -1;
-  const foot = menuTop(rows, end);
+  const listed = menuTop(rows, end);
+  const foot = teamTop(rows, listed);
   for (let row = foot - 1; row >= Math.max(0, foot - 4); row--) {
     if (RULE.test(rows[row])) {
       bottom = row;
@@ -484,9 +509,11 @@ function view(screen) {
     else if (folded) draft = { state: "folded", lines: Number(folded[1]) };
     else if (typed.length >= screen.rows - AROUND) draft = { state: "partial", text };
     else draft = { state: "text", text, lines: typed.length };
-    // 转圈的那一行在输入框上面几行里
+    // 转圈的那一行在输入框（排着的话）上面几行里
+    const queued = queue(rows, top);
+    const over = queued?.head ?? top;
     let working = null;
-    for (let row = top - 1; row >= Math.max(0, top - 8) && !working; row--) working = SPINNER.exec(rows[row]);
+    for (let row = over - 1; row >= Math.max(0, over - 8) && !working; row--) working = SPINNER.exec(rows[row]);
     // 标题前面：干活时是转圈的盲文点阵
     const spinning = /^[\u2800-\u28FF]/.test(screen.title ?? "");
     const busy = Boolean(working) || spinning;
@@ -501,7 +528,7 @@ function view(screen) {
     // 运行命令时状态行上不写权限模式
     const { mode, ...shown } = status(rows[bottom + 1] ?? "");
     return {
-      noise: above(top),
+      noise: [...above(top), ...(foot < listed ? [[foot, rows.length - 1]] : [])],
       screen: "input",
       busy: busy ? "yes" : "no",
       // 干活时也收：排着，这一步做完交给模型
@@ -516,6 +543,7 @@ function view(screen) {
             },
           }
         : {}),
+      ...(busy && queued ? { push: queued.push } : {}),
       ask: { state: "none", complete: false },
       status: shell || !mode ? shown : { ...shown, mode },
       ...(cleared ? { rebind: true } : {}),

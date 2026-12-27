@@ -382,6 +382,11 @@ const redo = (id, parentId, targetId, seconds) => ({ type: "context_edit", id, p
 const running = (file, last) => books.read(file, last ? { mode: "tail", gen: last.gen, tail: last.tail } : { mode: "open" }, false);
 const fresh = (entries) => write(scratch(), "s1", "/work/demo", Date.UTC(2026, 0, 1), entries);
 
+test("记录：在命令运行时按了停止，记成出错的也是停止", async () => {
+  const stopped = await running(fresh([user("u1", null, "跑一下", 1), failed("a1", "u1", "This operation was aborted", 2)]));
+  assert.deepEqual([stopped.items.map((item) => [item.kind, item.stop]), stopped.open_turn], [[["user", undefined], ["turn", "interrupted"]], false]);
+});
+
 test("记录：出错后自己重试，只写最后一次，带着试过几次", async () => {
   const error = "Anthropic API error (529): Overloaded";
   const file = fresh([user("u1", null, "跑一下", 1), failed("a1", "u1", error, 2), redo("e1", "a1", "a1", 2), failed("a2", "e1", error, 5), redo("e2", "a2", "a2", 5)]);
@@ -541,6 +546,17 @@ test("输入框放不下、窗口很窄、贴了长文字", () => {
   assert.equal(view(shot({ cols: 12, top: "───⠙", status: "m1 • low" })).busy, "yes");
   // 比输入框最高的还高：不是输入框
   assert.equal(view(shot({ box: Array(20).fill("话") })).screen, "unknown");
+});
+
+test("有话排着：按 Esc 退回输入框；框里有字的不做", () => {
+  const above = [" Steering: 看看登录", " ↳ Alt+Q to edit all queued messages", ""];
+  const push = (more, lines = above) => {
+    const screen = shot({ top: "── ⠋ Working ─", ...more });
+    const row = screen.lines.findIndex(({ text }) => /Working/.test(text) || /^─+$/.test(text));
+    screen.lines.splice(row - lines.length, lines.length, ...lines.map((text) => ({ text })));
+    return view(screen).push;
+  };
+  assert.deepEqual([push({}), push({ box: ["敲了一半"] }), push({}, ["", "", ""]), push({ top: "" })], ["esc", undefined, undefined, undefined]);
 });
 
 test("等着重试、压缩时的进度；上下文一共多大", () => {
