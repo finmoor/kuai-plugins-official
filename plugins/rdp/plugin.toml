@@ -1,0 +1,65 @@
+# Windows 远程桌面（RDP）。功能点：连接方式的网页视图（plugins/docs/connect.md）。画面用 IronRDP，见 page/iron/README.md。
+protocol = 4
+name = "rdp"
+version = "1.0.0"
+about = "在「远程」页连接 Windows 远程桌面：画面、键盘、鼠标、声音、剪贴板"
+about_en = "Connects to Windows Remote Desktop from the Remote page: screen, keyboard, mouse, sound, and clipboard"
+run = ["node", "main.js"]
+needs = "Node.js 18 以上"
+needs_en = "Node.js 18 or later"
+
+[uses]
+net = ["*"]
+
+[[connect]]
+id = "rdp"
+name = "RDP"
+icon = "icon.svg"
+views = ["web"]
+names = {web = "画面"}
+names_en = {web = "Screen"}
+address = "{user}@{host}:{port}"
+tunnel = ["host", "port"]
+
+[[connect.field]]
+id = "host"
+label = "地址"
+label_en = "Address"
+example = "10.0.0.5"
+required = true
+endpoint = true
+
+[[connect.field]]
+id = "port"
+label = "端口"
+label_en = "Port"
+kind = "number"
+default = 3389
+min = 1
+max = 65535
+endpoint = true
+
+[[connect.field]]
+id = "user"
+label = "用户名"
+label_en = "Username"
+example = "Administrator"
+hint = "域账号填写 域\\用户名。"
+hint_en = "For a domain account, enter DOMAIN\\username."
+
+[[connect.field]]
+id = "password"
+label = "密码"
+label_en = "Password"
+kind = "secret"
+
+[[connect.field]]
+id = "size"
+label = "画面大小"
+label_en = "Screen size"
+kind = "choice"
+options = ["resize", "scale", "actual"]
+option_names = ["远程桌面跟随窗口大小", "1920×1080，缩放至窗口大小", "1920×1080，原始大小"]
+option_names_en = ["Resize the remote desktop to the window", "1920×1080, scaled to fit the window", "1920×1080, actual size"]
+default = "resize"
+advanced = true

@@ -41,6 +41,7 @@
 | [pi-agent](plugins/pi-agent) | 在对话中使用 pi |
 | [prompts](plugins/prompts) | 保存常用的提示词，插入会话的输入框 |
 | [qwen-agent](plugins/qwen-agent) | 在终端中使用 Qwen Code |
+| [rdp](plugins/rdp) | 在「远程」页连接 Windows 远程桌面：画面、键盘、鼠标、声音、剪贴板 |
 | [session-stats](plugins/session-stats) | 在会话详情中按目录统计尚未推送的改动 |
 | [sqlite](plugins/sqlite) | 预览 SQLite 数据库：结构和各表的前 200 行 |
 | [tailscale-hosts](plugins/tailscale-hosts) | 列出 Tailscale 网络中的主机 |

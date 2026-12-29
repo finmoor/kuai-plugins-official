@@ -1,2 +1,3 @@
-# noVNC 的原样文件，不算这个仓库写的
+# noVNC、IronRDP 的原样文件，不算这个仓库写的
 plugins/vnc/page/novnc/** linguist-vendored
+plugins/rdp/page/iron/*.js linguist-vendored -text
