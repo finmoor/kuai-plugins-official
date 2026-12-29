@@ -1,0 +1,13 @@
+[[shot]]
+file = "task.webp"
+text = "收到 HTTP 请求后运行的任务"
+size = [1280, 800]
+file_en = "task.en.webp"
+text_en = "A task that runs when an HTTP request arrives"
+
+[[shot]]
+file = "edit.webp"
+text = "设置触发任务的路径"
+size = [1280, 800]
+file_en = "edit.en.webp"
+text_en = "Set the path that triggers the task"

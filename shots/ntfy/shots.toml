@@ -1,0 +1,6 @@
+[[shot]]
+file = "channel.webp"
+text = "设置发送到 ntfy 的通知"
+size = [1280, 800]
+file_en = "channel.en.webp"
+text_en = "Set up notifications sent to ntfy"

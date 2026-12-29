@@ -1,0 +1,6 @@
+[[shot]]
+file = "preview.webp"
+text = "预览 Jupyter 笔记本"
+size = [1280, 800]
+file_en = "preview.en.webp"
+text_en = "Preview a Jupyter notebook"

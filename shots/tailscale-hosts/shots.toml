@@ -1,0 +1,6 @@
+[[shot]]
+file = "hosts.webp"
+text = "「远程」页自动列出 Tailscale 网络中的设备"
+size = [1280, 800]
+file_en = "hosts.en.webp"
+text_en = "Devices in your Tailscale network listed on the Remote page"

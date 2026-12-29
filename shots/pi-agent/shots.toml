@@ -1,0 +1,13 @@
+[[shot]]
+file = "chat.webp"
+text = "以对话显示 pi 的会话"
+size = [1280, 800]
+file_en = "chat.en.webp"
+text_en = "A pi session shown as a chat"
+
+[[shot]]
+file = "model.webp"
+text = "在输入框中切换模型和思考深度"
+size = [1280, 800]
+file_en = "model.en.webp"
+text_en = "Switch the model and reasoning effort from the message box"

@@ -1,0 +1,6 @@
+[[shot]]
+file = "menu.webp"
+text = "在主机菜单中直接连接 WSL 发行版"
+size = [1280, 800]
+file_en = "menu.en.webp"
+text_en = "Connect to a WSL distribution from the host menu"

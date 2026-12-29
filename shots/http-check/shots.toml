@@ -1,0 +1,6 @@
+[[shot]]
+file = "runs.webp"
+text = "定时检查网址，记录每次的状态码和用时"
+size = [1280, 800]
+file_en = "runs.en.webp"
+text_en = "Check a URL on a schedule, with the status code and time of each run"

@@ -1,0 +1,6 @@
+[[shot]]
+file = "chat.webp"
+text = "对话中的工单号、议题号和提交号可直接打开"
+size = [1280, 800]
+file_en = "chat.en.webp"
+text_en = "Ticket, issue and commit numbers in a chat open as links"

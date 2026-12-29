@@ -1,0 +1,13 @@
+[[shot]]
+file = "list.webp"
+text = "合并请求列表，带流水线结果"
+size = [1280, 800]
+file_en = "list.en.webp"
+text_en = "Merge requests with their pipeline results"
+
+[[shot]]
+file = "pipeline.webp"
+text = "合并请求的详情和流水线"
+size = [1280, 728]
+file_en = "pipeline.en.webp"
+text_en = "Details and pipeline of a merge request"

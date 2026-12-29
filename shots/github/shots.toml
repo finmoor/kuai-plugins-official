@@ -1,0 +1,13 @@
+[[shot]]
+file = "list.webp"
+text = "拉取请求列表，带检查结果"
+size = [1280, 800]
+file_en = "list.en.webp"
+text_en = "Pull requests with their check results"
+
+[[shot]]
+file = "checks.webp"
+text = "拉取请求的详情和各项检查"
+size = [1280, 800]
+file_en = "checks.en.webp"
+text_en = "Details and checks of a pull request"

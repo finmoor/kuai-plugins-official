@@ -1,0 +1,6 @@
+[[shot]]
+file = "steps.webp"
+text = "定时任务运行后自动提交并创建合并请求"
+size = [1280, 800]
+file_en = "steps.en.webp"
+text_en = "Commit and open a pull request after a scheduled task runs"

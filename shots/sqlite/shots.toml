@@ -1,0 +1,6 @@
+[[shot]]
+file = "table.webp"
+text = "以表格查看 SQLite 数据库"
+size = [1280, 800]
+file_en = "table.en.webp"
+text_en = "View a SQLite database as tables"

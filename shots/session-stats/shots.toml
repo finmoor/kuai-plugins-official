@@ -1,0 +1,6 @@
+[[shot]]
+file = "panel.webp"
+text = "在详情面板中按目录统计改动"
+size = [1280, 800]
+file_en = "panel.en.webp"
+text_en = "Changes by folder in the details panel"

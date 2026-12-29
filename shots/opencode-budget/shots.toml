@@ -1,0 +1,6 @@
+[[shot]]
+file = "quota.webp"
+text = "在订阅额度中显示 OpenCode 本月的花费和预算"
+size = [1280, 800]
+file_en = "quota.en.webp"
+text_en = "OpenCode spending and budget for the month, shown with subscription quotas"

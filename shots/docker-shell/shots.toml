@@ -1,0 +1,13 @@
+[[shot]]
+file = "containers.webp"
+text = "「远程」页自动列出运行中的容器"
+size = [1280, 800]
+file_en = "containers.en.webp"
+text_en = "Running containers listed on the Remote page"
+
+[[shot]]
+file = "terminal.webp"
+text = "在容器中打开的终端"
+size = [1280, 800]
+file_en = "terminal.en.webp"
+text_en = "A terminal opened in a container"

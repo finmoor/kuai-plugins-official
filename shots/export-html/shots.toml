@@ -1,0 +1,13 @@
+[[shot]]
+file = "dialog.webp"
+text = "将对话导出为网页"
+size = [1280, 800]
+file_en = "dialog.en.webp"
+text_en = "Export a chat as a web page"
+
+[[shot]]
+file = "page.webp"
+text = "导出的网页"
+size = [1280, 817]
+file_en = "page.en.webp"
+text_en = "The exported page"

@@ -1,0 +1,6 @@
+[[shot]]
+file = "day.webp"
+text = "按天、按周统计各仓库的工时"
+size = [1280, 800]
+file_en = "day.en.webp"
+text_en = "Time spent on each repository, by day and by week"

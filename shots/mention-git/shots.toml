@@ -1,0 +1,6 @@
+[[shot]]
+file = "list.webp"
+text = "输入 @ 引用提交、分支和标签"
+size = [1280, 800]
+file_en = "list.en.webp"
+text_en = "Type @ to mention commits, branches and tags"

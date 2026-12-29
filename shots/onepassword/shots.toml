@@ -1,0 +1,6 @@
+[[shot]]
+file = "pick.webp"
+text = "从 1Password 选择 SSH 主机的密码"
+size = [1280, 800]
+file_en = "pick.en.webp"
+text_en = "Pick the password of an SSH host from 1Password"

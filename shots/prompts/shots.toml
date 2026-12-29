@@ -1,0 +1,6 @@
+[[shot]]
+file = "list.webp"
+text = "保存常用的提示词"
+size = [1280, 800]
+file_en = "list.en.webp"
+text_en = "Save the prompts you use often"

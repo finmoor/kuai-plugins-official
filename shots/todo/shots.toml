@@ -1,0 +1,6 @@
+[[shot]]
+file = "list.webp"
+text = "按仓库记录待办"
+size = [1280, 800]
+file_en = "list.en.webp"
+text_en = "Keep to-dos for each repository"

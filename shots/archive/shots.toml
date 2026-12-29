@@ -1,0 +1,6 @@
+[[shot]]
+file = "tree.webp"
+text = "在文件树中展开压缩包，直接查看其中的文件"
+size = [1280, 800]
+file_en = "tree.en.webp"
+text_en = "Expand an archive in the file tree and view the files in it"

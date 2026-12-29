@@ -1,0 +1,6 @@
+[[shot]]
+file = "state.webp"
+text = "从脚本或设备读取会话状态"
+size = [1280, 800]
+file_en = "state.en.webp"
+text_en = "Read the state of sessions from a script or device"

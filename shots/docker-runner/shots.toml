@@ -1,0 +1,6 @@
+[[shot]]
+file = "new.webp"
+text = "新建会话时选择在容器中运行"
+size = [1280, 800]
+file_en = "new.en.webp"
+text_en = "Choose to run a new session in a container"

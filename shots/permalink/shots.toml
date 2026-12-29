@@ -1,0 +1,6 @@
+[[shot]]
+file = "menu.webp"
+text = "复制文件在代码托管平台上的链接"
+size = [1280, 800]
+file_en = "menu.en.webp"
+text_en = "Copy a link to the file on the hosting platform"

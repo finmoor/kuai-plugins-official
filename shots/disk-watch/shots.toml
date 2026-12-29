@@ -1,0 +1,6 @@
+[[shot]]
+file = "settings.webp"
+text = "设置提醒的用量和检查的位置"
+size = [1280, 800]
+file_en = "settings.en.webp"
+text_en = "Set the usage that triggers a notification and the locations to check"

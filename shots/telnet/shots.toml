@@ -1,0 +1,6 @@
+[[shot]]
+file = "terminal.webp"
+text = "通过 Telnet 连接交换机"
+size = [1280, 800]
+file_en = "terminal.en.webp"
+text_en = "Connect to a switch over Telnet"

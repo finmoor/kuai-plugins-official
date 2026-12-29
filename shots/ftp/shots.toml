@@ -1,0 +1,6 @@
+[[shot]]
+file = "files.webp"
+text = "左侧为主机，右侧为 FTP 服务器"
+size = [1280, 800]
+file_en = "files.en.webp"
+text_en = "The host on the left, the FTP server on the right"
