@@ -1,0 +1,6 @@
+[[shot]]
+file = "chat.webp"
+text = "以对话显示 Claude Code 的会话"
+size = [1280, 800]
+file_en = "chat.en.webp"
+text_en = "A Claude Code session shown as a chat"

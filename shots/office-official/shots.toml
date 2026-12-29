@@ -1,0 +1,20 @@
+[[shot]]
+file = "excel.webp"
+text = "预览 Excel 表格"
+size = [1280, 800]
+file_en = "excel.en.webp"
+text_en = "Preview an Excel workbook"
+
+[[shot]]
+file = "word.webp"
+text = "预览 Word 文档"
+size = [1280, 800]
+file_en = "word.en.webp"
+text_en = "Preview a Word document"
+
+[[shot]]
+file = "slides.webp"
+text = "查看 PowerPoint 中的文字"
+size = [1280, 800]
+file_en = "slides.en.webp"
+text_en = "Read the text of a PowerPoint file"

@@ -1,0 +1,6 @@
+[[shot]]
+file = "edit.webp"
+text = "文件改动后自动运行任务"
+size = [1280, 800]
+file_en = "edit.en.webp"
+text_en = "Run a task when files change"
