@@ -13,7 +13,7 @@ const { stand } = require("../../sdk/stand.js");
 const { webPage } = require("./kuai.js");
 const { Cookies } = require("./cookies.js");
 const { Proxy: Web } = require("./proxy.js");
-const { css, html, js, relative, up } = require("./rewrite.js");
+const { css, hollow, html, js, lost, relative, up } = require("./rewrite.js");
 
 const SITE = "https://a.example";
 
@@ -46,6 +46,127 @@ test("网页、样式、脚本", () => {
   assert.ok(based.includes('<base href="./app/x/"><img src="../../i.png">'), based);
   assert.equal(css(`@import "/b.css";a{b:url( '/i.png' ) url(i.png)}`, "../", SITE), `@import "../b.css";a{b:url( '../i.png' ) url(i.png)}`);
   assert.equal(js(`import"/a.js";import("/b.js");export * from '/c.js';x="/d"`, "./"), `import"./a.js";import("./b.js");export * from './c.js';x="/d"`);
+});
+
+/** 插进网页的那段跑起来：只有它用得到的几样，`<script>` 的 `src` 设成什么记在节点上。 */
+function patched(path, text = "") {
+  const start = `http://127.0.0.1:9/key/o${path}`;
+  const heard = {};
+  const kept = {};
+  const location = new URL(start);
+  const move = function (_state, _title, address) {
+    if (address != null) location.href = new URL(address, window.document.baseURI).href;
+  };
+  const document = {
+    base: null,
+    get baseURI() {
+      return this.base?.href ?? location.href;
+    },
+    createElement: () => ({ made: "", set href(to) { this.made = new URL(to, start).href; }, get href() { return this.made; } }),
+    currentScript: { before: (tag) => (document.base = tag) },
+  };
+  class Element {
+    all = {};
+    setAttribute(name, value) {
+      this.all[name] = String(value);
+    }
+  }
+  const kind = (name) => {
+    const Kind = class extends Element {};
+    Object.defineProperty(Kind.prototype, name, {
+      configurable: true,
+      get() {
+        return this.all[name];
+      },
+      set(value) {
+        this.all[name] = String(value);
+      },
+    });
+    return Kind;
+  };
+  class XMLHttpRequest {
+    open() {}
+  }
+  const window = {
+    ...{ URL, Map, Request, XMLHttpRequest, fetch: async () => {}, localStorage: {}, sessionStorage: { setItem: (name, value) => (kept[name] = value) }, document, location },
+    ...{ history: { state: null, pushState: move, replaceState: move }, MutationObserver: class { observe() {} }, setTimeout: (work) => work() },
+    ...{ addEventListener: (name, work) => (heard[name] = work), navigation: { addEventListener: (name, work) => (heard[name] = work) }, heard, kept },
+    ...{ HTMLScriptElement: kind("src"), HTMLLinkElement: kind("href"), HTMLImageElement: kind("src"), HTMLIFrameElement: kind("src") },
+  };
+  window.window = window;
+  vm.runInNewContext(/<script>([^]*?)<\/script>/.exec(html(text, path, SITE))[1], window);
+  return window;
+}
+
+test("脚本现插的脚本、样式：一设上地址就改好，不等插进网页", () => {
+  const { HTMLScriptElement, HTMLLinkElement, HTMLImageElement } = patched("/admin/x");
+  const moved = "http://127.0.0.1:9/key/o/static/a.js?v=1";
+  const script = new HTMLScriptElement();
+  script.src = "/static/a.js?v=1";
+  assert.equal(script.src, moved);
+  script.setAttribute("SRC", `${SITE}/static/a.js?v=1`);
+  assert.equal(script.all.SRC, moved);
+  script.setAttribute("data-id", "/static/a.js");
+  assert.equal(script.all["data-id"], "/static/a.js");
+  const link = new HTMLLinkElement();
+  link.href = "/a.css";
+  assert.equal(link.href, "http://127.0.0.1:9/key/o/a.css");
+  // 别的网站的、相对的、改过的不动
+  const image = new HTMLImageElement();
+  for (const same of ["https://b.example/i.png", "i.png", "data:,x", moved]) {
+    image.src = same;
+    assert.equal(image.src, same);
+  }
+});
+
+test("单页应用：看到的是自己的路径，取东西、整页跳转还走原来那一段", () => {
+  const shell = '<!doctype html><html><head><script src="/a.js"></script></head><body><div id="root">Loading...</div><noscript>Enable it</noscript></body></html>';
+  assert.ok(hollow(shell));
+  for (const not of ["<body><p>x</p></body>", '<script></script><body><a href="/x">x</a></body>', `<script></script><body>${"字".repeat(20)}${"x".repeat(41)}</body>`, "<script></script>"]) assert.ok(!hollow(not), not);
+
+  const window = patched("/signin?a=1", shell);
+  const { document, heard, history, location, HTMLScriptElement } = window;
+  const path = () => location.href.slice("http://127.0.0.1:9".length);
+  assert.equal(path(), "/signin?a=1");
+  assert.equal(document.baseURI, "http://127.0.0.1:9/key/o/signin?a=1");
+  const load = (address) => Object.assign(new HTMLScriptElement(), { src: address }).src;
+  assert.equal(load("/static/a.js"), "http://127.0.0.1:9/key/o/static/a.js");
+  // 换页：路径、完整的网址、相对的
+  history.pushState(null, "", "/admin/x");
+  assert.deepEqual([path(), document.baseURI], ["/admin/x", "http://127.0.0.1:9/key/o/admin/x"]);
+  history.pushState(null, "", `${SITE}/admin/y?b=2`);
+  assert.equal(path(), "/admin/y?b=2");
+  history.replaceState(null, "", "?c=3");
+  assert.equal(path(), "/admin/y?c=3");
+  history.replaceState(null, "");
+  assert.equal(path(), "/admin/y?c=3");
+  // 页内的只动 #，去别的页的放行
+  const go = (url, more = {}) => {
+    let stopped = false;
+    heard.navigate({ destination: { url }, cancelable: true, preventDefault: () => (stopped = true), ...more });
+    return stopped;
+  };
+  for (const other of ["http://127.0.0.1:9/key/o/other#part", "http://127.0.0.1:9/admin/y?c=3", "https://b.example/#part"]) assert.ok(!go(other), other);
+  assert.ok(go("http://127.0.0.1:9/key/o/admin/y?c=3#part"));
+  assert.equal(path(), "/admin/y?c=3#part");
+
+  // 刷新、后退去的是换过的地址：从记着的那一段回来；没记着、已经带着的不动
+  const back = (href, saved) => {
+    const went = [];
+    const { pathname, search, hash } = new URL(href);
+    const say = (zh) => zh;
+    vm.runInNewContext(/<script>([^]*?)<\/script>/.exec(lost(say))[1], { sessionStorage: { getItem: (name) => saved[name] ?? null }, location: { pathname, search, hash, replace: (to) => went.push(to) } });
+    return went;
+  };
+  assert.ok(Object.keys(window.kept).length === 1 && Object.values(window.kept)[0] === "/key/o/");
+  assert.deepEqual(back(location.href, window.kept), ["/key/o/admin/y?c=3#part"]);
+  assert.deepEqual(back(location.href, {}), []);
+  assert.deepEqual(back("http://127.0.0.1:9/key/o/admin/y", window.kept), []);
+
+  // 有内容的网页不动
+  const plain = patched("/d/x", '<script></script><body><a href="/x">x</a></body>');
+  assert.equal(plain.location.pathname, "/key/o/d/x");
+  assert.equal(plain.heard.navigate, undefined);
 });
 
 test("Cookie：照路径给，过期的不给，脚本看不到、改不了只给服务器看的", () => {
@@ -190,8 +311,11 @@ test("整个起来：没填网址的说一声，填了的给网页，关了端�
   const { web } = (await open()).result;
   const get = async (where) => fetch(`http://127.0.0.1:${web.port}${where}`);
   assert.ok((await (await get(web.path)).text()).endsWith("<p>Bearer x</p>"));
-  // 不带那一段的不答应
-  assert.ok(!(await get("/").catch(() => ({ ok: false }))).ok);
+  // 不带那一段的不答应，也不说出来
+  const out = await get("/signin");
+  const said = await out.text();
+  assert.equal(out.status, 403);
+  assert.ok(said.includes("无此页面") && !said.includes(web.path.slice(1, -1)));
   one.send({ method: "view.close", params: { key: "1" } });
   for (let n = 0; ; n++) {
     if (!(await get(web.path).catch(() => null))) break;

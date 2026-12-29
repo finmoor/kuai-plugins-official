@@ -51,13 +51,19 @@ function js(text, root) {
  * 插进网页最前面的一段。它的源码原样写进网页，网页是什么编码不一定，所以里面只能有 ASCII，说明都写在这里：
  *
  * - `fix`：脚本里现拼的地址（`fetch("/api")`、`new WebSocket(…)`、后来放上去的图片）用到的时候改过来。
+ * - `kinds`：脚本、样式、图片、框一放进网页（图片是一设上地址）就去取，等 `mend` 看到已经取错了，设地址的时候
+ *   就改。requirejs、webpack 都是这样现插 `<script>` 的。
  * - `document.cookie`：网页在沙盒里没有 Cookie，都由插件收着（`cookies.js`）。给它脚本能看的那几个，它写的
  *   交给插件。
  * - `localStorage`、`sessionStorage`：沙盒里一碰就报错，换成只在内存里的，刷新就没了。
  * - 沙盒里不让改地址（`pushState`）：不管它，页面照样能用。
+ * - `alone`：单页应用（[`hollow`]）照地址里的路径决定显示哪一页，多了前面那一段就认不得了。把地址换成它在上游的
+ *   路径（`show`），`<base>` 指着原来的地方，取东西不受影响；地址变了 `<base>` 跟着变。刷新、后退、整页跳转去的
+ *   是换过的地址，由 [`lost`] 送回来，前面那一段记在 `sessionStorage` 里。页内的 `#x` 会照 `<base>` 算成另一页，
+ *   改回来（`navigate`）。沙盒里换不了，照原来的样子。
  */
-function patch(root, origin, cookies) {
-  const run = (root, origin, cookies) => {
+function patch(root, origin, cookies, alone = false) {
+  const run = (root, origin, cookies, alone, saved) => {
     const base = new URL(root, location.href);
     const fix = (address) => {
       let url;
@@ -74,6 +80,43 @@ function patch(root, origin, cookies) {
       return moved.href;
     };
 
+    const inside = (url) => url.origin === base.origin && url.pathname.startsWith(base.pathname);
+    const strip = (url) => `/${url.pathname.slice(base.pathname.length)}${url.search}${url.hash}`;
+    let tag = null;
+    if (alone) {
+      const from = location.href.split("#")[0];
+      try {
+        history.replaceState(history.state, "", strip(new URL(location.href)));
+        tag = document.createElement("base");
+        tag.href = from;
+        document.currentScript.before(tag);
+      } catch {}
+    }
+    const rebase = () => {
+      if (tag) tag.href = base.pathname + location.pathname.slice(1) + location.search;
+    };
+    const show = (address) => {
+      const url = new URL(fix(address), document.baseURI);
+      return inside(url) ? strip(url) : address;
+    };
+    if (tag) {
+      window.addEventListener("popstate", rebase, true);
+      const keep = () => {
+        try {
+          sessionStorage.setItem(saved, base.pathname);
+        } catch {}
+      };
+      keep();
+      window.addEventListener("pagehide", keep);
+      window.navigation?.addEventListener("navigate", (event) => {
+        const to = new URL(event.destination.url);
+        if (!event.cancelable || event.destination.sameDocument || !to.hash || !inside(to)) return;
+        if (strip(to).split("#")[0] !== location.pathname + location.search) return;
+        event.preventDefault();
+        setTimeout(() => (location.hash = to.hash));
+      });
+    }
+
     const { fetch } = window;
     window.fetch = (what, more) => fetch(what instanceof Request ? new Request(fix(what.url), what) : fix(what), more);
     const { open } = XMLHttpRequest.prototype;
@@ -88,8 +131,26 @@ function patch(root, origin, cookies) {
       const move = history[name];
       history[name] = function (state, title, address) {
         try {
-          return move.call(this, state, title, address == null ? address : fix(address));
+          move.call(this, state, title, address == null ? address : (tag ? show : fix)(address));
+          rebase();
         } catch {}
+      };
+    }
+
+    const kinds = { HTMLScriptElement: "src", HTMLLinkElement: "href", HTMLImageElement: "src", HTMLIFrameElement: "src" };
+    for (const [kind, name] of Object.entries(kinds)) {
+      const proto = window[kind]?.prototype;
+      const own = proto && Object.getOwnPropertyDescriptor(proto, name);
+      if (!own?.set) continue;
+      Object.defineProperty(proto, name, {
+        ...own,
+        set(address) {
+          own.set.call(this, fix(address));
+        },
+      });
+      const { setAttribute } = proto;
+      proto.setAttribute = function (key, value) {
+        return setAttribute.call(this, key, String(key).toLowerCase() === name ? fix(value) : value);
       };
     }
 
@@ -142,7 +203,32 @@ function patch(root, origin, cookies) {
   };
   // 放在 <script> 里：不能提前收尾，不能有 ASCII 以外的字
   const say = (value) => JSON.stringify(value).replace(/[<\u007f-\uffff]/g, (c) => `\\u${c.charCodeAt(0).toString(16).padStart(4, "0")}`);
-  return `<script>(${run})(${say(root)},${say(origin)},${say(cookies)})</script>`;
+  return `<script>(${run})(${say(root)},${say(origin)},${say(cookies)},${alone},${say(SAVED)})</script>`;
+}
+
+/** 前面那一段在 `sessionStorage` 里的名字 */
+const SAVED = "kuai.web-page";
+
+/**
+ * 地址里没带随机那段的，回这一页：在单页应用里刷新、后退过来的，从 `sessionStorage` 取出那一段再去。只有同一个
+ * 标签页、同一个来源的网页读得到它，这一页自己不知道，谁来要都一样。已经带着旧的那一段的不再去，免得来回转。
+ */
+function lost(say) {
+  const run = (saved) => {
+    try {
+      const at = sessionStorage.getItem(saved);
+      if (at && !location.pathname.startsWith(at)) location.replace(at + location.pathname.slice(1) + location.search + location.hash);
+    } catch {}
+  };
+  return `<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="light dark"><script>(${run})(${JSON.stringify(SAVED)})</script><p style="font:14px system-ui,sans-serif;text-align:center;margin-top:40vh">${say("无此页面", "Not found")}</p>`;
+}
+
+/** 单页应用的空壳：有脚本，正文里没有内容（顶多一句「正在加载」），没有链接、表单。 */
+function hollow(text) {
+  const body = /<body\b[^>]*>([^]*)/i.exec(text)?.[1];
+  if (body === undefined || !/<script\b/i.test(text)) return false;
+  const left = body.replace(/<!--[^]*?-->|<(script|style|noscript|template|svg)\b[^]*?<\/\1\s*>/gi, "");
+  return !/<(a|form|iframe|input|table)\b/i.test(left) && left.replace(/<[^>]*>|\s+/g, "").length <= 40;
 }
 
 /** 一页。`path` 是它在上游的路径，`cookies` 是脚本能看的那几个：`[[名字, 值]]`。 */
@@ -167,7 +253,22 @@ function html(text, path, origin, cookies = []) {
     .replace(/\sintegrity\s*=\s*(["']).*?\1/gi, "");
   const head = /<head\b[^>]*>/i.exec(fixed) ?? /<html\b[^>]*>/i.exec(fixed) ?? /^\s*<!doctype[^>]*>/i.exec(fixed);
   const at = head ? head.index + head[0].length : 0;
-  return fixed.slice(0, at) + patch(here, origin, cookies) + fixed.slice(at);
+  return fixed.slice(0, at) + patch(here, origin, cookies, !base && hollow(text)) + fixed.slice(at);
 }
 
-module.exports = { css, html, js, parse, relative, up };
+/**
+ * 没带随机那段（`path`）的请求，开发包一律回 403，这里换成 [`lost`]。`server` 从进来的请求上取，只换一次；取不到
+ * 的照旧。
+ */
+const caught = new WeakSet();
+function catchLost(server, path, say) {
+  if (!server || caught.has(server)) return;
+  caught.add(server);
+  const inner = server.listeners("request");
+  server.removeAllListeners("request").on("request", (req, res) => {
+    if (req.url.startsWith(path)) return inner.forEach((one) => one.call(server, req, res));
+    res.writeHead(403, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }).end(lost(say));
+  });
+}
+
+module.exports = { catchLost, css, hollow, html, js, lost, parse, relative, up };

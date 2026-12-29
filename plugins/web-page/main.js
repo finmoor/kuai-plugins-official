@@ -4,7 +4,7 @@
 const { fail, keep, log, pages, serve, settings, webPage } = require("./kuai.js");
 const { Cookies } = require("./cookies.js");
 const { Proxy } = require("./proxy.js");
-const { parse } = require("./rewrite.js");
+const { catchLost, parse } = require("./rewrite.js");
 
 /** 登录过的 Cookie 放在密钥库里，和网址存在一起：换了网址就不带过去 */
 const SAVED = "cookies";
@@ -43,6 +43,7 @@ function address() {
 async function show({ by }) {
   const en = by?.lang === "en";
   const url = address();
+  const say = (zh, other) => (en ? other : zh);
   const proxy = new Proxy({
     address: url,
     // 网址里写了账号的：用它
@@ -50,9 +51,16 @@ async function show({ by }) {
     insecure: settings.insecure === true,
     cookies: await remembered(url.origin),
     changed: () => changed(url.origin),
-    say: (zh, other) => (en ? other : zh),
+    say,
   });
-  return webPage((req, res) => proxy.serve(req, res), { socket: (...args) => proxy.socket(...args) });
+  const page = await webPage(
+    (req, res) => {
+      catchLost(req.socket.server, page.web.path, say);
+      return proxy.serve(req, res);
+    },
+    { socket: (...args) => proxy.socket(...args) },
+  );
+  return page;
 }
 
 const board = pages({ page: { show } });
