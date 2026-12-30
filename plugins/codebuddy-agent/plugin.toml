@@ -5,7 +5,7 @@
 #   kuai plugin check <这个目录>    握手，拿 samples/ 里的画面核对认得对不对
 protocol = 4
 name = "codebuddy-agent"
-version = "1.1.0"
+version = "1.2.0"
 about = "在对话中使用 CodeBuddy Code"
 about_en = "Use CodeBuddy Code in chats"
 run = ["node", "main.js"]
@@ -40,6 +40,10 @@ accept_edits = "--permission-mode acceptEdits"
 auto = "--permission-mode auto"
 skip_all = "--dangerously-skip-permissions"
 drop = ["-y"]
+
+# Kuai 清单里的 MCP 服务，3.6.0 起
+[program.carry]
+mcp = { flag = "--mcp-config" }
 
 [program.config]
 env = "CODEBUDDY_CONFIG_DIR"

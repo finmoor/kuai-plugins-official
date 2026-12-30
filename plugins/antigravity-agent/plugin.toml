@@ -6,7 +6,7 @@
 #   kuai plugin check <这个目录>    握手，拿 samples/ 里的画面核对认得对不对
 protocol = 4
 name = "antigravity-agent"
-version = "1.0.6"
+version = "1.0.7"
 about = "在对话中使用 Antigravity CLI"
 about_en = "Use Antigravity CLI in chats"
 run = ["node", "main.js"]
@@ -19,6 +19,10 @@ files = ["~/.gemini/antigravity-cli"]
 
 [agent]
 for = "agy"
+
+# 只认这一个文件，没有参数
+[agent.carry]
+mcp = { file = "~/.gemini/config/mcp_config.json", at = "mcpServers", format = "serverUrl" }
 
 # 记录的写法、启动参数、画面都在 1.6.4 上核对过；更早的没试，1.6 以前的不认
 [[agent.group]]

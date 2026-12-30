@@ -2,7 +2,7 @@
 # （plugins/docs/program.md）。
 protocol = 4
 name = "qwen-agent"
-version = "1.0.0"
+version = "1.1.0"
 about = "在终端中使用 Qwen Code"
 about_en = "Use Qwen Code in terminals"
 run = ["node", "main.js"]
@@ -40,6 +40,10 @@ accept_edits = "--approval-mode auto-edit"
 auto = "--approval-mode auto"
 skip_all = "--approval-mode yolo"
 drop = ["-y", "--yolo"]
+
+# Kuai 清单里的 MCP 服务，3.6.0 起
+[program.carry]
+mcp = { flag = "--mcp-config" }
 
 [agent]
 for = "qwen"

@@ -6,6 +6,7 @@
 const crypto = require("node:crypto");
 const fs = require("node:fs");
 
+const { carry } = require("./carry.js");
 const { Books, search, unwatch } = require("./jsonl.js");
 const { codes, fail, run, serve } = require("./kuai.js");
 const { image, reader, said, title } = require("./records.js");
@@ -172,6 +173,8 @@ async function caps({ ctx }, { signal }) {
 
 // kuaid 问的：方法名 → 回答
 const requests = {
+  // 起 pi 以前：Kuai 清单里的 MCP 服务怎么带上
+  "carry.apply": carry,
   // 一个终端里起了 pi：记下这次运行（会话组、画面组各来一次）
   "session.open"(params) {
     const { session, run: number } = params.at;

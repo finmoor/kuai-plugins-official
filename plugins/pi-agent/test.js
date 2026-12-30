@@ -591,3 +591,18 @@ test("上下文一共多大从屏幕上补进对话的情况；停稳了的才�
   assert.deepEqual((await requests["records.read"]({ at: where, mode: "open" })).info.context, { used: 1200, max: 200_000 });
   for (const group of ["session", "screen"]) notifications["session.close"]({ at: where, group });
 });
+
+test("带上 Kuai 的 MCP 服务：写成一个扩展", () => {
+  const { insert, files } = requests["carry.apply"]({
+    dir: path.join("home", "launch", "t1"),
+    mcp: [
+      { name: "a", type: "stdio", command: "npx", args: ["-y", "`${x}`"] },
+      { name: "b", type: "http", url: "https://example.com/mcp" },
+    ],
+  });
+  assert.deepEqual(insert, ["-e", files[0].path]);
+  const { text } = files[0];
+  const read = JSON.parse(text.slice(text.indexOf("= {") + 2, text.indexOf(";\nexport")));
+  assert.deepEqual(read, { a: { command: "npx", args: ["-y", "`${x}`"], env: {} }, b: { url: "https://example.com/mcp", headers: {} } });
+  assert.match(text, /console\.error\(`Kuai: \$\{name\}: \$\{err\}`\)/);
+});

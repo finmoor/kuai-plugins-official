@@ -5,7 +5,7 @@
 #   kuai plugin check <这个目录>    握手，拿 samples/ 里的画面核对认得对不对
 protocol = 4
 name = "pi-agent"
-version = "1.0.5"
+version = "1.0.6"
 about = "在对话中使用 pi"
 about_en = "Use pi in chats"
 run = ["node", "main.js"]
@@ -34,12 +34,14 @@ config = { env = "PI_CODING_AGENT_DIR", dir = ".pi/agent", files = ["auth.json",
 [agent]
 for = "pi"
 
-# 记录的写法、启动参数在 1.2.0 上核对过
+# 记录的写法、启动参数在 1.2.0～1.12.0 上核对过
 [[agent.group]]
 id = "session"
 ranges = [{ since = "1.0.0" }]
 features = [
   { id = "launch" },
+  # 0.99 起才有 MCP
+  { id = "carry", ranges = [{ since = "0.99.0" }] },
   { id = "resume" },
   { id = "locate" },
   { id = "records" },
@@ -52,7 +54,7 @@ features = [
   { id = "caps" },
 ]
 
-# 画面在 1.2.0 上核对过（全屏模式，默认的）
+# 画面在 1.2.0～1.12.0 上核对过（全屏模式，默认的）
 [[agent.group]]
 id = "screen"
 ranges = [{ since = "1.0.0" }]
