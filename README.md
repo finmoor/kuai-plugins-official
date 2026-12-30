@@ -45,6 +45,7 @@
 | [session-stats](plugins/session-stats) | 在会话详情中按目录统计尚未推送的改动 |
 | [sqlite](plugins/sqlite) | 预览 SQLite 数据库：结构和各表的前 200 行 |
 | [tailscale-hosts](plugins/tailscale-hosts) | 列出 Tailscale 网络中的主机 |
+| [team-kit](plugins/team-kit) | 让各家 AI 程序检索团队文档 |
 | [telnet](plugins/telnet) | 在「远程」页连接 Telnet 设备和服务 |
 | [todo](plugins/todo) | 待办列表，按仓库分组 |
 | [vnc](plugins/vnc) | 在「远程」页连接 VNC 远程桌面：画面、键盘、鼠标、剪贴板 |

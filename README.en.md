@@ -45,6 +45,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 | [session-stats](plugins/session-stats) | Totals unpushed changes per directory in the session details |
 | [sqlite](plugins/sqlite) | Previews SQLite databases: the structure and the first 200 rows of each table |
 | [tailscale-hosts](plugins/tailscale-hosts) | Lists the hosts in your Tailscale network |
+| [team-kit](plugins/team-kit) | Lets every AI program search your team's docs |
 | [telnet](plugins/telnet) | Connects to Telnet devices and services from the Remote page |
 | [todo](plugins/todo) | A to-do list grouped by repository |
 | [vnc](plugins/vnc) | Connects to VNC remote desktops from the Remote page: screen, keyboard, mouse, and clipboard |

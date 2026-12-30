@@ -1,0 +1,29 @@
+# 自带一个 MCP 服务：检索一个目录里的文档，各家 AI 程序都能用。功能点：MCP 服务（plugins/docs/mcp.md）。
+protocol = 4
+name = "team-kit"
+version = "1.0.0"
+about = "让各家 AI 程序检索团队文档"
+about_en = "Lets every AI program search your team's docs"
+needs = "Kuai 3.6.0 以上、Node.js 18 以上"
+needs_en = "Kuai 3.6.0 or later, Node.js 18 or later"
+
+[uses]
+files = ["*"]
+
+[[mcp]]
+id = "team-docs"
+name = "团队文档"
+name_en = "Team docs"
+icon = "icon.svg"
+run = ["node", "docs-mcp.js"]
+env = { TEAM_DOCS = "{setting:dir}" }
+
+[[setting]]
+id = "dir"
+label = "文档目录"
+label_en = "Docs folder"
+example = "~/work/handbook"
+required = true
+local = true
+hint = "检索其中的 Markdown 和纯文本文件，包括子目录"
+hint_en = "Searches the Markdown and plain text files in it, including subfolders"
