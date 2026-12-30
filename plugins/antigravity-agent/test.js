@@ -32,6 +32,23 @@ test("录下来的每一屏都认成原来的结果", () => {
   }
 });
 
+test("旁问画在输入框上面：给问题和答案在哪几行，收着的先展开，没露全的要改高", () => {
+  const { screen } = sample("idle");
+  const lines = screen.lines.map((line) => ({ ...line }));
+  const top = lines.findLastIndex((line) => line.text.startsWith(">")) - 1;
+  const with_ = (...rows) => view({ ...screen, lines: [...lines.slice(0, top - 1), ...rows.map((text) => ({ text })), ...lines.slice(top)] });
+  const from = top - 1;
+  const head = [" ┃ /btw 刚才用的是", " ┃ 哪个函数？", " ┃"];
+  const done = with_(...head, " ┃   用的是 bucket()。", " ┃", " ┃   没有别的。", " ┃ Enter/Esc to dismiss");
+  assert.deepEqual([done.screen, done.can_send, done.leave, done.ask.state], ["terminal", false, "esc", "none"]);
+  assert.deepEqual(done.aside, { ask: "刚才用的是 哪个函数？", rows: [from + 3, from + 5], left: 5 });
+  assert.deepEqual(with_(...head, " ┃ Working... (Enter/Esc to cancel)").aside, { ask: "刚才用的是 哪个函数？", busy: true, left: 5 });
+  assert.equal(with_(...head, " ┃   一", " ┃ ... (truncated) — Tab to expand · Enter/Esc to dismiss").aside.expand, "tab");
+  assert.equal(with_(...head, " ┃   一", " ┃ ↑/↓ to scroll (1-17 of 28) — Tab to collapse · Enter/Esc to dismiss").aside.folded, true);
+  // 别的带竖线的不是
+  assert.equal(with_(" ┃ 引用一句").aside, undefined);
+});
+
 test("批准框比屏幕高：只差标题的照认，再矮的要临时改高，看不成的只能到终端答", () => {
   const { screen, view: whole } = sample("ask-command-long");
   const title = screen.lines.findIndex((line) => line.text === "Command");

@@ -609,6 +609,55 @@ function picking(rows, hint, foot) {
   };
 }
 
+/**
+ * 旁问（`/btw`）画在输入框上面，左边一道竖线；开着时回车是关掉它，发不了话。`rows`：输入框以上的几行，`seen`：照没有
+ * 它认的。
+ *
+ *    ┃ /btw 刚才用的是哪个函数？
+ *    ┃
+ *    ┃   用的是 bucket()。
+ *    ┃ Enter/Esc to dismiss
+ */
+function aside(rows, seen) {
+  const barred = (row) => /^\s*┃/.test(rows[row] ?? "");
+  const text = (row) => rows[row].replace(/^\s*┃+/, "").trim();
+  let end = rows.length - 1;
+  while (end >= 0 && rows[end] === "") end--;
+  if (!barred(end)) return seen;
+  let top = end;
+  while (barred(top - 1)) top--;
+  if (!text(top).startsWith("/btw")) return seen;
+  let head = top;
+  while (head < end && text(head) !== "") head++;
+  const keys = text(end);
+  const busy = keys.includes("Working...");
+  const inside = [];
+  for (let row = head; row < end; row++) if (text(row) !== "") inside.push(row);
+  if (head === end || !(busy || (keys.includes("to dismiss") && inside.length > 0))) return seen;
+  let ask = "";
+  for (let row = top; row < head; row++) ask += (ask && " ") + text(row);
+  const { push, progress, only_subtasks, ...rest } = seen;
+  return {
+    ...rest,
+    ...(push ? { push } : {}),
+    ...(progress ? { progress } : {}),
+    ...(only_subtasks ? { only_subtasks } : {}),
+    screen: "terminal",
+    can_send: false,
+    draft: { state: "unknown" },
+    hint: "终端里开着旁问",
+    leave: "esc",
+    aside: {
+      ask: ask.replace(/^\/btw/, "").trim(),
+      ...(busy ? { busy } : { rows: [inside[0], inside.at(-1)] }),
+      left: 5,
+      ...(keys.includes("to scroll") ? { folded: true } : {}),
+      ...(keys.includes("(truncated)") ? { expand: "tab" } : {}),
+    },
+    noise: [...above(top), ...seen.noise.filter(([from]) => from > end)],
+  };
+}
+
 /** `read` 按名字读一份等人过目的计划：`{file, body}`，读不到是 null。 */
 function view(screen, read = () => null) {
   // 状态行、提示里有制表符
@@ -673,7 +722,7 @@ function view(screen, read = () => null) {
     const busy = own || helping;
     const compact = /^Compacting conversation/.test(spinning?.[1] ?? "");
     const secs = compact ? secondsOf(/\(([^)]*)/.exec(spinning[1])?.[1] ?? "") : undefined;
-    return {
+    return aside(rows.slice(0, top), {
       noise: [...above(top), ...below],
       screen: "input",
       busy: busy ? "yes" : "no",
@@ -686,7 +735,7 @@ function view(screen, read = () => null) {
       ...(busy ? { progress: { ...(secs === undefined ? {} : { secs }), why: compact ? "compact" : "work" } } : {}),
       ask: { state: "none" },
       status: foot?.status ?? {},
-    };
+    });
   }
 
   if (KEYS.test(rows[last])) {
