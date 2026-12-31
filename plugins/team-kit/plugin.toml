@@ -1,4 +1,5 @@
-# 自带一个 MCP 服务：检索一个目录里的文档，各家 AI 程序都能用。功能点：MCP 服务（plugins/docs/mcp.md）。
+# 自带一个 MCP 服务，检索一个目录里的文档；自带一个技能，教 AI 程序什么时候查、怎么查。功能点：MCP 服务（plugins/docs/mcp.md）、
+# 技能（plugins/docs/skill.md）。
 protocol = 4
 name = "team-kit"
 version = "1.0.0"
@@ -17,6 +18,12 @@ name_en = "Team docs"
 icon = "icon.svg"
 run = ["node", "docs-mcp.js"]
 env = { TEAM_DOCS = "{setting:dir}" }
+
+[[skill]]
+id = "team-docs"
+name = "查团队文档"
+name_en = "Look up team docs"
+dir = "skills/team-docs"
 
 [[setting]]
 id = "dir"
