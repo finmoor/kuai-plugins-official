@@ -42,6 +42,7 @@ The official plugin source of [Kuai](https://github.com/finmoor/kuai). Its addre
 | [prompts](plugins/prompts) | Save the prompts you reuse and insert them into a session's input box |
 | [qwen-agent](plugins/qwen-agent) | Use Qwen Code in terminals |
 | [rdp](plugins/rdp) | Connects to Windows Remote Desktop from the Remote page: screen, keyboard, mouse, sound, and clipboard |
+| [remember](plugins/remember) | Saves a message from a chat to project memory |
 | [session-stats](plugins/session-stats) | Totals unpushed changes per directory in the session details |
 | [sqlite](plugins/sqlite) | Previews SQLite databases: the structure and the first 200 rows of each table |
 | [tailscale-hosts](plugins/tailscale-hosts) | Lists the hosts in your Tailscale network |

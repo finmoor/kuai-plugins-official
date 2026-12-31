@@ -1,0 +1,28 @@
+# 对话里一条消息的菜单里「记到项目记忆」，输入框里 /remember。功能点：项目记忆（plugins/docs/memory.md）、命令（plugins/docs/command.md）。
+protocol = 4
+name = "remember"
+version = "1.0.0"
+about = "把对话中的一条消息记到项目记忆"
+about_en = "Saves a message from a chat to project memory"
+run = ["node", "main.js"]
+needs = "Kuai 3.6.0 以上、Node.js 18 以上"
+needs_en = "Kuai 3.6.0 or later, Node.js 18 or later"
+
+[uses]
+
+[grant]
+memory = "write"
+
+[[command]]
+id = "message"
+name = "记到项目记忆"
+name_en = "Save to project memory"
+icon = "icon.svg"
+where = ["message"]
+
+[[command]]
+id = "remember"
+name = "记到项目记忆"
+name_en = "Save to project memory"
+icon = "icon.svg"
+where = ["input"]
