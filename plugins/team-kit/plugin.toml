@@ -1,10 +1,12 @@
-# 自带一个 MCP 服务，检索一个目录里的文档；自带一个技能，教 AI 程序什么时候查、怎么查。功能点：MCP 服务（plugins/docs/mcp.md）、
-# 技能（plugins/docs/skill.md）。
+# 自带一个 MCP 服务，检索一个目录里的文档；自带一个技能，教 AI 程序什么时候查、怎么查。团队用的其他技能和服务列成目录，
+# 团队规范加在每个 AI 会话的开头。功能点：MCP 服务（plugins/docs/mcp.md）、技能（plugins/docs/skill.md）、
+# 技能和 MCP 目录（plugins/docs/catalog.md）、背景资料（plugins/docs/context.md）。
 protocol = 4
 name = "team-kit"
-version = "1.0.0"
-about = "让各家 AI 程序检索团队文档"
-about_en = "Lets every AI program search your team's docs"
+version = "1.1.0"
+about = "让各家 AI 程序检索团队文档、了解团队规范"
+about_en = "Lets every AI program search your team's docs and know your team's rules"
+run = ["node", "main.js"]
 needs = "Kuai 3.6.0 以上、Node.js 18 以上"
 needs_en = "Kuai 3.6.0 or later, Node.js 18 or later"
 
@@ -24,6 +26,19 @@ id = "team-docs"
 name = "查团队文档"
 name_en = "Look up team docs"
 dir = "skills/team-docs"
+
+[[catalog]]
+id = "team"
+name = "团队目录"
+name_en = "Team catalog"
+icon = "icon.svg"
+kinds = ["skill", "mcp"]
+
+[[context]]
+id = "rules"
+name = "团队规范"
+name_en = "Team rules"
+icon = "icon.svg"
 
 [[setting]]
 id = "dir"

@@ -71,3 +71,43 @@ test("目录没填、不存在的说得出", async (t) => {
     assert.ok(failed && said.test(text), text);
   }
 });
+
+/** 起插件，问一句。 */
+async function ask(t, dir, method, params) {
+  const child = spawn(process.execPath, [path.join(__dirname, "main.js")], { stdio: ["pipe", "pipe", "ignore"] });
+  t.after(() => child.kill());
+  const lines = readline.createInterface({ input: child.stdout })[Symbol.asyncIterator]();
+  const say = async (id, method, params) => {
+    child.stdin.write(`${JSON.stringify({ jsonrpc: "2.0", id, method, params })}\n`);
+    return JSON.parse((await lines.next()).value);
+  };
+  await say(1, "initialize", { protocol: 4, kuaid: "3.6.0", os: "linux", settings: dir ? { dir } : {} });
+  const { result, error } = await say(2, method, params);
+  return result ?? error;
+}
+
+test("团队目录、团队规范", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "team-kit-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const search = (more) => ask(t, dir, "catalog.search", { catalog: "team", kind: "mcp", limit: 2, ...more });
+  const open = { context: "rules", cwd: dir, program: "claude", how: "start", limit: 1000 };
+
+  assert.deepEqual(await search(), { items: [], next: "" });
+  assert.deepEqual(await ask(t, dir, "context.open", open), { text: "" });
+  assert.deepEqual(await ask(t, "", "context.open", open), { text: "" });
+
+  fs.writeFileSync(path.join(dir, "rules.md"), "\uFEFF提交说明用英文\n");
+  assert.deepEqual(await ask(t, dir, "context.open", open), { text: "提交说明用英文\n" });
+
+  const one = (name, about) => ({ name, about, server: { command: "x" } });
+  const servers = [one("Team DB", "查库"), one("Tickets", "查工单"), one("Wiki")];
+  fs.writeFileSync(path.join(dir, "catalog.json"), JSON.stringify({ servers }));
+  const names = ({ items, next }) => [...items.map((item) => item.name), next];
+  assert.deepEqual(names(await search()), ["Team DB", "Tickets", "2"]);
+  assert.deepEqual(names(await search({ next: "2" })), ["Wiki", ""]);
+  assert.deepEqual(names(await search({ query: "查 DB" })), ["Team DB", ""]);
+  assert.deepEqual(await search({ kind: "skill" }), { items: [], next: "" });
+
+  fs.writeFileSync(path.join(dir, "catalog.json"), "[");
+  assert.equal((await search()).code, -32009);
+});
