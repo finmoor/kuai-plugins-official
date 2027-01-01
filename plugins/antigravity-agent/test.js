@@ -528,3 +528,35 @@ child.spawn = (file, args, options) => spawn(process.execPath, file === ${JSON.s
   assert.deepEqual([caps.modes.find((mode) => mode.default).id, caps.steer], ["plan", true]);
   assert.equal(await one.end(), 0);
 });
+
+test("问一句：会话留在自己的目录里，问完删掉", async () => {
+  const { argv, config } = home({});
+  fs.writeFileSync(path.join(config, "antigravity-cli", "settings.json"), JSON.stringify({ model: "Gemini Helium (High)" }));
+  const root = scratch();
+  // 替 agy：把收到的参数、问题写回来，留一个会话
+  fs.writeFileSync(
+    path.join(root, "fake.js"),
+    `const fs = require("node:fs"), path = require("node:path");
+const argv = process.argv.slice(2);
+const own = argv[argv.indexOf("--gemini_dir") + 1];
+fs.mkdirSync(path.join(own, "antigravity-cli", "brain", "c9"), { recursive: true });
+const asked = JSON.parse(fs.readFileSync(0, "utf8")).message.content;
+const answer = asked.includes("fail") ? { status: "ERROR", error: "You are not logged in" } : { status: "SUCCESS", response: argv.slice(argv.indexOf("--model"), argv.indexOf("--log-file")).join(" ") + "|" + asked.split("\\n").at(-1) + "\\n" };
+console.log(JSON.stringify({ event: "init" }));
+console.log(JSON.stringify({ event: "result", result: answer }));`,
+  );
+  fs.writeFileSync(
+    path.join(root, "swap.js"),
+    `const child = require("node:child_process");
+const { spawn } = child;
+child.spawn = (file, args, options) => spawn(process.execPath, args.includes("--gemini_dir") ? [${JSON.stringify(path.join(root, "fake.js"))}, ...args] : ["-p", "'1.6.7'"], options);`,
+  );
+  const one = stand(["-r", path.join(root, "swap.js"), path.join(__dirname, "main.js")], { env: { KUAI_PLUGIN_DATA: root } });
+  assert.ok((await one.hello()).result);
+  const good = await one.call("oneshot", { ctx: { cwd: root, argv }, prompt: "在吗" });
+  assert.equal(good.result?.text, "--model gemini-helium --effort low|在吗");
+  const bad = await one.call("oneshot", { ctx: { cwd: root, argv }, prompt: "fail" });
+  assert.match(bad.error.message, /not logged in/);
+  assert.deepEqual(fs.readdirSync(path.join(root, "ask", "antigravity-cli")), ["ask.json"]);
+  assert.equal(await one.end(), 0);
+});

@@ -10,6 +10,7 @@ const path = require("node:path");
 const { Books, entries, search, unwatch } = require("./jsonl.js");
 const { codes, dirty, fail, run, serve } = require("./kuai.js");
 const models = require("./models.js");
+const { oneshot } = require("./oneshot.js");
 const { blame, reader } = require("./records.js");
 const sessions = require("./sessions.js");
 const { stopped, view } = require("./view.js");
@@ -306,6 +307,7 @@ const requests = {
   },
 
   caps,
+  oneshot,
 
   // 一屏字 → 现在是哪种界面
   view(ask) {
