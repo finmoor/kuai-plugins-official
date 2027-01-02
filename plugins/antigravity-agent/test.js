@@ -18,18 +18,29 @@ const { stopped, view } = require("./view.js");
 
 const scratch = () => fs.mkdtempSync(path.join(os.tmpdir(), "antigravity-agent-"));
 
-const SAMPLES = path.join(__dirname, "samples", "1.6.4");
-const sample = (name) => JSON.parse(fs.readFileSync(path.join(SAMPLES, `${name}.json`), "utf8"));
+const SAMPLES = path.join(__dirname, "samples");
+const sample = (name, version = "1.6.4") => JSON.parse(fs.readFileSync(path.join(SAMPLES, version, `${name}.json`), "utf8"));
 
 // ---------- 画面 ----------
 
+// 规则本来认错了的，改完用 `SAMPLES_BLESS=1 node --test` 重写结果，再逐个看对不对
 test("录下来的每一屏都认成原来的结果", () => {
-  const names = fs.readdirSync(SAMPLES);
-  assert.ok(names.length > 0);
-  for (const name of names) {
-    const { screen, view: want } = sample(name.replace(/\.json$/, ""));
-    assert.deepEqual(view(screen), want, name);
+  const versions = fs.readdirSync(SAMPLES);
+  assert.ok(versions.length > 1);
+  for (const version of versions) {
+    for (const name of fs.readdirSync(path.join(SAMPLES, version))) {
+      const { about, screen, view: want } = sample(name.replace(/\.json$/, ""), version);
+      const found = view(screen);
+      if (process.env.SAMPLES_BLESS) fs.writeFileSync(path.join(SAMPLES, version, name), `${JSON.stringify({ about, screen, view: found }, null, 2)}\n`);
+      else assert.deepEqual(found, want, `${version}/${name}`);
+    }
   }
+});
+
+test("1.6.7：按键提示全是小写，列着步骤时转圈的那行离输入框远", () => {
+  for (const name of ["ask-command", "ask-command-50", "ask-edit", "ask-create", "ask-file", "question-one", "trust"]) assert.equal(sample(name, "1.6.7").view.screen, "ask", name);
+  for (const name of ["steps", "steps-50", "steps-draft", "steps-queued"]) assert.equal(sample(name, "1.6.7").view.busy, "yes", name);
+  for (const name of ["jobs", "menu-jobs"]) assert.deepEqual([sample(name, "1.6.7").view.screen, sample(name, "1.6.7").view.busy], ["input", "no"], name);
 });
 
 test("旁问画在输入框上面：给问题和答案在哪几行，收着的先展开，没露全的要改高", () => {
@@ -253,6 +264,14 @@ test("记录：子代理的回话写进派出去的那一条，带上它做的�
   assert.deepEqual(items.map((item) => item.kind), ["user", "tool", "assistant", "turn"]);
 });
 
+test("记录：人停掉的子代理算停了，说下一句时写的那条不显示", async () => {
+  const born = 'Created the following subagent:\n{"conversationId": "sub-1", "logAbsoluteUri": ""}';
+  const told = 'Subagent "sub-1" has been explicitly canceled by the user and will be idle until you send a message to it directly.';
+  const { items } = await load([user(0, "派", 1), reply(1, 2, { tool_calls: [{ name: "invoke_subagent", args: { Role: "Runner" } }] }), result(2, 2, 3, born), reply(3, 4, { content: "派了" }), user(4, "再来", 9), system(5, 9, "system", told)]);
+  assert.equal(items[1].status, "stopped");
+  assert.ok(items.every((item) => item.kind !== "notice"));
+});
+
 test("记录：回退过的只留后写的，接着读到回退的从头读", async () => {
   const file = write(path.join(scratch(), "transcript_full.jsonl"), [user(0, "一", 1), reply(1, 2, { content: "1" }), user(2, "二", 3), reply(3, 4, { content: "2" })]);
   const one = await read(file);
@@ -279,8 +298,30 @@ test("记录：压缩、换模型、规划模式加的字、附的图", async ()
 });
 
 test("记录：出错的一行按原话归类", async () => {
-  const { items, open_turn } = await load([user(0, "跑", 1), { step_index: 1, type: "ERROR_MESSAGE", status: "ERROR", created_at: at(2), error: "Quota limit reached" }]);
+  const rows = [user(0, "跑", 1), { step_index: 1, type: "ERROR_MESSAGE", status: "ERROR", created_at: at(2), error: "Quota limit reached" }];
+  const { items, open_turn } = await load(rows);
   assert.deepEqual([items[1].text, items[1].fail, items[2].stop, open_turn], ["Quota limit reached", "limit", "limit", false]);
+  // 自己重试成了：还是这一轮，那一条收走；说了下一句的，就是停在这里了
+  const again = await load([...rows, reply(2, 5, { content: "好了" })]);
+  assert.deepEqual(again.items.map((item) => [item.kind, item.text ?? item.stop, item.turn]), [["user", "跑", 1], ["notice", "", 1], ["assistant", "好了", 1], ["turn", "done", 1]]);
+  const next = await load([...rows, user(2, "再来", 9)]);
+  assert.deepEqual(next.items.map((item) => item.stop ?? item.kind), ["user", "error", "limit", "user"]);
+});
+
+test("记录：停掉的后台命令写回原来那一条，工具写着停的是哪一条", async () => {
+  const back = result(2, 3, 13, "Tool is running as a background task with task id: c1/task-2\n", { status: "RUNNING" });
+  const rows = [user(0, "跑", 1), reply(1, 2, command("npm run dev")), back, reply(3, 14, { content: "在跑" })];
+  const after = async (...more) => (await load([...rows, ...more])).items;
+  const told = await after(system(4, 20, "c1/task-2", 'Task id "c1/task-2" was canceled with result:\nDuration: 14s\n'));
+  assert.deepEqual([told[1].status, told.some((item) => item.kind === "notice")], ["stopped", false]);
+  const kill = { tool_calls: [{ name: "manage_task", args: { Action: "kill", TaskId: "task-2" } }] };
+  const killed = await after(reply(4, 15, kill), result(5, 15, 16, "Task killed"));
+  const tool = killed.find((item) => item.kind === "tool");
+  assert.deepEqual([killed[1].status, tool.name, tool.target], ["stopped", "manage_task.kill", "Say hi"]);
+  const idle = await after(system(4, 20, "system", "[Notice] The conversation has been idle for 30m with background tasks or subagents still running."));
+  assert.equal(idle[1].status, "done");
+  const gone = await after(system(4, 20, "system", "[Notice] All your background tasks have been stopped due to a restart."));
+  assert.equal(gone[1].status, "stopped");
 });
 
 // ---------- 会话 ----------
@@ -345,6 +386,16 @@ test("画面上看到打断：这一轮、还在跑的子代理都停下，记�
   assert.equal(two.open_turn, true);
 });
 
+test("打断以后往前翻：旧的那页不补停下", async () => {
+  const { argv } = home({ c1: [user(0, "一", 1), reply(1, 2, { content: "好" }), user(2, "二", 3)] });
+  const where = open(argv, "c1");
+  const seen = await requests["records.read"]({ at: where, mode: "open", limit: 1 });
+  requests.view({ at: where, screen: sample("interrupted").screen });
+  const older = await requests["records.read"]({ at: where, mode: "before", gen: seen.gen, head: seen.head });
+  assert.deepEqual(older.items.map((item) => item.kind), ["user", "assistant", "turn"]);
+  assert.equal(older.items[2].stop, "done");
+});
+
 test("画面上看到出错：原话写进这一轮，说了下一句也留着", async () => {
   const { argv, file } = home({ c1: [user(0, "写", 1)] });
   const where = open(argv, "c1");
@@ -358,6 +409,18 @@ test("画面上看到出错：原话写进这一轮，说了下一句也留着",
   fs.appendFileSync(file("c1"), text([user(2, "再来", 9)]));
   const two = await requests["records.read"]({ at: where, mode: "tail", gen: one.gen, tail: one.tail });
   assert.match(two.items.find((item) => item.id === "e1").text, /Bad Gateway/);
+});
+
+test("记录最后是出错：画面上还在重试的不算完，停在输入框上才算", async () => {
+  const { argv } = home({ c1: [user(0, "写", 1), { step_index: 1, type: "ERROR_MESSAGE", status: "ERROR", created_at: at(2), error: "Quota limit reached" }] });
+  const where = open(argv, "c1");
+  requests.view({ at: where, screen: sample("busy-command").screen });
+  const one = await requests["records.read"]({ at: where, mode: "open" });
+  assert.deepEqual(one.items.map((item) => item.stop ?? item.kind), ["user", "error"]);
+  assert.equal(one.open_turn, true);
+  requests.view({ at: where, screen: sample("idle").screen });
+  const two = await requests["records.read"]({ at: where, mode: "tail", gen: one.gen, tail: one.tail });
+  assert.deepEqual([two.items.map((item) => item.stop), two.open_turn], [["limit"], false]);
 });
 
 test("启动时给了完全访问的：状态行写着自动也是完全访问，规划照旧", () => {
@@ -481,9 +544,16 @@ test("每次询问：用只管这一次的设置", (t) => {
   const before = process.env.KUAI_PLUGIN_DATA;
   process.env.KUAI_PLUGIN_DATA = data;
   t.after(() => (before === undefined ? delete process.env.KUAI_PLUGIN_DATA : (process.env.KUAI_PLUGIN_DATA = before)));
-  const { argv } = plan({ ctx: {}, options: { mode: "supervised" } }, false);
-  assert.deepEqual(argv, ["agy", "--settings", path.join(data, "supervised.json")]);
-  assert.deepEqual(JSON.parse(fs.readFileSync(argv[2], "utf8")), { agentMode: "" });
+  const written = ({ argv }) => JSON.parse(fs.readFileSync(argv.at(-1), "utf8"));
+  const made = (...own) => plan({ ctx: { argv: ["agy", ...own], cwd: data }, options: { mode: "supervised" } }, false);
+  assert.deepEqual(made().argv.slice(0, 2), ["agy", "--settings"]);
+  assert.deepEqual(written(made()), { agentMode: "", toolPermission: "request-review" });
+  // 命令里自己写了的并进来，文件、直接写着的都行；比「要问」还严的照旧
+  const own = { toolPermission: "strict", model: "x" };
+  fs.writeFileSync(path.join(data, "own.json"), JSON.stringify(own));
+  for (const way of [["--settings", "own.json"], ["--settings={}", "--settings", JSON.stringify(own)]]) assert.deepEqual(written(made(...way)), { ...own, agentMode: "" });
+  const odd = made("--settings", "none.json");
+  assert.deepEqual([odd.argv, odd.refused.map((one) => one.option)], [["agy", "--settings", "none.json"], ["mode"]]);
 });
 
 test("模型：编号、名字里的思考深度拆开，画面上的名字对得上编号", () => {

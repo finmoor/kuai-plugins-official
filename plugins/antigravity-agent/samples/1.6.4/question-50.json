@@ -153,7 +153,6 @@
     "draft": {
       "state": "unknown"
     },
-    "status": {},
     "ask": {
       "state": "present",
       "mark": "6dd53ffc6543d766",
@@ -176,7 +175,8 @@
         {
           "id": "o3",
           "kind": "other",
-          "label": "Write-in..."
+          "label": "Write-in...",
+          "write": true
         },
         {
           "id": "cancel",
@@ -190,6 +190,7 @@
         "next": "down",
         "confirm": "enter"
       }
-    }
+    },
+    "status": {}
   }
 }

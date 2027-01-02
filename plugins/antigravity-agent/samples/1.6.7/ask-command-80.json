@@ -1,0 +1,203 @@
+{
+  "about": "同上，80 列",
+  "screen": {
+    "alt": false,
+    "cols": 80,
+    "cursor": {
+      "col": 0,
+      "row": 27,
+      "shown": false
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.7"
+      },
+      {
+        "at": 1,
+        "text": "     ▀▀▀▀▀▀       someone@sample.com (Google AI)"
+      },
+      {
+        "at": 1,
+        "text": "    ▀▀▀▀▀▀▀▀      Gemini Neon (Low)"
+      },
+      {
+        "at": 1,
+        "text": "   ▄▀▀    ▀▀▄     ~/AppData/Local/Temp/folder/s/000000000000/workspaces/code/agc"
+      },
+      {
+        "at": 1,
+        "text": "  ▄▀▀      ▀▀▄"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": "> 用 run_command 运行 ping -n 2 127.0.0.1。只做这一件事。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "● Ran (ping -n 2 127.0.0.1) (ctrl+o to expand)"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Command"
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Requesting permission for:"
+      },
+      {
+        "at": 1,
+        "text": "   ping -n 2 127.0.0.1"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Run this command?"
+      },
+      {
+        "at": 1,
+        "text": "> 1. Yes, run command"
+      },
+      {
+        "at": 1,
+        "text": "  2. Yes, and always allow in this conversation for commands that start with"
+      },
+      {
+        "at": 1,
+        "text": "'ping -n 2 127.0.0.1'"
+      },
+      {
+        "at": 1,
+        "text": "  3. Yes, and always allow for commands that start with 'ping -n 2 127.0.0.1'"
+      },
+      {
+        "at": 1,
+        "text": "(Persist to settings.json)"
+      },
+      {
+        "at": 1,
+        "text": "  4. No, cancel"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  ↑/↓ navigate · tab amend · ctrl+g edit/expand command"
+      },
+      {
+        "at": 1,
+        "faint": 15,
+        "text": "esc to cancel    accept-edits · Gemini Neon · low · ⚑ 1 needs you · alt+[ agents"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 30,
+    "title": "⚑ 1 needs you · Antigravity CLI · Run ping command using run_command"
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        11
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "da9d18c42bc73cc1",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "ping -n 2 127.0.0.1"
+      ],
+      "complete": true,
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'ping -n 2 127.0.0.1'",
+          "key": "2",
+          "scope": "commands that start with 'ping -n 2 127.0.0.1'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'ping -n 2 127.0.0.1' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'ping -n 2 127.0.0.1'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "edits"
+    }
+  }
+}

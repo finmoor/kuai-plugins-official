@@ -1,0 +1,159 @@
+{
+  "about": "同上，50 列",
+  "screen": {
+    "alt": true,
+    "cols": 50,
+    "cursor": {
+      "col": 49,
+      "row": 14,
+      "shown": false
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "Accessing workspace:"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "C:\\Users\\user\\AppData\\Local\\Temp\\folder\\s\\00000000"
+      },
+      {
+        "at": 1,
+        "text": "0000\\workspaces\\code\\demo2"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Do you trust the contents of this project?"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Antigravity CLI requires permission to read, edit,"
+      },
+      {
+        "at": 1,
+        "text": "and execute files here."
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "> Yes, I trust this folder"
+      },
+      {
+        "at": 1,
+        "text": "  No, exit"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  ↑/↓ navigate · enter confirm"
+      },
+      {
+        "at": 1,
+        "faint": 20,
+        "text": "                  accept-edits · Gemini Neon · low"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 24,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "60cc2bcfe0100e39",
+      "kind": "menu",
+      "title": "Do you trust the contents of this project?",
+      "detail": "Accessing workspace:\nC:\\Users\\user\\AppData\\Local\\Temp\\folder\\s\\000000000000\\workspaces\\code\\demo2\nAntigravity CLI requires permission to read, edit, and execute files here.",
+      "complete": true,
+      "choices": [
+        {
+          "id": "o1",
+          "kind": "other",
+          "label": "Yes, I trust this folder",
+          "selected": true
+        },
+        {
+          "id": "o2",
+          "kind": "other",
+          "label": "No, exit"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter"
+      }
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "edits"
+    }
+  }
+}

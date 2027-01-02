@@ -1,0 +1,189 @@
+{
+  "about": "提问：自己写",
+  "screen": {
+    "alt": false,
+    "cols": 120,
+    "cursor": {
+      "col": 5,
+      "row": 24,
+      "shown": true
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "   ▄▀▀    ▀▀▄     ~/AppData/Local/Temp/folder/s/000000000000/workspaces/code/demo1"
+      },
+      {
+        "at": 1,
+        "text": "  ▄▀▀      ▀▀▄"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": "> 用 ask_question 工具一次问我两个问题：第一题单选，「午饭吃什么？」选项"
+      },
+      {
+        "at": 1,
+        "text": "  苹果、面包、面条；第二题多选，「加哪些配料？」选项 奶酪、火腿、番茄。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "▸ Thought for 4s, 198 tokens"
+      },
+      {
+        "at": 1,
+        "text": "  Target format requires constructing a single/multiple choice query using the specified options. Configuration file..."
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "? 午饭吃什么？"
+      },
+      {
+        "at": 1,
+        "text": "? 加哪些配料？"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Question"
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Question 1/2: 午饭吃什么？"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  1. 苹果"
+      },
+      {
+        "at": 1,
+        "text": "  2. 面包"
+      },
+      {
+        "at": 1,
+        "text": "  3. 面条"
+      },
+      {
+        "at": 1,
+        "text": "> 4. Write-in..."
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  Your answer:"
+      },
+      {
+        "at": 1,
+        "text": "  abc"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  enter submit · esc back"
+      },
+      {
+        "at": 1,
+        "faint": 15,
+        "text": "esc to cancel                                                           Gemini Neon · low · ⚑ 1 needs you · alt+[ agents"
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 30,
+    "title": "⚑ 1 needs you · Antigravity CLI · Use ask_question for lunch choices"
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        12
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "aaa633f72a0bf346",
+      "kind": "question",
+      "title": "午饭吃什么？",
+      "detail": "1/2",
+      "complete": true,
+      "choices": [
+        {
+          "id": "text",
+          "kind": "text",
+          "label": "abc",
+          "selected": true
+        },
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ],
+      "nav": {
+        "prev": "up",
+        "next": "down",
+        "confirm": "enter"
+      }
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "supervised"
+    }
+  }
+}

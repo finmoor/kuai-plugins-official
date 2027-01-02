@@ -1,0 +1,184 @@
+{
+  "about": "同上，50 列",
+  "screen": {
+    "alt": false,
+    "cols": 50,
+    "cursor": {
+      "col": 0,
+      "row": 23,
+      "shown": false
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "  共 15 行。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "───────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": "> 用写文件的工具新建"
+      },
+      {
+        "at": 1,
+        "text": "  .env，内容三行：A=1、B=2、C=3；建好以后再用改文"
+      },
+      {
+        "at": 1,
+        "text": "  件的工具把"
+      },
+      {
+        "at": 1,
+        "text": "  B=2 改成 B=9。只做这两件事。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "● Edited 1 file (.env) (ctrl+o to expand)"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Create file"
+      },
+      {
+        "at": 1,
+        "text": "──────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "C:\\Users\\user\\AppData\\Local\\Temp\\folder\\s\\00000000"
+      },
+      {
+        "at": 1,
+        "fills": [
+          {
+            "color": "48;5;65",
+            "from": 4,
+            "to": 50
+          }
+        ],
+        "text": "  1  +  A=1"
+      },
+      {
+        "at": 1,
+        "fills": [
+          {
+            "color": "48;5;65",
+            "from": 4,
+            "to": 50
+          }
+        ],
+        "text": "  2  +  B=2"
+      },
+      {
+        "at": 1,
+        "fills": [
+          {
+            "color": "48;5;65",
+            "from": 4,
+            "to": 50
+          }
+        ],
+        "text": "  3  +  C=3"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Allow creation of this file?"
+      },
+      {
+        "at": 1,
+        "text": "> 1. Yes, allow creation"
+      },
+      {
+        "at": 1,
+        "text": "  2. No, deny creation"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  ↑/↓ navigate · f full diff"
+      },
+      {
+        "at": 1,
+        "faint": 15,
+        "text": "esc to cancel         ⚑ 1 needs you · alt+[ agents"
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 24,
+    "title": "⚑ 1 needs you · Antigravity CLI · Rename sub function parameter in calc.py"
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        9
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "49b679ae9ab96fc3",
+      "kind": "approve",
+      "title": "Create file",
+      "detail": "C:\\Users\\user\\AppData\\Local\\Temp\\folder\\s\\00000000",
+      "body": [
+        "  1  +  A=1",
+        "  2  +  B=2",
+        "  3  +  C=3"
+      ],
+      "complete": true,
+      "about": "edit",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, allow creation",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, deny creation",
+          "key": "2"
+        }
+      ]
+    },
+    "status": {}
+  }
+}

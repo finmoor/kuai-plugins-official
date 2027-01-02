@@ -1,0 +1,167 @@
+{
+  "about": "拒绝了以后，还停在那一页上",
+  "screen": {
+    "rev": 73,
+    "cols": 120,
+    "rows": 30,
+    "alt": true,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "cursor": {
+      "row": 29,
+      "col": 119,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  main › self: PowerShell Command Runner",
+        "at": 53
+      },
+      {
+        "text": "  ● done · Gemini Neon (Low) · worked 27s · 3 steps",
+        "at": 73
+      },
+      {
+        "text": "  ID: 00000000-0000-0000-0000-000000000000",
+        "at": 68
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 53
+      },
+      {
+        "text": "  Prompt",
+        "at": 53
+      },
+      {
+        "text": "  Do ONLY this and nothing else: run exactly this PowerShell command using run_command and report its output:",
+        "at": 68
+      },
+      {
+        "text": "  Write-Output \"one\"; Write-Output \"two\"; ping -n 2 127.0.0.1",
+        "at": 68
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 68
+      },
+      {
+        "text": "  Tools",
+        "at": 68
+      },
+      {
+        "text": "    Bash",
+        "at": 68
+      },
+      {
+        "text": "  ────────────────────────────────────────────────────────────",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 65
+      },
+      {
+        "text": "  Trajectory — self: PowerShell Command Runner (3 steps)",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 71
+      },
+      {
+        "text": "  ● Bash(Write-Output \"one\"; Write-Output \"two\"; ping -n 2 127.0.0.1) (ctrl+o to expand)",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 71
+      },
+      {
+        "text": "",
+        "at": 61
+      },
+      {
+        "text": "",
+        "at": 68
+      },
+      {
+        "text": "",
+        "at": 68
+      },
+      {
+        "text": "  ↑/↓ scroll · pgup/pgdown page · ctrl+end bottom · ctrl+home top · ctrl+o expand · shift+k kill · esc back",
+        "at": 71
+      },
+      {
+        "text": "                                                                                        accept-edits · Gemini Neon · low",
+        "faint": 20,
+        "at": 73
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        27
+      ]
+    ],
+    "screen": "terminal",
+    "busy": "unknown",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "leave": "esc",
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "edits"
+    },
+    "hint": "↑/↓ scroll · pgup/pgdown page · ctrl+end bottom · ctrl+home top · ctrl+o expand · shift+k kill · esc back"
+  }
+}

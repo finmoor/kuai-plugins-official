@@ -1,0 +1,169 @@
+{
+  "about": "打开了要批准的那个子代理的一页，窄、放不下，提示折了行，状态行只剩几个在等人",
+  "screen": {
+    "rev": 63,
+    "cols": 50,
+    "rows": 30,
+    "alt": true,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "cursor": {
+      "row": 1,
+      "col": 37,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  main › self: PowerShell Command Runner",
+        "at": 53
+      },
+      {
+        "text": "  ● running · Gemini Neon (Low) · 22s · 3 steps",
+        "at": 63
+      },
+      {
+        "text": "  ID: 00000000-0000-0000-0000-000000000000",
+        "at": 53
+      },
+      {
+        "text": "  ──────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": "",
+        "at": 53
+      },
+      {
+        "text": "  Prompt",
+        "at": 53
+      },
+      {
+        "text": "  Do ONLY this and nothing else: run exactly",
+        "at": 61
+      },
+      {
+        "text": "  this PowerShell command using run_command and",
+        "at": 61
+      },
+      {
+        "text": "  report its output:",
+        "at": 61
+      },
+      {
+        "text": "  Write-Output \"one\"; Write-Output \"two\"; ping",
+        "at": 61
+      },
+      {
+        "text": "  -n 2 127.0.0.1",
+        "at": 61
+      },
+      {
+        "text": "  ──────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": "",
+        "at": 61
+      },
+      {
+        "text": "  Tools",
+        "at": 61
+      },
+      {
+        "text": "    Bash",
+        "at": 61
+      },
+      {
+        "text": "  ──────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": "",
+        "at": 61
+      },
+      {
+        "text": "  ⚠ Approval Required",
+        "at": 61
+      },
+      {
+        "text": "    > Bash",
+        "at": 61
+      },
+      {
+        "text": "      Write-Output \"one\"; Write-Output \"two\";",
+        "at": 61
+      },
+      {
+        "text": "      ping -n 2 127.0.0.1",
+        "at": 61
+      },
+      {
+        "text": "      > 1. Yes, approve",
+        "at": 61
+      },
+      {
+        "text": "        2. No, deny",
+        "at": 61
+      },
+      {
+        "text": "",
+        "at": 61
+      },
+      {
+        "text": "  ──────────────────────────────────────────────",
+        "at": 61
+      },
+      {
+        "text": "",
+        "at": 61
+      },
+      {
+        "text": "  (1–26 of 29 lines)",
+        "at": 61
+      },
+      {
+        "text": "  ↑/↓ navigate · 1/2 select · enter confirm",
+        "at": 61
+      },
+      {
+        "text": "  esc cancel",
+        "at": 61
+      },
+      {
+        "text": "                      ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 61
+      }
+    ]
+  },
+  "view": {
+    "noise": [],
+    "screen": "terminal",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "4c738cd33a33855d",
+      "kind": "dialog",
+      "title": "main › self: PowerShell Command Runner",
+      "complete": true,
+      "choices": [
+        {
+          "id": "cancel",
+          "kind": "cancel",
+          "label": "",
+          "key": "esc"
+        }
+      ]
+    },
+    "status": {},
+    "above": 3
+  }
+}

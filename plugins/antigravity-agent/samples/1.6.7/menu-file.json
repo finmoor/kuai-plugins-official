@@ -1,0 +1,172 @@
+{
+  "about": "文件的补全菜单",
+  "screen": {
+    "alt": false,
+    "cols": 120,
+    "cursor": {
+      "col": 5,
+      "row": 18,
+      "shown": true
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "     Reply from 127.0.0.1: bytes=32 time<1ms TTL=128"
+      },
+      {
+        "at": 1,
+        "text": "     Reply from 127.0.0.1: bytes=32 time<1ms TTL=128"
+      },
+      {
+        "at": 1,
+        "text": "     Reply from 127.0.0.1: bytes=32 time<1ms TTL=128"
+      },
+      {
+        "at": 1,
+        "text": "     Reply from 127.0.0.1: bytes=32 time<1ms TTL=128"
+      },
+      {
+        "at": 1,
+        "text": "     Reply from 127.0.0.1: bytes=32 time<1ms TTL=128"
+      },
+      {
+        "at": 1,
+        "text": "     Reply from 127.0.0.1: bytes=32 time<1ms TTL=128"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "     Ping statistics for 127.0.0.1:"
+      },
+      {
+        "at": 1,
+        "text": "         Packets: Sent = 9, Received = 9, Lost = 0 (0% loss),"
+      },
+      {
+        "at": 1,
+        "text": "     Approximate round trip times in milli-seconds:"
+      },
+      {
+        "at": 1,
+        "text": "         Minimum = 0ms, Maximum = 0ms, Average = 0ms (ctrl+o to expand)"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  两条后台 ping 命令均已正常完成（退出码 0）："
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  • ping -n 170 127.0.0.1：已发送/接收 170 个包，0% 丢包，耗时 2m51s。"
+      },
+      {
+        "at": 1,
+        "text": "  • ping -n 171 127.0.0.1：已发送/接收 171 个包，0% 丢包，耗时 2m52s。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": "> @ca"
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "faint": 75,
+        "text": "> calc.py                                File        C:/Users/user/AppData/Local/Temp/folder/s/000000000000/scratchpa..."
+      },
+      {
+        "at": 1,
+        "faint": 75,
+        "text": "  __pycache__\\calc.cpython-314.pyc       File        C:/Users/user/AppData/Local/Temp/folder/s/000000000000/scratchpa..."
+      },
+      {
+        "at": 1,
+        "faint": 75,
+        "text": "  test_calc.py                           File        C:/Users/user/AppData/Local/Temp/folder/s/000000000000/scratchpa..."
+      },
+      {
+        "at": 1,
+        "faint": 75,
+        "text": "  __pycache__\\test_calc.cpython-314.pyc  File        C:/Users/user/AppData/Local/Temp/folder/s/000000000000/scratchpa..."
+      },
+      {
+        "at": 1,
+        "faint": 70,
+        "text": "  __pycache__\\                           Directory   C:/Users/user/AppData/Local/Temp/folder/s/000000000000/scratchpa..."
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  ↑/↓ navigate · enter select · tab complete"
+      },
+      {
+        "at": 1,
+        "faint": 20,
+        "text": "                                                                                                auto · Gemini Neon · low"
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 30,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        16
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "text",
+      "text": "@ca",
+      "lines": 1
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

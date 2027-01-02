@@ -1,0 +1,124 @@
+{
+  "about": "同上，34 列",
+  "screen": {
+    "rev": 1,
+    "cols": 34,
+    "rows": 20,
+    "alt": false,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "cursor": {
+      "row": 14,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> 再用 run_command",
+        "at": 1
+      },
+      {
+        "text": "  起两条后台命令：ping -n 170",
+        "at": 1
+      },
+      {
+        "text": "  127.0.0.1 和 ping -n 171",
+        "at": 1
+      },
+      {
+        "text": "  127.0.0.1（WaitMsBeforeAsync",
+        "at": 1
+      },
+      {
+        "text": "  都设",
+        "at": 1
+      },
+      {
+        "text": "  500）。起好后不要等，直接结束这",
+        "at": 1
+      },
+      {
+        "text": "  一轮，只回答「已起」。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "○ Ran (ping -n 170 127.0.0.1)",
+        "at": 1
+      },
+      {
+        "text": "○ Running (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  已起",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "──────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "──────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "  ● [17:42:11] ping -n ... running",
+        "at": 1
+      },
+      {
+        "text": "  ● [17:42:11] ping -n ... running",
+        "at": 1
+      },
+      {
+        "text": "──────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "? for shortcuts",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        12
+      ],
+      [
+        16,
+        18
+      ]
+    ],
+    "screen": "input",
+    "busy": "no",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {}
+  }
+}

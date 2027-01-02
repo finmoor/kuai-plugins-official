@@ -1,0 +1,203 @@
+{
+  "about": "要人确认：几行的命令，标题滚出了屏幕",
+  "screen": {
+    "alt": false,
+    "cols": 120,
+    "cursor": {
+      "col": 0,
+      "row": 29,
+      "shown": false
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "Command"
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Requesting permission for:"
+      },
+      {
+        "at": 1,
+        "text": "   ping -n 1 127.0.0.1"
+      },
+      {
+        "at": 1,
+        "text": "   $b = 2"
+      },
+      {
+        "at": 1,
+        "text": "   $c = 3"
+      },
+      {
+        "at": 1,
+        "text": "   $d = 4"
+      },
+      {
+        "at": 1,
+        "text": "   ⋯ (3 lines hidden)"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Run this command?"
+      },
+      {
+        "at": 1,
+        "text": "> 1. Yes, run command"
+      },
+      {
+        "at": 1,
+        "text": "  2. Yes, and always allow in this conversation for commands that start with 'ping -n 1 127.0.0.1"
+      },
+      {
+        "at": 1,
+        "text": "$b = 2"
+      },
+      {
+        "at": 1,
+        "text": "$c = 3"
+      },
+      {
+        "at": 1,
+        "text": "$d = 4"
+      },
+      {
+        "at": 1,
+        "text": "$e = 5"
+      },
+      {
+        "at": 1,
+        "text": "$f = 6"
+      },
+      {
+        "at": 1,
+        "text": "Write-Output ($b + $c)'"
+      },
+      {
+        "at": 1,
+        "text": "  3. Yes, and always allow for commands that start with 'ping -n 1 127.0.0.1"
+      },
+      {
+        "at": 1,
+        "text": "$b = 2"
+      },
+      {
+        "at": 1,
+        "text": "$c = 3"
+      },
+      {
+        "at": 1,
+        "text": "$d = 4"
+      },
+      {
+        "at": 1,
+        "text": "$e = 5"
+      },
+      {
+        "at": 1,
+        "text": "$f = 6"
+      },
+      {
+        "at": 1,
+        "text": "Write-Output ($b + $c)' (Persist to settings.json)"
+      },
+      {
+        "at": 1,
+        "text": "  4. No, cancel"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  ↑/↓ navigate · tab amend · ctrl+g edit/expand command"
+      },
+      {
+        "at": 1,
+        "faint": 15,
+        "text": "esc to cancel                                            accept-edits · Gemini Neon · low · ⚑ 1 needs you · alt+[ agents"
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 30,
+    "title": "⚑ 1 needs you · Antigravity CLI · Run ping command using run_command"
+  },
+  "view": {
+    "noise": [],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "269a3d0af57531ee",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "ping -n 1 127.0.0.1",
+        "$b = 2",
+        "$c = 3",
+        "$d = 4",
+        "…"
+      ],
+      "complete": true,
+      "about": "command",
+      "guess": true,
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'ping -n 1 127.0.0.1 $b = 2 $c = 3 $d = 4 $e = 5 $f = 6 Write-Output ($b + $c)'",
+          "key": "2",
+          "scope": "commands that start with 'ping -n 1 127.0.0.1 $b = 2 $c = 3 $d = 4 $e = 5 $f = 6 Write-Output ($b + $c)'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'ping -n 1 127.0.0.1 $b = 2 $c = 3 $d = 4 $e = 5 $f = 6 Write-Output ($b + $c)' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'ping -n 1 127.0.0.1 $b = 2 $c = 3 $d = 4 $e = 5 $f = 6 Write-Output ($b + $c)'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "edits"
+    }
+  }
+}

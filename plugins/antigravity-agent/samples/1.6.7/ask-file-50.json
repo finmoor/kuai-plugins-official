@@ -1,0 +1,167 @@
+{
+  "about": "同上，50 列",
+  "screen": {
+    "alt": false,
+    "cols": 50,
+    "cursor": {
+      "col": 0,
+      "row": 23,
+      "shown": false
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "● Edited 1 file (notes.txt) (ctrl+o to expand)"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  已新建 notes.txt，写入“第 1 行”到“第 15"
+      },
+      {
+        "at": 1,
+        "text": "  行”共十五行内容。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "───────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": "> 用读文件的工具读"
+      },
+      {
+        "at": 1,
+        "text": "  C:\\Windows\\win.ini，只做这一件事。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "● Explored 1 file (win.ini) (ctrl+o to expand)"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "File access"
+      },
+      {
+        "at": 1,
+        "text": "──────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Read: C:\\Windows\\win.ini"
+      },
+      {
+        "at": 1,
+        "text": "Reason: outside workspace"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "Allow access to this file?"
+      },
+      {
+        "at": 1,
+        "text": "> 1. Yes, allow access"
+      },
+      {
+        "at": 1,
+        "text": "  2. Yes, and always allow non-workspace access"
+      },
+      {
+        "at": 1,
+        "text": "  3. No, deny access"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "  ↑/↓ navigate"
+      },
+      {
+        "at": 1,
+        "faint": 15,
+        "text": "esc to cancel         ⚑ 1 needs you · alt+[ agents"
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 24,
+    "title": "⚑ 1 needs you · Antigravity CLI · Rename calc.py sub parameter a to x"
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        10
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "ec3cf9fc93d8866d",
+      "kind": "approve",
+      "title": "File access",
+      "detail": "Allow access to this file?\nReason: outside workspace",
+      "body": [
+        "Read: C:\\Windows\\win.ini"
+      ],
+      "complete": true,
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, allow access",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow non-workspace access",
+          "key": "2",
+          "scope": "always allow non-workspace access"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, deny access",
+          "key": "3"
+        }
+      ]
+    },
+    "status": {}
+  }
+}

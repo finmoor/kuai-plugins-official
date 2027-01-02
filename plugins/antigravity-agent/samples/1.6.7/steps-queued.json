@@ -1,0 +1,169 @@
+{
+  "about": "在干活，列着步骤，排着一句话",
+  "screen": {
+    "alt": false,
+    "cols": 120,
+    "cursor": {
+      "col": 2,
+      "row": 25,
+      "shown": true
+    },
+    "lines": [
+      {
+        "at": 1,
+        "text": "      ▄▀▀▄        Antigravity CLI 1.6.7"
+      },
+      {
+        "at": 1,
+        "text": "     ▀▀▀▀▀▀       someone@sample.com (Google AI)"
+      },
+      {
+        "at": 1,
+        "text": "    ▀▀▀▀▀▀▀▀      Gemini Neon (Low)"
+      },
+      {
+        "at": 1,
+        "text": "   ▄▀▀    ▀▀▄     ~/AppData/Local/Temp/folder/s/000000000000/workspaces/code/demo1"
+      },
+      {
+        "at": 1,
+        "text": "  ▄▀▀      ▀▀▄"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": "> 用 update_steps 列十二个步骤（名字就叫「第一步」到「第十二步」，中文），然后逐步做：每一步都先把它标为进行中，再用"
+      },
+      {
+        "at": 1,
+        "text": "  run_command 运行 ping -n 3"
+      },
+      {
+        "at": 1,
+        "text": "  127.0.0.1，做完标为完成。特别：第三步直接标为跳过（skipped），第五步直接标为失败（failed）。不要问我，做到第九步就停"
+      },
+      {
+        "at": 1,
+        "text": "  下，只回答「停」。"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": "○ Thought for 8.1s (Initial plan to execute twelve sequential steps with loop commands requires adaptation for the...)"
+      },
+      {
+        "at": 1,
+        "text": "● Ran 6 commands (ping -n 3 127.0.0.1 ×6)"
+      },
+      {
+        "at": 1,
+        "text": "○ Running (ping -n 3 127.0.0.1) (ctrl+o to expand)"
+      },
+      {
+        "at": 1,
+        "text": "⡿ 6/11 steps · 1 skipped · 1 failed · Running command... 1s"
+      },
+      {
+        "at": 1,
+        "text": "  ⎿  ⋮ 6 earlier"
+      },
+      {
+        "at": 1,
+        "text": "     ✓ 第七步"
+      },
+      {
+        "at": 1,
+        "text": "     ✓ 第八步"
+      },
+      {
+        "at": 1,
+        "text": "     ● 第九步"
+      },
+      {
+        "at": 1,
+        "text": "     ○ 第十步"
+      },
+      {
+        "at": 1,
+        "text": "     ○ 第十一步"
+      },
+      {
+        "at": 1,
+        "text": "     ○ 第十二步"
+      },
+      {
+        "at": 1,
+        "text": "▸ 用 update_steps 列十二个步骤（名字就叫「第一步」到「第十二步」，中文），然后逐步做：每... (alt+m to send immediately)"
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "text": ">"
+      },
+      {
+        "at": 1,
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────"
+      },
+      {
+        "at": 1,
+        "faint": 20,
+        "text": "  press ↑ to edit queued messages                                                               auto · Gemini Neon · low"
+      },
+      {
+        "at": 1,
+        "text": ""
+      },
+      {
+        "at": 1,
+        "text": ""
+      }
+    ],
+    "modes": {
+      "app_cursor": false,
+      "mouse": false,
+      "paste": true
+    },
+    "rev": 1,
+    "rows": 30,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe"
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        23
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "push": "alt+m",
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

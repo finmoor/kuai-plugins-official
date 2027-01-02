@@ -1,0 +1,194 @@
+{
+  "about": "子代理要批准的命令里有一个比一行还长的词",
+  "screen": {
+    "rev": 142,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "cursor": {
+      "row": 25,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "",
+        "at": 142
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 142
+      },
+      {
+        "text": "> Start one background subagent that does only this: run exactly this PowerShell command and report its output:",
+        "at": 142
+      },
+      {
+        "text": "  Write-Output",
+        "at": 142
+      },
+      {
+        "text": "  \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "at": 142
+      },
+      {
+        "text": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "at": 142
+      },
+      {
+        "text": "  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "at": 142
+      },
+      {
+        "text": "  end\"; Write-Output two. Do not do it yourself. After starting it, just say started.",
+        "at": 142
+      },
+      {
+        "text": "",
+        "at": 142
+      },
+      {
+        "text": "○ Thought for 3.8s (Initial attempt to execute the background task directly generates an excessively long text stri...)",
+        "at": 142
+      },
+      {
+        "text": "● Spawned 1 subagent (ctrl+o to expand)",
+        "at": 142
+      },
+      {
+        "text": "",
+        "at": 142
+      },
+      {
+        "text": "  started",
+        "at": 142
+      },
+      {
+        "text": "",
+        "at": 142
+      },
+      {
+        "text": " ┃ self: PowerShell Command Runner needs approval for Bash",
+        "at": 142
+      },
+      {
+        "text": " ┃ ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 142
+      },
+      {
+        "text": " ┃",
+        "at": 142
+      },
+      {
+        "text": " ┃ Write-Output",
+        "at": 142
+      },
+      {
+        "text": " ┃ \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "at": 142
+      },
+      {
+        "text": " ┃ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "at": 142
+      },
+      {
+        "text": " ┃ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "at": 142
+      },
+      {
+        "text": " ┃ end\"; Write-Output two",
+        "at": 142
+      },
+      {
+        "text": " ┃",
+        "at": 142
+      },
+      {
+        "text": " ┃ ctrl+k approve · alt+j manage",
+        "at": 142
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 142
+      },
+      {
+        "text": ">",
+        "at": 142
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 142
+      },
+      {
+        "text": "  ● Agent(self: PowerShell Command Runner) · Gemini Neon  Blocked · Bash · 6s",
+        "at": 142
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 142
+      },
+      {
+        "text": "? for shortcuts                   accept-edits · Gemini Neon · low · 1 subagent · /agents · ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 142
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        13
+      ],
+      [
+        27,
+        28
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "45f2086c7c64815f",
+      "kind": "approve",
+      "title": "Bash",
+      "detail": "self: PowerShell Command Runner",
+      "body": [
+        "Write-Output \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "end\"; Write-Output two"
+      ],
+      "complete": true,
+      "about": "command",
+      "guess": true,
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "approve",
+          "key": "ctrl+k"
+        },
+        {
+          "id": "manage",
+          "kind": "other",
+          "label": "manage",
+          "key": "alt+j"
+        }
+      ]
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "edits"
+    }
+  }
+}

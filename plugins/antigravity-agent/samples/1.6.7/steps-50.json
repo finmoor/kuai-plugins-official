@@ -1,0 +1,144 @@
+{
+  "about": "同上，50 列",
+  "screen": {
+    "rev": 1,
+    "cols": 50,
+    "rows": 24,
+    "alt": false,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "cursor": {
+      "row": 20,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "───────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> 用 update_steps",
+        "at": 1
+      },
+      {
+        "text": "  列十二个步骤（名字就叫「第一步」到「第十二步」",
+        "at": 1
+      },
+      {
+        "text": "  ，中文），然后逐步做：每一步都先把它标为进行中",
+        "at": 1
+      },
+      {
+        "text": "  ，再用",
+        "at": 1
+      },
+      {
+        "text": "  run_command 运行 ping -n 3",
+        "at": 1
+      },
+      {
+        "text": "  127.0.0.1，做完标为完成。特别：第三步直接标为跳",
+        "at": 1
+      },
+      {
+        "text": "  过（skipped），第五步直接标为失败（failed）。不",
+        "at": 1
+      },
+      {
+        "text": "  要问我，做到第九步就停下，只回答「停」。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "● Ran 5 commands (ping -...) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "⣽ 4/11 steps · 1 skipped · 1 failed · Runnin... 2s",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  ⋮ 4 earlier",
+        "at": 1
+      },
+      {
+        "text": "     ✗ 第五步",
+        "at": 1
+      },
+      {
+        "text": "     ✓ 第六步",
+        "at": 1
+      },
+      {
+        "text": "     ● 第七步",
+        "at": 1
+      },
+      {
+        "text": "     ○ 第八步",
+        "at": 1
+      },
+      {
+        "text": "     ○ 第九步",
+        "at": 1
+      },
+      {
+        "text": "     ⋮ 3 more",
+        "at": 1
+      },
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "esc to cancel             auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        18
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "about": "在干活，列着步骤",
+  "screen": {
+    "rev": 1,
+    "cols": 120,
+    "rows": 30,
+    "alt": false,
+    "title": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
+    "cursor": {
+      "row": 26,
+      "col": 2,
+      "shown": true
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "  run_command 运行 ping -n 3",
+        "at": 1
+      },
+      {
+        "text": "  127.0.0.1，做完标为完成。特别：第三步直接标为跳过（skipped），第五步直接标为失败（failed）。不要问我，做到第九步就停",
+        "at": 1
+      },
+      {
+        "text": "  下，只回答「停」。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "○ Thought for 8.1s (Initial plan to execute twelve sequential steps with loop commands requires adaptation for the...)",
+        "at": 1
+      },
+      {
+        "text": "● Ran 7 commands (ping -n 3 127.0.0.1 ×7) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  停",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "> 用 update_steps 列十二个步骤（名字就叫「第一步」到「第十二步」，中文），然后逐步做：每一步都先把它标为进行中，再用",
+        "at": 1
+      },
+      {
+        "text": "  run_command 运行 ping -n 3",
+        "at": 1
+      },
+      {
+        "text": "  127.0.0.1，做完标为完成。特别：第三步直接标为跳过（skipped），第五步直接标为失败（failed）。不要问我，做到第九步就停",
+        "at": 1
+      },
+      {
+        "text": "  下，只回答「停」。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "● Ran 2 commands (ping -n 3 127.0.0.1 ×2)",
+        "at": 1
+      },
+      {
+        "text": "● Running (ping -n 3 127.0.0.1) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "⣟ 2/11 steps · 1 skipped · Running command...",
+        "at": 1
+      },
+      {
+        "text": "  ⎿  ✓ 第一步",
+        "at": 1
+      },
+      {
+        "text": "     ✓ 第二步",
+        "at": 1
+      },
+      {
+        "text": "     – 第三步",
+        "at": 1
+      },
+      {
+        "text": "     ● 第四步",
+        "at": 1
+      },
+      {
+        "text": "     ○ 第五步",
+        "at": 1
+      },
+      {
+        "text": "     ○ 第六步",
+        "at": 1
+      },
+      {
+        "text": "     ⋮ 6 more",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": ">",
+        "at": 1
+      },
+      {
+        "text": "────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "esc to cancel                                                                                   auto · Gemini Neon · low",
+        "faint": 20,
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        24
+      ]
+    ],
+    "screen": "input",
+    "busy": "yes",
+    "can_send": true,
+    "draft": {
+      "state": "empty"
+    },
+    "progress": {
+      "why": "work"
+    },
+    "ask": {
+      "state": "none"
+    },
+    "status": {
+      "model": "gemini-4-neon",
+      "effort": "low",
+      "mode": "auto"
+    }
+  }
+}

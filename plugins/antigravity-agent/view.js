@@ -1,11 +1,11 @@
 // 认画面：一屏字 → 现在是哪种界面。纯函数，样本在 samples/ 里。
 //
-// Antigravity CLI 的界面（1.6.4）从下往上：状态行（左边 `? for shortcuts`、`esc to cancel`，右边
+// Antigravity CLI 的界面（1.6.4、1.6.7）从下往上：状态行（左边 `? for shortcuts`、`esc to cancel`，右边
 // `auto · Gemini Neon · low`，「每次询问」时没有前面的模式）、横线、输入框（`> ` 开头，续行缩进两格）、横线。
 // 横线和窗口一样宽；对话里分隔用的短一截。干活时输入框上面有转圈的一行（`⣾ Generating...`）。
 //
 // 补全菜单、`/model` 这些面板画在输入框和状态行中间；要人批准、问人时整个输入框换成
-// `Command`、`Question` 这样的标题、横线、内容、按键提示。
+// `Command`、`Question` 这样的标题、横线、内容、按键提示。按键提示里的词，1.6.4 首字母大写，1.6.7 全是小写：都不分大小写地认。
 "use strict";
 
 const crypto = require("node:crypto");
@@ -24,18 +24,27 @@ const MODES = { auto: "auto", plan: "plan", "accept-edits": "edits" };
 const FOLDED = /\[Pasted text #\d+ (?:\+(\d+) lines|(\d+) chars)\]/g;
 const HIDDEN = /^[↑↓] \d+ more lines?$/;
 const SPINNER = /^[\u2801-\u28FF] (.+)$/;
-const ATTACHED = /^\s*▸ 📎 (\d+) media attached \(/;
-const LEFT = /^(\? for shortcuts|esc to cancel|activated bash mode)/;
+const ATTACHED = /^\s*▸ 📎 (\d+) media attached\s+\(/;
+const LEFT = /^(\? for shortcuts|esc to cancel|activated bash mode|press ↑ to edit queued)/;
 const INTERRUPTED = /^\s*⎿\s+Interrupted · /;
 const BANNER = /Antigravity CLI \d+\.\d+/;
-// 问人的那些框最底下的按键提示，补全菜单的不是
-const ASKING = /^\s*(↑\/↓ Navigate\b(?!.*\btab Complete$)|enter Submit\b.* · esc Back\b)/;
+// 问人的那些框最底下的按键提示，补全菜单、子代理的一页的不是
+const ASKING = /^\s*(↑\/↓ Navigate\b(?!.*\btab Complete$)(?! · [\d/]+ select · )|enter Submit\b.* · esc Back\b)/i;
+// 状态行右边的几个子代理、几个在等人
+const CROWD = /^(?:(?:⚑ \d+ needs? you|\d+ subagents?|\/agents|alt\+\[ agents)(?: · |$))+$/;
+// 打开了要批准的那个子代理的一页，最底下的按键提示：1.6.4 写 `/ select`，1.6.7 写 `1/2 select`
+const CHOOSING = /^\s*↑\/↓ Navigate · [\d/]+ select · enter confirm\b/i;
 // 只有几个选项的一屏（信任目录、选登录方式）最底下的按键提示
-const MENU = /^\s*↑\/↓ Navigate · enter (Confirm|Select|Continue)$/;
+const MENU = /^\s*↑\/↓ Navigate · enter (Confirm|Select|Continue)$/i;
 // 面板最底下的按键提示（窄了会折行）
 const KEYS = /^\s*Keyboard: |^\s*↑\/↓ Scroll\b|\besc (close|cancel|exit|go back|back|clear)\b/i;
 // 要运行命令的那个框的按键提示
-const COMMAND = /· (tab Amend|ctrl\+g )/;
+const COMMAND = /· (tab Amend|ctrl\+g )/i;
+// 按键提示最多折成几行
+const WRAPPED = 5;
+// 转圈那行离输入框最多隔几行；下面列着步骤的最多隔几行（七步、头尾各省略一行，窄了会折）
+const NEAR = 6;
+const LISTED = 16;
 // 别的框横线下面头一行的样子
 const OPENING = /^Question\b|^\S.*  (\+\d+|-\d+)/;
 // 看不到标题下面那条横线时，窗口至少这么高才照「Requesting permission for:」认：矮的窗口里，这一行可能是选项里照抄的命令
@@ -58,6 +67,25 @@ function mark(parts) {
   return crypto.createHash("sha256").update(parts.join("\u0000")).digest("hex").slice(0, 16);
 }
 
+/**
+ * 最底下的按键提示（`last`：它的最后一行）从第几行起、写着什么。窄了 1.6.4 截掉后面的，1.6.7 折成几行：接成一行。认不出
+ * 开头的就是 `last` 那一行。
+ */
+function hinted(rows, last) {
+  let from = last;
+  for (let row = last; row >= 0 && row > last - WRAPPED && rows[row] !== ""; row--) {
+    if (!/^\s*(↑\/↓ Navigate|enter Submit)\b/i.test(rows[row])) continue;
+    from = row;
+    break;
+  }
+  return { from, hint: joined(rows.slice(from, last + 1)) };
+}
+
+/** 折成几行的按键提示接成一行。 */
+function joined(rows) {
+  return rows.map((row) => row.trim().replace(/\s*·$/, "")).join(" · ");
+}
+
 /** 第 `top` 行以上都不依据（对话在往上滚）。 */
 function above(top) {
   return top > 0 ? [[0, top - 1]] : [];
@@ -65,7 +93,7 @@ function above(top) {
 
 /**
  * 状态行：左边写着什么（`? for shortcuts`），右边的模型、思考深度、权限模式。不是状态行是 null。窄了先省掉右边，
- * 有提问时右边再多几段（`⚑ 1 needs you`）。
+ * 有提问时右边再多几段（`⚑ 1 needs you`），再窄只剩这几段。
  */
 function footer(text) {
   const chunks = text.trim().split(/\s{2,}/);
@@ -76,7 +104,7 @@ function footer(text) {
   const plans = parts[0] === "Orchestrator";
   const [name = "", effort] = plans ? parts.slice(1) : parts;
   const deep = EFFORTS.includes(effort);
-  if (!known && !deep) return null;
+  if (!known && !deep && !CROWD.test(chunks.at(-1) ?? "")) return null;
   if (!/^[A-Z]/.test(name)) return { left, status: {} };
   return { left, status: { model: plans ? idOf("Orchestrator", name) : idOf(name), ...(deep && !plans ? { effort } : {}), mode } };
 }
@@ -395,15 +423,15 @@ function blocked(rows, box, cols, foot) {
     { id: "allow", kind: "allow", label: "approve", key: "ctrl+k" },
     { id: "manage", kind: "other", label: "manage", key: "alt+j" },
   ];
-  return agentAsk(top, foot, { tool, who, body: unfold(within(inside.slice(line + 1)), cols - 5), choices });
+  return agentAsk(top, foot, { tool, who, body: unfold(within(inside.slice(line + 1)), cols - 6), choices });
 }
 
 /** 子代理的一页（`all` 到按键提示为止）：是哪个子代理、提示上面的几行、提示。窗口窄时提示折成几行，接成一行。 */
 function paged(all) {
   const who = /^\s*main › (.*)$/.exec(all[0] ?? "")?.[1];
-  const from = all.findLastIndex((text) => /^\s*↑\/↓ (navigate|scroll) · /.test(text));
+  const from = all.findLastIndex((text) => /^\s*↑\/↓ (navigate|scroll)\b/i.test(text));
   if (who === undefined || from < 0 || all.length - from > 4) return null;
-  return { who, rows: all.slice(0, from), hint: all.slice(from).map((text) => text.trim()).join(" · ") };
+  return { who, rows: all.slice(0, from), hint: joined(all.slice(from)) };
 }
 
 /**
@@ -412,7 +440,7 @@ function paged(all) {
  */
 function managed(all, cols, foot) {
   const { who, rows, hint } = paged(all) ?? {};
-  if (!hint?.startsWith("↑/↓ navigate · / select · enter confirm")) return null;
+  if (!hint || !CHOOSING.test(hint)) return null;
   // 一页放不下，选项可能还在下面：`(1–29 of 79 lines)`
   const part = /^\s*\((\d+)–(\d+) of (\d+) lines\)$/.exec(rows.at(-1))?.map(Number);
   if (part) {
@@ -443,7 +471,7 @@ function managed(all, cols, foot) {
     const kind = meaning(label);
     return { id: `${kind}${number}`, kind, label, key: String(number), ...(pointed ? { selected: true } : {}) };
   });
-  const body = unfold(within(inside.slice(0, -options.length)), cols - 6);
+  const body = unfold(within(inside.slice(0, -options.length)), cols - 10);
   return agentAsk(0, foot, { tool, who, body, choices: [...choices, { id: "cancel", kind: "cancel", label: "", key: "esc" }] });
 }
 
@@ -477,12 +505,10 @@ function question(rows, { start, from, options }) {
   const choices = [];
   let own = false;
   for (const { number, pointed, box: ticked, label } of options) {
-    if (/^Write-in\b/.test(label) && ticked === undefined) {
-      own = pointed;
-      // 多选里自己写的那一项要另开一屏，勾选的对不上：只能到终端写
-      if (many) continue;
-    }
-    choices.push({ id: `o${number}`, kind: "other", label, ...(pointed ? { selected: true } : {}), ...(ticked && ticked !== " " ? { checked: true } : {}) });
+    // 自己写的那一项要另开一屏；多选的写完连同勾上的一起交
+    const write = /^Write-in\b/.test(label) && ticked === undefined;
+    if (write) own = pointed;
+    choices.push({ id: `o${number}`, kind: "other", label, ...(pointed ? { selected: true } : {}), ...(ticked && ticked !== " " ? { checked: true } : {}), ...(write ? { write } : {}) });
   }
   // 指着「自己写」时回车是打开它，不是交
   if (many) choices.push({ id: "submit", kind: "submit", label: "", ...(own ? {} : { key: "enter" }) });
@@ -514,13 +540,13 @@ function writing(rows, { start, from }) {
   };
 }
 
-/** 要人确认、问人的那一屏：`hint` 是按键提示那一行。不是的是 null。 */
-function asked(rows, cols, hint, foot) {
-  let end = hint - 1;
+/** 要人确认、问人的那一屏：`keys` 是按键提示从哪一行起、写着什么。不是的是 null。 */
+function asked(rows, cols, keys, foot) {
+  let end = keys.from - 1;
   while (end >= 0 && rows[end] === "") end--;
   if (!rows.slice(0, end + 1).some((text) => OPTION.test(text) || /^\s*Your answer:/.test(text))) return null;
   // 是哪种框照按键提示认：它在最底下，命令里的字到不了
-  const command = COMMAND.test(rows[hint]);
+  const command = COMMAND.test(keys.hint);
   // 标题和它下面的横线
   let rule = end;
   while (rule >= 0 && !(rows[rule].length >= cols && /^─+$/.test(rows[rule]))) rule--;
@@ -672,13 +698,14 @@ function view(screen, read = () => null) {
   let last = end - 1 - (foot ? 1 : 0);
   while (last > 0 && rows[last] === "") last--;
 
-  if (ASKING.test(rows[last])) {
-    const found = asked(rows, screen.cols, last, foot);
+  const keys = hinted(rows, last);
+  if (ASKING.test(keys.hint)) {
+    const found = asked(rows, screen.cols, keys, foot);
     if (found) return found;
   }
 
-  if (MENU.test(rows[last])) {
-    const found = picking(rows, last, foot);
+  if (MENU.test(keys.hint)) {
+    const found = picking(rows, keys.from, foot);
     if (found) return found;
   }
 
@@ -686,7 +713,7 @@ function view(screen, read = () => null) {
   if (found) {
     const { top, bottom } = found;
     const under = rows.slice(bottom + 1, last + 1);
-    const menu = /\btab Complete$/.test(rows[last]);
+    const menu = /\btab Complete$/i.test(rows[last]);
     if (last > bottom && !menu && KEYS.test(rows[last])) {
       const seen = dialog(top, under, foot);
       // 等人过目的计划：全文读得到的才出成批准计划，按的键管指着的那一份
@@ -715,10 +742,15 @@ function view(screen, read = () => null) {
     let queue = top;
     for (let row = top - 1; row >= 0 && rows[row]; row--) if (/^▸ (?!📎)/u.test(rows[row])) queue = row;
     const push = /\(([a-z0-9+]+?)tosendimmediately\)$/.exec(rows.slice(queue, top).join("").replace(/\s+/g, ""))?.[1];
+    // 模型列了步骤的，转圈那行下面还隔着清单，紧挨着往下排
     let spinning = null;
-    for (let row = queue - 1; row >= Math.max(0, queue - 6) && !spinning; row--) spinning = SPINNER.exec(rows[row]);
-    // 框里有字时左边是空的，只看得到转圈
-    const own = Boolean(spinning) || (foot?.left === "esc to cancel" && !menu);
+    for (let row = queue - 1; row >= 0 && !spinning; row--) {
+      const far = queue - 1 - row;
+      if (far >= LISTED || (far >= NEAR && rows[row] === "")) break;
+      spinning = SPINNER.exec(rows[row]);
+    }
+    // 框里有字时左边是空的，只看得到转圈。排着话的，手上的活没完
+    const own = Boolean(spinning) || (!menu && /^(esc to cancel$|press ↑ to edit queued)/.test(foot?.left ?? ""));
     const busy = own || helping;
     const compact = /^Compacting conversation/.test(spinning?.[1] ?? "");
     const secs = compact ? secondsOf(/\(([^)]*)/.exec(spinning[1])?.[1] ?? "") : undefined;

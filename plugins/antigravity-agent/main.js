@@ -3,6 +3,7 @@
 // 收发在 kuai.js 里；各条消息带什么见 plugins/docs/session.md、screen.md。
 "use strict";
 
+const { createHash } = require("node:crypto");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
@@ -62,10 +63,29 @@ function referred(ref) {
   return { config, file: sessions.transcript(config, ref?.conversation) };
 }
 
-/** 「每次询问」：程序没有这样的参数，用 `--settings` 只给这一次的设置。写成文件，免得引号过不了命令行。 */
-function supervised() {
-  const file = path.join(process.env.KUAI_PLUGIN_DATA || os.tmpdir(), "supervised.json");
-  const text = JSON.stringify({ agentMode: "" });
+/** 命令里自己写的 `--settings`：直接写着的 JSON，或者一个文件。没写是空的，读不出来是 null。 */
+function ownSettings({ argv = [], cwd = "", home = "" } = {}) {
+  // 写了几份的，程序只认最后一份
+  const own = argv.flatMap((arg, at) => (arg === "--settings" ? [argv[at + 1]] : arg.startsWith("--settings=") ? [arg.slice(11)] : [])).at(-1);
+  if (!own) return {};
+  try {
+    const settings = JSON.parse(own.trimStart().startsWith("{") ? own : fs.readFileSync(path.resolve(cwd || ".", own.replace(/^~(?=[\\/])/, home || "~")), "utf8"));
+    return settings && typeof settings === "object" && !Array.isArray(settings) ? settings : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * 「每次询问」：程序没有这样的参数，用 `--settings` 只给这一次的设置。写成文件，免得引号过不了命令行。命令里自己写的那份
+ * （`own`）并进来：程序只认最后一份。
+ */
+function supervised(own) {
+  // 平时设成命令不用问的（`always-proceed`），这一次也要问
+  const asks = ["request-review", "strict"].includes(own.toolPermission) ? own.toolPermission : "request-review";
+  const text = JSON.stringify({ ...own, agentMode: "", toolPermission: asks });
+  const name = createHash("sha256").update(text).digest("hex").slice(0, 8);
+  const file = path.join(process.env.KUAI_PLUGIN_DATA || os.tmpdir(), `supervised-${name}.json`);
   if (!fs.existsSync(file) || fs.readFileSync(file, "utf8") !== text) fs.writeFileSync(file, text);
   return ["--settings", file];
 }
@@ -89,7 +109,9 @@ function plan(ask, resume) {
     if (models.EFFORTS.includes(effort)) argv.push("--effort", effort);
     else refuse("effort", "没有这一档思考深度", "Unknown effort level");
   }
-  if (mode === "supervised") argv.push(...supervised());
+  const own = mode === "supervised" ? ownSettings(ask.ctx) : null;
+  if (own) argv.push(...supervised(own));
+  else if (mode === "supervised") refuse("mode", "无法读取命令中的 --settings，未能使用「每次询问」", "Could not read --settings in the command, so the permission mode was not changed");
   else if (Object.hasOwn(MODES, mode)) argv.push(...MODES[mode]);
   else if (mode) refuse("mode", "没有这种权限模式", "Unknown permission mode");
   for (const option of Object.keys(others)) refuse(option, "不支持这个选项", "Unsupported option");
@@ -260,8 +282,12 @@ const requests = {
     const now = running(ask.at);
     // 还没说第一句话的没有文件
     now.file ||= sessions.transcript(now.config, now.conversation);
-    const { end } = now;
-    return entitle(now, halted(now, await books.read(now.file, ask), end));
+    const { end, resting } = now;
+    const answer = await books.read(now.file, ask, resting);
+    // 往前翻的：最后一轮怎么停的、标题都和它没关系
+    if (ask.mode === "before") return { ...answer, items: answer.items.map((item) => ({ ...item, ...now.errors?.[item.id] })) };
+    now.open = answer.open_turn;
+    return entitle(now, halted(now, answer, end));
   },
 
   "records.image": ({ at, ref, id }) => image(at ? running(at).file : referred(ref).file, id),
@@ -324,6 +350,10 @@ const requests = {
     });
     // 启动时给了完全访问的，状态行上照样写着「自动」这些，做什么都不问；「规划」是另一回事
     if (now.argv.includes(SKIP) && seen.status?.mode && seen.status.mode !== "plan") seen.status = { ...seen.status, mode: "full" };
+    // 记录最后写着出错：在重试的画面上还转着，停在输入框上的就是不再重试了
+    const resting = seen.screen === "input" && seen.busy === "no";
+    if (resting && !now.resting && now.open) dirty(ask.at);
+    now.resting = resting;
     const end = seen.busy === "no" ? stopped(ask.screen) : null;
     const key = end && `${end.id ?? ""}:${end.text}`;
     if (end && now.end?.key !== key) {

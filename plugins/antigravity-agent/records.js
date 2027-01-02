@@ -1,6 +1,6 @@
 // 读 Antigravity CLI 存的会话记录（`transcript_full.jsonl`、`transcript.jsonl`，一行一步 JSON），出对话的条目。
 //
-// 记录的写法（1.6.4 上核对过）：每行有 `step_index source type status created_at content`。
+// 记录的写法（1.6.4、1.6.7 上核对过）：每行有 `step_index source type status created_at content`。
 //
 // - `USER_INPUT`：用户的话在 `<USER_REQUEST>` 里，后面跟着时间、换过的设置这些元数据；附的图在 `media`。
 //   规划模式下程序在话前面加 `/plan `。
@@ -9,7 +9,9 @@
 // - `GENERIC`：一次调用的结果，接在那一步后面，几个调用就依次几行。开头两行是起止时间；人拒绝的 `status` 是
 //   `ERROR`，被打断的是 `CANCELED`，这两样以后没有别的行，这一轮就停下。模型正说着时打断的什么都不写，
 //   由画面认（main.js）；出错的也不写，只是空着一个步号。命令跑过十来秒转到后台，`status` 是 `RUNNING`，内容里有任务号。
-// - `SYSTEM_MESSAGE`：子代理的回话、后台命令的结果。它会在回答以后把模型叫醒，接着干。
+// - `SYSTEM_MESSAGE`：子代理的回话、后台命令的结果（跑完的写 `finished`，停掉的写 `was canceled`）。它会在回答以后把模型
+//   叫醒，接着干。程序闲着时人在 `/tasks` 里停掉的不写。
+// - `ERROR_MESSAGE`：请求出错、回答不合规矩、被拦下。多半自己重试，接着说的还是这一轮。
 // - `CHECKPOINT`：压缩了对话。
 //
 // 回退对话（/rewind）不改前面的，从退到的那一步起接着写，步号又小回去：后写的算数，见 `pick`。
@@ -27,7 +29,9 @@ const OUTPUT_MAX = 64 * 1024;
 const LISTING_MAX = 8 * 1024;
 /** 生成图片的工具 */
 const DRAW = "generate_image";
-const TODO = { done: "done", skipped: "done", in_progress: "active" };
+/** 看、停后台命令的工具 */
+const MANAGE = "manage_task";
+const TODO = { done: "done", skipped: "skipped", failed: "failed", in_progress: "active" };
 
 const tail = (text, max = OUTPUT_MAX) => (text.length > max ? `…\n${text.slice(text.length - max)}` : text);
 const head = (text, max = LISTING_MAX) => (text.length > max ? `${text.slice(0, max)}\n…` : text);
@@ -159,6 +163,9 @@ function toolBody(name, args) {
     }
     case DRAW:
       return tool("other", name, arg(args, "ImageName"), { input: arg(args, "Prompt") });
+    // 是哪一条命令由 `PLANNER_RESPONSE` 填
+    case MANAGE:
+      return tool("other", `${MANAGE}.${arg(args, "Action").toLowerCase()}`, "");
     default:
       return tool("other", name, arg(args, "toolSummary", ...PATHS, "Action"), { input: JSON.stringify(args, null, 2) });
   }
@@ -249,8 +256,11 @@ function reader(items) {
   const waiting = new Set();
   // 还没回话的子代理 → 是哪一条派出去的、记录在哪
   const agents = new Map();
-  // 在后台跑的命令：任务号 → 是哪一条
+  // 转到过后台的命令：任务号 → 是哪一条；停后台命令的调用：结果在第几步 → 停哪个
   const tasks = new Map();
+  const kills = new Map();
+  // 出错了，还没接着说：是哪几条、这一轮会算怎么停的
+  let failing = null;
   let last = -1;
   // 这一行和上一行之间空着步号
   let skipped = false;
@@ -285,6 +295,21 @@ function reader(items) {
     // 模型说完是几时没有写（`created_at` 是开始说的时候）：只问答了一句的是 0
     put(`t${turn}`, end, { kind: "turn", ms: end - began, stop });
     items.open = false;
+    failing = null;
+  };
+
+  /** `name` 说的是哪一条后台命令：可能没写前面的会话号。 */
+  const taskOf = (name) => name && [...tasks.keys()].find((task) => task === name || task.endsWith(`/${name}`));
+
+  /** 后台的命令停掉了。已经跑完的不算。 */
+  const halted = (task, at) => {
+    const item = items.get(tasks.get(task));
+    if (item?.background && item.status === "done" && item.exit === undefined) items.put({ ...item, status: "stopped", end: at });
+  };
+
+  /** 那几条出错的收走。 */
+  const hush = (ids) => {
+    for (const id of ids) items.put({ ...items.get(id), kind: "notice", text: "" });
   };
 
   const kinds = {
@@ -294,8 +319,9 @@ function reader(items) {
       const images = pictures(entry);
       if (text === "" && images.length === 0) return;
       // 上一轮没写完就说了下一句：空着一个步号的是出错了，没空的是模型正说着时被打断的
-      if (items.open && skipped) put(`e${turn}`, latest, { kind: "error", text: "本轮出错，记录中没有原因", text_en: "This turn failed. The record does not say why", fail: "other" });
-      close(latest, skipped ? "error" : "interrupted");
+      const broke = failing?.stop;
+      if (items.open && skipped && !broke) put(`e${turn}`, latest, { kind: "error", text: "本轮出错，记录中没有原因", text_en: "This turn failed. The record does not say why", fail: "other" });
+      close(latest, broke ?? (skipped ? "error" : "interrupted"));
       const model = switched(entry);
       if (model) put(`${id}.m`, at, { kind: "notice", text: `模型已切换为 ${model}`, text_en: `Switched the model to ${model}` });
       start(at);
@@ -306,18 +332,31 @@ function reader(items) {
     PLANNER_RESPONSE(entry, at) {
       // 一轮结束以后模型又接着说：被子代理、后台命令叫醒的
       if (!items.open) start(at);
+      // 出过错、自己重试成了：那几条不写了
+      if (failing && entry.status !== "ERROR") {
+        hush(failing.ids);
+        failing = null;
+      }
       const id = entry.step_index;
       const { model, effort } = split(String(entry.model ?? ""));
       const used = (Number(entry.input_tokens) || 0) + (Number(entry.cache_read_tokens) || 0);
       tell({ ...(model ? { model, effort } : {}), ...(used > 0 ? { context: { used, max: 0 } } : {}) });
       fresh = "";
       latest = Math.max(latest, at);
-      if (entry.thinking?.trim()) put(`${id}.r`, at, { kind: "reasoning", text: entry.thinking });
+      // 写的是英文的摘要，和对话不是一种语言
+      if (entry.thinking?.trim()) put(`${id}.r`, at, { kind: "reasoning", text: entry.thinking, folded: true });
       if (entry.content?.trim()) put(id, at, { kind: "assistant", text: entry.content });
       const made = Array.isArray(entry.tool_calls) ? entry.tool_calls : [];
       made.forEach((call, index) => {
         const name = `${id}.${index}`;
-        items.put({ id: name, turn, at, status: "running", ...toolBody(String(call.name ?? ""), argsOf(call, "response_id" in entry)) });
+        const args = argsOf(call, "response_id" in entry);
+        const body = toolBody(String(call.name ?? ""), args);
+        if (call.name === MANAGE) {
+          const { command = "", detail } = items.get(tasks.get(taskOf(arg(args, "TaskId")))) ?? {};
+          body.target = (detail?.trim() || command).split("\n")[0];
+          if (args.Action === "kill") kills.set(id + 1 + index, arg(args, "TaskId"));
+        }
+        items.put({ id: name, turn, at, status: "running", ...body });
         calls.set(id + 1 + index, name);
         waiting.add(name);
       });
@@ -335,9 +374,11 @@ function reader(items) {
       const item = { ...items.get(id), at: from, end: ended, status: "done" };
       const declined = entry.status === "ERROR" && /\buser denied permission\b/.test(String(entry.error ?? text));
       if (declined) item.status = "declined";
-      else if (entry.status === "ERROR") item.status = "failed";
+      // `INVALID`：参数不对，没有做
+      else if (entry.status === "ERROR" || entry.status === "INVALID") item.status = "failed";
       else if (entry.status === "CANCELED" || entry.status === "INTERRUPTED") item.status = "stopped";
       const broke = item.status === "failed";
+      if (item.status === "done") halted(taskOf(kills.get(entry.step_index)), ended);
       if (item.kind === "command") {
         const { task, exit = entry.exit_code, output } = ran(text);
         if (task) {
@@ -380,21 +421,33 @@ function reader(items) {
         return;
       }
       const said = (found?.[3] ?? text.replace(/<\/?SYSTEM_MESSAGE>/g, "")).replaceAll("\r\n", "\n").trim();
-      // 恢复对话时程序告诉模型的：原来在跑的子代理、后台命令都停了
+      // 程序告诉模型的：恢复对话时，原来在跑的都停了（子代理有的会自己接着跑）；闲了很久还有在跑的，也说一声
       if (said.startsWith("[Notice]")) {
-        for (const one of agents.values()) items.put({ ...items.get(one.item), status: "stopped", end: at });
-        agents.clear();
-        tasks.clear();
+        const [all, both] = /^\[Notice\] All your (subagents and )?background tasks have been stopped\b/.exec(said) ?? [];
+        if (all) for (const task of tasks.keys()) halted(task, at);
+        if (both) {
+          for (const one of agents.values()) items.put({ ...items.get(one.item), status: "stopped", end: at });
+          agents.clear();
+        }
+        return;
+      }
+      // 人停掉的子代理，说下一句时才写
+      const dropped = /^Subagent "([^"]+)" has been explicitly cancell?ed\b/.exec(said)?.[1];
+      if (dropped) {
+        const one = agents.get(dropped);
+        agents.delete(dropped);
+        if (one && ![...agents.values()].some((other) => other.item === one.item)) items.put({ ...items.get(one.item), status: "stopped", end: at });
         return;
       }
       if (!items.open) start(at);
-      // 后台的命令跑完了：结果写回那一条
-      const [, task, result] = /^Task id "([^"]+)" finished with result:\n([\s\S]*)$/.exec(said) ?? [];
+      // 后台的命令跑完了、停掉了：结果写回那一条
+      const [, task, how, result] = /^Task id "([^"]+)" ([^\n]*)\n?([\s\S]*)$/.exec(said) ?? [];
       const item = items.get(tasks.get(task));
       if (!item) return put(entry.step_index, at, { kind: "notice", text: head(said, 2000) });
-      tasks.delete(task);
       const { exit, output } = ran(result);
-      items.put({ ...item, end: time(found[1]) || at, status: exit === 0 ? "done" : "failed", ...(exit === undefined ? {} : { exit }), output });
+      const over = how.startsWith("finished");
+      items.put({ ...item, end: time(found[1]) || at, status: !over ? "stopped" : exit === 0 ? "done" : "failed", ...(exit === undefined ? {} : { exit }), output });
+      if (!over) return;
       put(entry.step_index, at, { kind: "notice", text: `后台命令已结束：${item.command}`, text_en: `Background command finished: ${item.command}` });
     },
 
@@ -408,13 +461,16 @@ function reader(items) {
     ERROR_MESSAGE: (entry, at) => failed(entry, at),
   };
 
-  /** 出错了：重试以后模型接着说的，另算一轮。 */
+  /** 出错了。多半自己重试，这一轮先不算完：停下了、说了下一句才算。接连几次的只留最后一次。 */
   function failed(entry, at) {
     const text = String(entry.error || resultOf(entry).text).trim();
     const { fail, stop } = blame(text);
     if (!items.open) start(at);
-    put(`${entry.step_index}.e`, at, { kind: "error", text, fail });
-    close(at, stop);
+    latest = Math.max(latest, at);
+    const id = `${entry.step_index}.e`;
+    hush(failing?.ids ?? []);
+    put(id, at, { kind: "error", text, fail });
+    failing = { ids: [...(failing?.ids ?? []), id], stop };
   }
 
   return {
@@ -434,6 +490,10 @@ function reader(items) {
       last = entry.step_index;
       if (Object.hasOwn(kinds, entry.type)) kinds[entry.type](entry, time(entry.created_at));
       return true;
+    },
+
+    end(stopped) {
+      if (stopped && failing) close(latest, failing.stop);
     },
   };
 }

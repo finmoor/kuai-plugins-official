@@ -1,0 +1,175 @@
+{
+  "about": "同上，50 列",
+  "screen": {
+    "rev": 1,
+    "cols": 50,
+    "rows": 24,
+    "alt": false,
+    "title": "⚑ 1 needs you · Antigravity CLI · Run ping command using run_command",
+    "cursor": {
+      "row": 23,
+      "col": 0,
+      "shown": false
+    },
+    "modes": {
+      "paste": true,
+      "mouse": false,
+      "app_cursor": false
+    },
+    "lines": [
+      {
+        "text": "> 用 run_command 运行 ping -n 2",
+        "at": 1
+      },
+      {
+        "text": "  127.0.0.1。只做这一件事。",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "● Ran (ping -n 2 127.0.0.1) (ctrl+o to expand)",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Command",
+        "at": 1
+      },
+      {
+        "text": "──────────────────────────────────────────────────",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Requesting permission for:",
+        "at": 1
+      },
+      {
+        "text": "   ping -n 2 127.0.0.1",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "Run this command?",
+        "at": 1
+      },
+      {
+        "text": "> 1. Yes, run command",
+        "at": 1
+      },
+      {
+        "text": "  2. Yes, and always allow in this conversation",
+        "at": 1
+      },
+      {
+        "text": "for commands that start with 'ping -n 2",
+        "at": 1
+      },
+      {
+        "text": "127.0.0.1'",
+        "at": 1
+      },
+      {
+        "text": "  3. Yes, and always allow for commands that start",
+        "at": 1
+      },
+      {
+        "text": "with 'ping -n 2 127.0.0.1' (Persist to",
+        "at": 1
+      },
+      {
+        "text": "settings.json)",
+        "at": 1
+      },
+      {
+        "text": "  4. No, cancel",
+        "at": 1
+      },
+      {
+        "text": "",
+        "at": 1
+      },
+      {
+        "text": "  ↑/↓ navigate · tab amend",
+        "at": 1
+      },
+      {
+        "text": "  ctrl+g edit/expand command",
+        "at": 1
+      },
+      {
+        "text": "esc to cancel         ⚑ 1 needs you · alt+[ agents",
+        "faint": 15,
+        "at": 1
+      }
+    ]
+  },
+  "view": {
+    "noise": [
+      [
+        0,
+        4
+      ]
+    ],
+    "screen": "ask",
+    "busy": "no",
+    "can_send": false,
+    "draft": {
+      "state": "unknown"
+    },
+    "ask": {
+      "state": "present",
+      "mark": "da9d18c42bc73cc1",
+      "kind": "approve",
+      "title": "Command",
+      "detail": "Run this command?",
+      "body": [
+        "ping -n 2 127.0.0.1"
+      ],
+      "complete": true,
+      "about": "command",
+      "choices": [
+        {
+          "id": "allow",
+          "kind": "allow",
+          "label": "Yes, run command",
+          "key": "1",
+          "selected": true
+        },
+        {
+          "id": "session",
+          "kind": "session",
+          "label": "Yes, and always allow in this conversation for commands that start with 'ping -n 2 127.0.0.1'",
+          "key": "2",
+          "scope": "commands that start with 'ping -n 2 127.0.0.1'"
+        },
+        {
+          "id": "always",
+          "kind": "always",
+          "label": "Yes, and always allow for commands that start with 'ping -n 2 127.0.0.1' (Persist to settings.json)",
+          "key": "3",
+          "scope": "commands that start with 'ping -n 2 127.0.0.1'"
+        },
+        {
+          "id": "deny",
+          "kind": "deny",
+          "label": "No, cancel",
+          "key": "4"
+        }
+      ]
+    },
+    "status": {}
+  }
+}
