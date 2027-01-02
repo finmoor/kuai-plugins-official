@@ -551,7 +551,10 @@ console.log(JSON.stringify({ event: "result", result: answer }));`,
 const { spawn } = child;
 child.spawn = (file, args, options) => spawn(process.execPath, args.includes("--gemini_dir") ? [${JSON.stringify(path.join(root, "fake.js"))}, ...args] : ["-p", "'1.6.7'"], options);`,
   );
-  const one = stand(["-r", path.join(root, "swap.js"), path.join(__dirname, "main.js")], { env: { KUAI_PLUGIN_DATA: root } });
+  // 没装 agy 的机器上也找得到它；不真起
+  fs.writeFileSync(path.join(root, process.platform === "win32" ? "agy.exe" : "agy"), "", { mode: 0o755 });
+  const env = { KUAI_PLUGIN_DATA: root, PATH: `${root}${path.delimiter}${process.env.PATH}` };
+  const one = stand(["-r", path.join(root, "swap.js"), path.join(__dirname, "main.js")], { env });
   assert.ok((await one.hello()).result);
   const good = await one.call("oneshot", { ctx: { cwd: root, argv }, prompt: "在吗" });
   assert.equal(good.result?.text, "--model gemini-helium --effort low|在吗");
