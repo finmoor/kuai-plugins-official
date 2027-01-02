@@ -4,6 +4,7 @@
 const path = require("node:path");
 
 function carry({ dir, mcp }) {
+  if (mcp.length === 0) return {};
   const servers = Object.fromEntries(
     mcp.map((one) => [
       one.name,
